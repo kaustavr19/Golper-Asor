@@ -1,6 +1,6 @@
 import { sizedArtwork } from "../artwork";
-import { Check, ChevronLeft, ChevronRight, Headphones, ListPlus, Play, Radio, Search, Shuffle, X } from "lucide-react";
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronLeft, ChevronRight, Headphones, ListPlus, Play, Radio, Search, Shuffle, SlidersHorizontal, X } from "lucide-react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import {
   CHANNELS,
   type ChannelId,
@@ -21,6 +21,10 @@ import {
 } from "../storyCatalogue";
 import { GuideDirectory, type DirectoryFilter, type DirectoryRow } from "./GuideDirectory";
 import { StoryList } from "./StoryList";
+import { BottomSheet } from "./BottomSheet";
+import { useMediaQuery, SINGLE_PANE_QUERY } from "../hooks/useMediaQuery";
+import { useBackLayer } from "../backStack";
+import { haptic } from "../haptics";
 
 type GuideKind = "stories" | "all" | CollectionKind;
 
@@ -63,6 +67,9 @@ interface ProgrammeGuideProps {
   onPlayGroup: (group: StoryGroup, shuffle: boolean) => void;
   onAddGroup: (group: StoryGroup) => void;
   isQueued: (story: CatalogueStory) => boolean;
+  // "overlay": the desktop pop-up guide. "page": the Browse tab of the touch
+  // app shell, which drills from a list into a detail page on phones.
+  layout?: "overlay" | "page";
 }
 
 const FILTER_LABELS: Record<GuideKind, string> = {
@@ -115,7 +122,14 @@ export function ProgrammeGuide({
   onPlayGroup,
   onAddGroup,
   isQueued,
+  layout = "overlay",
 }: ProgrammeGuideProps) {
+  const asPage = layout === "page";
+  const singlePane = useMediaQuery(SINGLE_PANE_QUERY) && asPage;
+  const [detailOpen, setDetailOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const rootRef = useRef<HTMLElement>(null);
+  const listScrollRef = useRef(0);
   const [kind, setKind] = useState<GuideKind>("stories");
   const [query, setQuery] = useState("");
   const [selectedWriterId, setSelectedWriterId] = useState<string | null>(null);
@@ -359,8 +373,17 @@ export function ProgrammeGuide({
     tabs.scrollBy({ left: direction * Math.max(280, tabs.clientWidth * 0.72), behavior: "smooth" });
   };
 
+  // The page's scroll container (the shell page) or, in the overlay, the guide itself.
+  const scroller = () => rootRef.current?.closest<HTMLElement>(".shell-page") ?? null;
   const scrollToSelection = () => {
-    if (!window.matchMedia("(max-width: 900px)").matches) return;
+    if (singlePane) {
+      haptic();
+      const page = scroller();
+      listScrollRef.current = page?.scrollTop ?? 0;
+      setDetailOpen(true);
+      return;
+    }
+    if (asPage || !window.matchMedia("(max-width: 900px)").matches) return;
     window.setTimeout(() => selectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
   };
   const selectCollection = (collectionId: string) => {
@@ -386,7 +409,11 @@ export function ProgrammeGuide({
   };
   const selectKind = (nextKind: GuideKind) => {
     setKind(nextKind);
-    if (nextKind === "writer" && writers.length) selectWriter(collectionWriter ?? writers[0].writer);
+    setDetailOpen(false);
+    if (nextKind === "writer" && writers.length) {
+      setSelectedWriterId((collectionWriter ?? writers[0].writer).id);
+      setWriterScope("all");
+    }
   };
   const filterCount = (item: GuideKind) => {
     if (item === "stories") return channelStories.length;
@@ -410,17 +437,74 @@ export function ProgrammeGuide({
 
   const searchPlaceholder = finderMode ? "Search titles, writers, characters" : "Search characters, writers, series or stories";
 
+  // Phones: back (button, gesture or Android key) returns from a writer,
+  // character or collection page to the list, where you left it.
+  useBackLayer(singlePane && detailOpen && !finderMode, () => setDetailOpen(false));
+  useEffect(() => {
+    if (!singlePane) return;
+    const page = scroller();
+    if (!page) return;
+    page.scrollTop = detailOpen && !finderMode ? 0 : listScrollRef.current;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detailOpen]);
+  useEffect(() => {
+    if (!singlePane && detailOpen) setDetailOpen(false);
+  }, [detailOpen, singlePane]);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const edgeSwipe = {
+    onTouchStart: (event: TouchEvent) => {
+      const touch = event.touches[0];
+      swipeStart.current = touch.clientX < 28 ? { x: touch.clientX, y: touch.clientY } : null;
+    },
+    onTouchEnd: (event: TouchEvent) => {
+      const origin = swipeStart.current;
+      swipeStart.current = null;
+      const touch = event.changedTouches[0];
+      if (origin && touch.clientX - origin.x > 80 && Math.abs(touch.clientY - origin.y) < 60) setDetailOpen(false);
+    },
+  };
+
+  const finderPanel = (
+    <div className="finder-panel">
+      <FinderGroup
+        title="Programme"
+        options={programmeOrder.map((value) => ({ value, label: value, count: facetCounts.programmes.get(value) ?? 0 }))}
+        selected={programme}
+        onSelect={setProgramme}
+      />
+      <FinderGroup
+        title="Genre"
+        options={GENRE_ORDER.map((value) => ({ value, label: GENRE_LABELS[value].en, sub: GENRE_LABELS[value].bn, count: facetCounts.genres.get(value) ?? 0 }))}
+        selected={genre}
+        onSelect={setGenre}
+      />
+      <FinderGroup
+        title="Length"
+        options={BUCKET_ORDER.map((value) => ({ value, label: BUCKET_LABELS[value].en, sub: BUCKET_LABELS[value].hint, count: facetCounts.buckets.get(value) ?? 0 }))}
+        selected={bucket}
+        onSelect={setBucket}
+      />
+    </div>
+  );
+  const activeFilterCount = [programme, genre, bucket].filter(Boolean).length;
+  const showDetail = singlePane && (finderMode || detailOpen);
+
   return (
-    <div className="programme-guide-overlay" role="dialog" aria-modal="true" aria-labelledby="programme-guide-title">
-      <section className="programme-guide">
-        <header className="guide-header">
+    <div
+      className={asPage ? "programme-guide-page" : "programme-guide-overlay"}
+      {...(asPage ? {} : { role: "dialog", "aria-modal": true, "aria-labelledby": "programme-guide-title" })}
+    >
+      <section ref={rootRef} className={`programme-guide${asPage ? " as-page" : ""}${singlePane ? " single-pane" : ""}${showDetail ? " show-detail" : ""}${detailOpen && !finderMode ? " drilled-in" : ""}`}>
+        {asPage ? (
+          <header className="page-header"><h1 id="programme-guide-title">Browse</h1></header>
+        ) : <header className="guide-header">
           <div>
             <span className="guide-eyebrow"><Radio size={13} /> Station programme guide</span>
             <h2 id="programme-guide-title">Explore the broadcast archive</h2>
             <p>Find a familiar character, tune by writer, or narrow the whole archive by genre and length.</p>
           </div>
           <button type="button" className="guide-close" onClick={onClose} aria-label="Close programme guide"><X size={22} /></button>
-        </header>
+        </header>}
 
         <div className="guide-controls">
           <div className="guide-channel-switcher" role="group" aria-label="Choose story channel">
@@ -447,28 +531,7 @@ export function ProgrammeGuide({
 
         <div className="guide-body">
           <section className="guide-browse" aria-label={finderMode ? "Story filters" : "Programme collections"}>
-            {finderMode ? (
-              <div className="finder-panel">
-                <FinderGroup
-                  title="Programme"
-                  options={programmeOrder.map((value) => ({ value, label: value, count: facetCounts.programmes.get(value) ?? 0 }))}
-                  selected={programme}
-                  onSelect={setProgramme}
-                />
-                <FinderGroup
-                  title="Genre"
-                  options={GENRE_ORDER.map((value) => ({ value, label: GENRE_LABELS[value].en, sub: GENRE_LABELS[value].bn, count: facetCounts.genres.get(value) ?? 0 }))}
-                  selected={genre}
-                  onSelect={setGenre}
-                />
-                <FinderGroup
-                  title="Length"
-                  options={BUCKET_ORDER.map((value) => ({ value, label: BUCKET_LABELS[value].en, sub: BUCKET_LABELS[value].hint, count: facetCounts.buckets.get(value) ?? 0 }))}
-                  selected={bucket}
-                  onSelect={setBucket}
-                />
-              </div>
-            ) : (
+            {finderMode ? (singlePane ? null : finderPanel) : (
               <>
                 <div className="guide-section-title">
                   <div><span>Browse by {activeKind === "all" ? "collection" : activeKind}</span><strong>{writerMode ? `${writerRows.length} writers` : characterMode ? `${characterRows.length} characters` : `${visibleCollections.length} collections`} found</strong></div>
@@ -491,7 +554,26 @@ export function ProgrammeGuide({
             )}
           </section>
 
-          <section ref={selectionRef} className={`guide-selection${writerMode ? " writer-selection" : ""}`} aria-label={`${heroName ?? ""} stories`}>
+          <section
+            ref={selectionRef}
+            className={`guide-selection${writerMode ? " writer-selection" : ""}`}
+            aria-label={`${heroName ?? ""} stories`}
+            {...(singlePane && detailOpen && !finderMode ? edgeSwipe : {})}
+          >
+            {singlePane && !finderMode && (
+              <button type="button" className="page-back" onClick={() => setDetailOpen(false)}>
+                <ChevronLeft size={22} /> {FILTER_LABELS[activeKind]}
+              </button>
+            )}
+            {singlePane && finderMode && (
+              <div className="finder-toolbar">
+                <button type="button" className={activeFilterCount ? "active" : ""} onClick={() => setFiltersOpen(true)}>
+                  <SlidersHorizontal size={15} /> Filters{activeFilterCount ? <em>{activeFilterCount}</em> : null}
+                </button>
+                {[programme, genre ? GENRE_LABELS[genre].en : null, bucket ? BUCKET_LABELS[bucket].en : null].filter(Boolean).map((label) => <span key={label}>{label}</span>)}
+                {activeFilterCount > 0 && <button type="button" className="finder-clear" onClick={() => { setProgramme(null); setGenre(null); setBucket(null); }}>Clear</button>}
+              </div>
+            )}
             <div className="guide-selection-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,8,13,.98), rgba(5,8,13,.4)), url(${sizedArtwork(heroArtwork)})` }}>
               <span className="guide-selection-kind">Now tuned · {heroKind}</span>
               {heroBengali && <h3>{heroBengali}</h3>}
@@ -541,6 +623,14 @@ export function ProgrammeGuide({
           </section>
         </div>
       </section>
+      {singlePane && (
+        <BottomSheet open={filtersOpen} title="Filter stories" onClose={() => setFiltersOpen(false)}>
+          {finderPanel}
+          <button type="button" className="sheet-done" onClick={() => setFiltersOpen(false)}>
+            Show {finderStories.length} {finderStories.length === 1 ? "story" : "stories"}
+          </button>
+        </BottomSheet>
+      )}
     </div>
   );
 }
