@@ -1,16 +1,19 @@
 import type { Episode } from "../episodes";
-import { episodeSecondaryLabel } from "../utils/titleParser";
+import { storyDisplayTitle } from "../storyCatalogue";
 import { ytThumb, handleThumbError } from "../utils/thumbnail";
-import { SITE } from "../config";
 
 interface NowPlayingCardProps {
   episode?: Episode;
   isPlaying: boolean;
   contextLabel?: string;
+  frequency: string;
 }
 
-export function NowPlayingCard({ episode, isPlaying, contextLabel }: NowPlayingCardProps) {
-  const secondary = episode ? episodeSecondaryLabel(episode.series, episode.author) || contextLabel : "";
+export function NowPlayingCard({ episode, isPlaying, contextLabel, frequency }: NowPlayingCardProps) {
+  const title = episode ? storyDisplayTitle(episode) : null;
+  const secondary = episode
+    ? [episode.writer, episode.partCount > 1 ? `Part ${episode.part} of ${episode.partCount}` : null, episode.programme ?? contextLabel].filter(Boolean).join(" · ")
+    : "";
 
   return (
     <section className="now-playing" aria-live="polite">
@@ -31,16 +34,14 @@ export function NowPlayingCard({ episode, isPlaying, contextLabel }: NowPlayingC
           <span className={`on-air-dot${isPlaying ? " live" : ""}`} aria-hidden />
           {isPlaying ? "On air" : "Standing by"}
         </div>
-        {episode ? (
+        {episode && title ? (
           <>
-            <h2 className={`now-playing-title${episode.titleIsFallback && episode.titleBn ? " bengali-primary" : ""}`}>
-              {episode.titleIsFallback && episode.titleBn ? episode.titleBn : episode.titleEn}
-            </h2>
-            {episode.titleBn && !episode.titleIsFallback && <p className="now-playing-title-bn">{episode.titleBn}</p>}
+            <h2 className={`now-playing-title${title.bengaliPrimary ? " bengali-primary" : ""}`}>{title.primary}</h2>
+            {title.secondary && <p className="now-playing-title-bn">{title.secondary}</p>}
             {secondary && <p className="now-playing-series">{secondary}</p>}
           </>
         ) : (
-          <h2 className="now-playing-title">Tuning to {SITE.frequency}…</h2>
+          <h2 className="now-playing-title">Tuning to {frequency}…</h2>
         )}
       </div>
     </section>

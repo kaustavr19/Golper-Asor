@@ -26,3 +26,7 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+
+# Catalogue harvest cache (regenerable)
+data/raw/
+data/curation/review.json
