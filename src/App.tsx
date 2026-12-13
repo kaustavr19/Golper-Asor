@@ -297,6 +297,8 @@ function App() {
 
       <header className="topbar">
         <div className="topbar-cluster">
+          <img className="brand-logo" src="/brand/wordmark.png" width={539} height={168} alt="গল্পের আসর" />
+          <span className="topbar-rule" />
           <KolkataClock />
           <span className="topbar-rule" />
           <span className="station-label"><Radio size={14} /> {activeChannel.frequency}</span>

@@ -533,3 +533,19 @@ html.quality-lite .mini-player { background: #1c1a20; }
   .app.shell.tab-radio .hero, .app.shell.tab-radio .player-dock,
   .single-pane.drilled-in .guide-selection { animation: none; }
 }
+
+/* ---------- Brand ---------- */
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 2.15rem;
+  margin: -.2rem 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.modal-logo { display: block; width: auto; height: 3rem; margin: 0 0 1.1rem; }
+@media (max-width: 760px) {
+  .brand-logo { height: 1.85rem; }
+  .kolkata-clock + .topbar-rule { display: none; } /* the station label after it is hidden on phones */
+}
