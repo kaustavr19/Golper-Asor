@@ -1,15 +1,15 @@
-import sundayDefault from "./assets/kolkata-midnight.png";
-import gmtDefault from "./assets/gmt-default.png";
-import feludaArtwork from "./assets/feluda.png";
-import horrorArtwork from "./assets/horror.png";
-import detectiveArtwork from "./assets/detective.png";
-import adventureArtwork from "./assets/adventure.png";
-import writersArtwork from "./assets/writers-room.png";
-import byomkeshArtwork from "./assets/byomkesh.png";
-import shonkuArtwork from "./assets/shonku.png";
-import taranathArtwork from "./assets/taranath.png";
-import kakababuArtwork from "./assets/kakababu.png";
-import sherlockArtwork from "./assets/sherlock.png";
+import sundayDefault from "./assets/art/kolkata-midnight.jpg";
+import gmtDefault from "./assets/art/gmt-default.jpg";
+import feludaArtwork from "./assets/art/feluda.jpg";
+import horrorArtwork from "./assets/art/horror.jpg";
+import detectiveArtwork from "./assets/art/detective.jpg";
+import adventureArtwork from "./assets/art/adventure.jpg";
+import writersArtwork from "./assets/art/writers-room.jpg";
+import byomkeshArtwork from "./assets/art/byomkesh.jpg";
+import shonkuArtwork from "./assets/art/shonku.jpg";
+import taranathArtwork from "./assets/art/taranath.jpg";
+import kakababuArtwork from "./assets/art/kakababu.jpg";
+import sherlockArtwork from "./assets/art/sherlock.jpg";
 
 export type ChannelId = "sunday-suspense" | "goppo-mirer-thek";
 export type CollectionKind = "character" | "writer" | "genre" | "original";

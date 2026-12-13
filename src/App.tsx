@@ -1,8 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Headphones, Info, ListMusic, Pause, Play, Radio, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { CloudRain, Headphones, Info, ListMusic, Moon, Pause, Play, Radio, X } from "lucide-react";
 import "./App.css";
-import { useYouTubePlayer, type PlaylistQueueInput } from "./hooks/useYouTubePlayer";
-import { SignalWaveform } from "./components/SignalWaveform";
+import { savedPosition, useYouTubePlayer } from "./hooks/useYouTubePlayer";
+import { useRoomTone } from "./hooks/useRoomTone";
+import { useQuality } from "./quality";
+import { formatTime, useClock } from "./playbackClock";
+import { AmbientProgress, PlayerProgress } from "./components/PlaybackReadouts";
+import { useSleepTimer, type SleepMode } from "./hooks/useSleepTimer";
 import { TransportControls } from "./components/TransportControls";
 import { NowPlayingCard } from "./components/NowPlayingCard";
 import { DisclaimerModal } from "./components/DisclaimerModal";
@@ -10,12 +14,25 @@ import { ShortcutSheet } from "./components/ShortcutSheet";
 import { KolkataClock } from "./components/KolkataClock";
 import { YouTubeMark } from "./components/YouTubeMark";
 import { useListenerPresence } from "./hooks/useListenerPresence";
-import { CHANNELS, getChannel, getCollection, type ChannelId, type StoryCollection } from "./catalogue";
-import { ProgrammeGuide } from "./components/ProgrammeGuide";
+import { CHANNELS, getChannel, getCollection, type ChannelId } from "./catalogue";
+import { ProgrammeGuide, type StoryGroup } from "./components/ProgrammeGuide";
+import { leadTitle, loadCatalogue, type CatalogueStory, type LoadedCatalogue } from "./storyCatalogue";
+import { storiesToEpisodes, storyEpisodes, type EpisodeSource } from "./episodes";
 import { QueueDrawer } from "./components/QueueDrawer";
+import { Backdrop } from "./components/Backdrop";
+import { StoryTitleCard } from "./components/StoryTitleCard";
+import { useIdle } from "./hooks/useIdle";
 
 const PLAYER_CONTAINER_ID = "yt-hidden-player";
 const TUNING_DURATION_MS = 1800;
+const LIGHTS_DOWN_AFTER_MS = 12000;
+
+const sleepLabel = (mode: SleepMode, remainingMs: number) => {
+  if (mode === "off") return "Sleep";
+  if (mode === "story") return "Sleep · story end";
+  const seconds = Math.ceil(remainingMs / 1000);
+  return `Sleep · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+};
 
 function App() {
   const [activeChannelId, setActiveChannelId] = useState<ChannelId>("sunday-suspense");
@@ -23,9 +40,15 @@ function App() {
   const [activeCollectionId, setActiveCollectionId] = useState(activeChannel.defaultCollectionId);
   const activeCollection = getCollection(activeChannel, activeCollectionId);
 
+  const [catalogue, setCatalogue] = useState<LoadedCatalogue | null>(null);
+  const [catalogueFailed, setCatalogueFailed] = useState(false);
+  useEffect(() => {
+    loadCatalogue().then(setCatalogue).catch(() => setCatalogueFailed(true));
+  }, []);
+
   const {
     state,
-    toggle,
+    toggle: togglePlayback,
     next,
     prev,
     seekTo,
@@ -33,33 +56,40 @@ function App() {
     setVolume,
     toggleMute,
     toggleShuffle,
-    playCollection,
-    playCatalogueIndex,
     playQueueIndex,
-    addEpisode,
-    addCollection,
-    playPlaylistGroup,
-    addPlaylistGroup,
+    playEpisodes,
+    playNow,
+    addEpisodes,
+    fadeOutAndPause,
+    setStopAfterStory,
     removeQueueItem,
     moveQueueItem,
     clearUpNext,
-  } = useYouTubePlayer(
-    PLAYER_CONTAINER_ID,
-    activeCollection.playlistId,
-    {
-      channelLabel: activeChannel.shortLabel,
-      collectionLabel: activeCollection.label,
-      collectionBengaliLabel: activeCollection.bengaliLabel,
-      collectionKind: activeCollection.kind,
-      writer: activeCollection.sourceWriter,
+  } = useYouTubePlayer(PLAYER_CONTAINER_ID);
+  const roomTone = useRoomTone();
+  const effects = useQuality(state.isPlaying);
+  const { cycle: cycleEffects } = effects;
+  const sleep = useSleepTimer({
+    fadeOutAndPause,
+    setStopAfterStory,
+    onSleep: (fadeMs) => {
+      if (roomTone.on) roomTone.stop(fadeMs / 1000);
     },
-    {
-      channelId: activeChannel.id,
-      collectionId: activeCollection.id,
-      collectionLabel: activeCollection.label,
-      playlistId: activeCollection.playlistId,
-    },
-  );
+  });
+  const { toggle: toggleRain } = roomTone;
+  const { cycle: cycleSleep } = sleep;
+
+  // With an empty queue the receiver stands by on the selected collection;
+  // pressing play starts it from the top.
+  const standbyEpisodes = useMemo(() => storiesToEpisodes(catalogue?.collections.get(activeCollection.id) ?? [], {
+    channelId: activeChannel.id,
+    label: activeCollection.label,
+    artwork: activeCollection.artwork,
+  }), [activeChannel.id, activeCollection, catalogue]);
+  const toggle = useCallback(() => {
+    if (state.queue.length) togglePlayback();
+    else playEpisodes(standbyEpisodes);
+  }, [playEpisodes, standbyEpisodes, state.queue.length, togglePlayback]);
 
   const [showDisclaimer, setShowDisclaimer] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
@@ -69,6 +99,19 @@ function App() {
   const [stationTuning, setStationTuning] = useState(false);
   const [pendingChannelId, setPendingChannelId] = useState<ChannelId | null>(null);
   const stationTimerRef = useRef<number | null>(null);
+  const [lightsForced, setLightsForced] = useState(false);
+  const overlayOpen = showDisclaimer || showShortcuts || showGuide || showEpisodes;
+  const idle = useIdle(state.isPlaying && !overlayOpen, LIGHTS_DOWN_AFTER_MS);
+  const lightsDown = !overlayOpen && (lightsForced || idle);
+
+  // "L" dims the room on demand; moving the pointer or touching brings it back.
+  useEffect(() => {
+    if (!lightsForced) return;
+    const wake = () => setLightsForced(false);
+    const events = ["pointermove", "pointerdown", "touchstart"] as const;
+    events.forEach((name) => window.addEventListener(name, wake, { passive: true }));
+    return () => events.forEach((name) => window.removeEventListener(name, wake));
+  }, [lightsForced]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,6 +165,22 @@ function App() {
         case "?":
           setShowShortcuts(true);
           break;
+        case "q":
+        case "Q":
+          cycleEffects();
+          break;
+        case "r":
+        case "R":
+          toggleRain();
+          break;
+        case "t":
+        case "T":
+          cycleSleep();
+          break;
+        case "l":
+        case "L":
+          setLightsForced((value) => !value);
+          break;
         default:
           break;
       }
@@ -129,7 +188,7 @@ function App() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [showDisclaimer, showShortcuts, showGuide, showEpisodes, toggle, prev, next, seekRelative, setVolume, toggleMute, toggleShuffle, state.volume]);
+  }, [showDisclaimer, showShortcuts, showGuide, showEpisodes, toggle, prev, next, seekRelative, setVolume, toggleMute, toggleShuffle, state.volume, toggleRain, cycleSleep, cycleEffects]);
 
   useEffect(() => {
     if (!showGuide && !showEpisodes) return;
@@ -163,69 +222,45 @@ function App() {
   const stationCode = activeChannelId === "sunday-suspense" ? "SS" : "GMT";
 
   const queuedEpisode = state.queue[state.queueIndex];
-  const currentEpisode = queuedEpisode ?? state.episodes[0];
+  const currentEpisode = queuedEpisode ?? standbyEpisodes[0];
   const playbackChannel = queuedEpisode
     ? getChannel(queuedEpisode.source.channelId as ChannelId)
     : activeChannel;
-  const playbackCollection = queuedEpisode
-    ? getCollection(playbackChannel, queuedEpisode.source.collectionId)
-    : activeCollection;
-  const currentCatalogueIndex = queuedEpisode
-    ? state.episodes.findIndex((episode) => episode.id === queuedEpisode.id)
-    : -1;
+  const sceneArtwork = (queuedEpisode ? queuedEpisode.source.artwork : activeCollection.artwork) || playbackChannel.defaultArtwork;
   const queuedIds = useMemo(() => new Set(state.queue.map((episode) => episode.id)), [state.queue]);
-  const toQueueInput = (collection: StoryCollection): PlaylistQueueInput => ({
-    playlistId: collection.playlistId,
-    titleContext: {
-      channelLabel: activeChannel.shortLabel,
-      collectionLabel: collection.label,
-      collectionBengaliLabel: collection.bengaliLabel,
-      collectionKind: collection.kind,
-      writer: collection.sourceWriter,
-    },
-    source: {
-      channelId: activeChannel.id,
-      collectionId: collection.id,
-      collectionLabel: collection.label,
-      playlistId: collection.playlistId,
-    },
-  });
+  const isQueued = useCallback((story: CatalogueStory) => story.parts.every((part) => queuedIds.has(part.videoId)), [queuedIds]);
+  const sourceFor = (group: StoryGroup): EpisodeSource => ({ channelId: activeChannel.id, label: group.label, artwork: group.artwork });
+  const channelStoryCount = catalogue ? catalogue.stories.filter((story) => story.channelId === activeChannel.id).length : activeChannel.collections.length;
   const upNextCount = state.queue.length ? Math.max(0, state.queue.length - state.queueIndex - 1) : 0;
   const youtubeUrl = currentEpisode
-    ? `https://www.youtube.com/watch?v=${currentEpisode.id}&list=${queuedEpisode?.source.playlistId ?? activeCollection.playlistId}`
+    ? `https://www.youtube.com/watch?v=${currentEpisode.id}`
     : `https://www.youtube.com/playlist?list=${activeCollection.playlistId}`;
+  const displayDuration = state.duration || currentEpisode?.durationSec || 0;
+  const atStart = useClock((clock) => clock.currentTime < 1);
+  const ambientTitle = currentEpisode ? leadTitle(currentEpisode) : null;
   const { listenerCount, status: presenceStatus } = useListenerPresence(
     (queuedEpisode?.source.channelId as ChannelId | undefined) ?? activeChannelId,
     currentEpisode?.id,
   );
-  const progress = tuningAnim
-    ? 0.5
-    : state.duration > 0
-    ? state.currentTime / state.duration
-    : 0;
-
-  const formatTime = (seconds: number) => {
-    if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
-    return `${mins}:${secs}`;
-  };
-
   return (
     <div
-      className={`app channel-${activeChannel.id}${stationTuning ? " station-tuning" : ""}`}
+      className={`app channel-${activeChannel.id}${stationTuning ? " station-tuning" : ""}${state.isPlaying ? " on-air" : ""}${lightsDown ? " lights-down" : ""}`}
       style={{ "--channel-accent": activeChannel.accent } as CSSProperties}
     >
       <div id={`${PLAYER_CONTAINER_ID}-mount`} className="hidden-player-slot" />
-      <div id={`${PLAYER_CONTAINER_ID}-catalogue-mount`} className="hidden-player-slot" />
 
-      <div
-        key={playbackCollection.artwork}
-        className="scene"
-        style={{ backgroundImage: `url(${playbackCollection.artwork || playbackChannel.defaultArtwork})` }}
-        aria-hidden
-      />
-      <div className="scene-shade" aria-hidden />
+      <Backdrop artwork={sceneArtwork} videoId={queuedEpisode?.id} onAir={state.isPlaying} />
+      <StoryTitleCard episode={queuedEpisode} isPlaying={state.isPlaying} suppressed={overlayOpen} />
+      {currentEpisode && (
+        <div className="ambient-caption" aria-hidden={!lightsDown}>
+          <span className="ambient-on-air"><i /> {state.isPlaying ? "On air" : "Standing by"} · {currentEpisode.programme}</span>
+          <strong className={ambientTitle?.bengaliLeads ? "bengali" : ""}>{ambientTitle?.main}</strong>
+          <span className="ambient-meta">
+            {[ambientTitle?.sub, currentEpisode.writer, currentEpisode.partCount > 1 ? `Part ${currentEpisode.part} of ${currentEpisode.partCount}` : null].filter(Boolean).join("  ·  ")}
+          </span>
+          <AmbientProgress fallbackDuration={displayDuration} />
+        </div>
+      )}
 
       <header className="topbar">
         <div className="topbar-cluster">
@@ -291,25 +326,24 @@ function App() {
             <div className={`signal-meter${state.isBuffering || stationTuning ? " searching" : ""}`} aria-label={stationTuning ? "Searching for signal" : "Signal locked"}>
               {[1, 2, 3, 4].map((bar) => <i key={bar} />)}
             </div>
-            <span className="console-mode">FM · ARCHIVE · STEREO</span>
-          </div>
-          <div className="player-content">
-          <NowPlayingCard episode={currentEpisode} isPlaying={state.isPlaying} contextLabel={queuedEpisode?.source.collectionLabel ?? activeCollection.label} />
-          <div className="player-progress">
-            <SignalWaveform
-              progress={progress}
-              isPlaying={state.isPlaying}
-              isSearching={tuningAnim || state.isBuffering || stationTuning}
-              disabled={tuningAnim || state.duration <= 0}
-              onSeek={(fraction) => {
-                if (state.duration > 0) seekTo(fraction * state.duration);
-              }}
-            />
-            <div className="time-row">
-              <span>{formatTime(state.currentTime)}</span>
-              <span>{formatTime(state.duration)}</span>
+            <div className="night-controls" role="group" aria-label="Night listening">
+              <button type="button" className={`night-btn${roomTone.on ? " active" : ""}`} onClick={roomTone.toggle} aria-pressed={roomTone.on} title="Rain under the story (r)">
+                <CloudRain size={11} /> Rain
+              </button>
+              <button type="button" className={`night-btn${sleep.mode !== "off" ? " active" : ""}`} onClick={sleep.cycle} title="Sleep timer: 15, 30, 60 min or end of story (t)" aria-label={`Sleep timer: ${sleep.mode === "off" ? "off" : sleep.mode === "story" ? "end of story" : `${sleep.mode} minutes`}`}>
+                <Moon size={11} /> {sleepLabel(sleep.mode, sleep.remainingMs)}
+              </button>
             </div>
           </div>
+          <div className="player-content">
+          <NowPlayingCard episode={currentEpisode} isPlaying={state.isPlaying} contextLabel={queuedEpisode?.source.label ?? activeCollection.label} frequency={activeChannel.frequency} resumeAt={!state.isPlaying && atStart && currentEpisode ? savedPosition(currentEpisode.id) : 0} formatTime={formatTime} />
+          <PlayerProgress
+            fallbackDuration={displayDuration}
+            isPlaying={state.isPlaying}
+            isSearching={tuningAnim || state.isBuffering || stationTuning}
+            tuning={tuningAnim}
+            onSeek={seekTo}
+          />
 
           <TransportControls
             isPlaying={state.isPlaying}
@@ -348,7 +382,7 @@ function App() {
         </div>
         <div className="archive-actions">
           <button type="button" className="library-trigger" onClick={() => setShowGuide(true)}>
-            <Headphones size={15} /> Explore programme guide <span>{activeChannel.collections.length}</span>
+            <Headphones size={15} /> Explore programme guide <span>{channelStoryCount}</span>
           </button>
           <button type="button" className="queue-trigger" onClick={() => setShowEpisodes(true)}>
             <ListMusic size={14} /> Current queue <span>{String(upNextCount).padStart(2, "0")}</span>
@@ -378,30 +412,26 @@ function App() {
         <ProgrammeGuide
           channel={activeChannel}
           collection={activeCollection}
-          episodes={state.episodes}
-          currentIndex={currentCatalogueIndex}
+          catalogue={catalogue}
+          catalogueFailed={catalogueFailed}
+          currentStoryId={queuedEpisode?.storyId}
           stationCode={stationCode}
           onClose={() => setShowGuide(false)}
           onSelectChannel={selectChannel}
           onSelectCollection={setActiveCollectionId}
-          onPlayEpisode={(index) => { playCatalogueIndex(index); setShowGuide(false); }}
-          onAddEpisode={addEpisode}
-          onPlayCollection={() => { playCollection(false); setShowGuide(false); }}
-          onShuffleCollection={() => { playCollection(true); setShowGuide(false); }}
-          onAddCollection={addCollection}
-          onPlayWriter={(collections, shuffle) => {
-            void playPlaylistGroup(collections.map(toQueueInput), shuffle);
-          }}
-          onAddWriter={(collections) => {
-            void addPlaylistGroup(collections.map(toQueueInput));
-          }}
-          isWriterQueueBuilding={state.isQueueBuilding}
-          queuedIds={queuedIds}
+          onPlayStory={(story, group) => { playNow(storyEpisodes(story, sourceFor(group))); setShowGuide(false); }}
+          onAddStory={(story, group) => addEpisodes(storyEpisodes(story, sourceFor(group)))}
+          onPlayGroup={(group, shuffle) => { playEpisodes(storiesToEpisodes(group.stories, sourceFor(group)), shuffle); setShowGuide(false); }}
+          onAddGroup={(group) => addEpisodes(storiesToEpisodes(group.stories, sourceFor(group)))}
+          isQueued={isQueued}
         />
       )}
 
       <footer className="footer">
         <span>Unofficial fan tribute · Audio streams from YouTube</span>
+        <button type="button" className="footer-quality" onClick={effects.cycle} title="Visual effects: auto, full or lite (q)">
+          Effects · {effects.setting === "auto" ? `Auto (${effects.quality})` : effects.setting === "full" ? "Full" : "Lite"}
+        </button>
         <button type="button" className="shortcut-hint" onClick={() => setShowShortcuts(true)}>
           Keyboard controls&nbsp; ?
         </button>

@@ -1,0 +1,858 @@
+{
+ "_help": "How each recurring series is handled. lead = first title segment (case and spelling folded); pattern = regex tried on the whole title first. mode: anthology (each video is its own story, titled by its other segments), serial (all videos are parts of one story, numbered by Ep/Part), exclude (not a story).",
+ "series": [
+  {
+   "lead": "Sunday Suspense",
+   "aliases": [
+    "SundaySuspense",
+    "Sunday Suspense Classics",
+    "Sunday Suspense Originals",
+    "Best of Sunday Suspense",
+    "সানডে সাসপেন্স"
+   ],
+   "mode": "anthology",
+   "programme": "Sunday Suspense"
+  },
+  {
+   "lead": "Sunday Nonsense",
+   "mode": "anthology",
+   "programme": "Sunday Suspense",
+   "genres": [
+    "comedy"
+   ],
+   "aliases": [
+    "SundayNonsense",
+    "#SundayNonsense"
+   ]
+  },
+  {
+   "lead": "Friday Classics",
+   "aliases": [
+    "Best of Friday Classics"
+   ],
+   "mode": "anthology",
+   "programme": "Friday Classics"
+  },
+  {
+   "lead": "Haar Heem Horror",
+   "aliases": [
+    "Haar Heem Horror Maha Episode",
+    "হাড় হিম হরর"
+   ],
+   "mode": "anthology",
+   "programme": "Haar Heem Horror",
+   "genres": [
+    "horror"
+   ]
+  },
+  {
+   "lead": "Horror Stories Back to Back",
+   "aliases": [
+    "Best of Horror Stories",
+    "Best Of World Crime"
+   ],
+   "mode": "exclude",
+   "reason": "duplicate"
+  },
+  {
+   "lead": "PremDotCom",
+   "aliases": [
+    "Prem Dot Com"
+   ],
+   "mode": "anthology",
+   "programme": "PremDotCom",
+   "genres": [
+    "romance"
+   ],
+   "pattern": "^#?prem\\s*dot\\s*com"
+  },
+  {
+   "lead": "Crime Katha",
+   "mode": "anthology",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Bharat Prem Katha",
+   "mode": "anthology",
+   "programme": "Times of Puraan",
+   "genres": [
+    "mythology",
+    "romance"
+   ],
+   "writerIds": [
+    "subodh"
+   ]
+  },
+  {
+   "lead": "Golpo Mancho",
+   "aliases": [
+    "গল্পমঞ্চ"
+   ],
+   "mode": "anthology",
+   "programme": "Golpo Mancho"
+  },
+  {
+   "lead": "Golpo Bari",
+   "mode": "anthology",
+   "programme": "Golpo Bari"
+  },
+  {
+   "lead": "Rajkahini",
+   "aliases": [
+    "রাজকাহিনী"
+   ],
+   "mode": "anthology",
+   "programme": "Golpo Goldmine",
+   "genres": [
+    "historical"
+   ],
+   "writerIds": [
+    "abanindranath"
+   ]
+  },
+  {
+   "lead": "Choloboshajaak",
+   "aliases": [
+    "Talk Jhaal Mishti",
+    "Sunday Suspense Live",
+    "সানডে সাসপেন্স লাইভ",
+    "'Deep' Thoughts.... with Mir"
+   ],
+   "mode": "exclude",
+   "reason": "talk-show"
+  },
+  {
+   "lead": "Pratham Aalo",
+   "aliases": [
+    "প্রথম আলো"
+   ],
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Pratham Aalo",
+   "titleBn": "প্রথম আলো",
+   "writerIds": [
+    "sunil"
+   ],
+   "genres": [
+    "historical",
+    "drama"
+   ]
+  },
+  {
+   "lead": "Arabian Nights",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "writerIds": [],
+   "genres": [
+    "fantasy"
+   ],
+   "pattern": "arabian\\s*nights|আরব্য\\s*রজনী",
+   "titleEn": "Arabian Nights",
+   "titleBn": "আরব্য রজনী"
+  },
+  {
+   "lead": "Srikanto",
+   "aliases": [
+    "শ্রীকান্ত",
+    "শরৎচন্দ্রের শ্রীকান্ত"
+   ],
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Srikanto",
+   "titleBn": "শ্রীকান্ত",
+   "writerIds": [
+    "sarat-chandra"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Ullashkar",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Ullashkar",
+   "titleBn": "উল্লাসকর",
+   "writerIds": [
+    "debarati"
+   ],
+   "genres": [
+    "historical"
+   ]
+  },
+  {
+   "lead": "Kachher Manush",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Kachher Manush",
+   "titleBn": "কাছের মানুষ",
+   "writerIds": [
+    "suchitra"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Kaacher Dewal",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Kaacher Dewal",
+   "titleBn": "কাচের দেওয়াল",
+   "writerIds": [
+    "suchitra"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Hemanter Pakhi",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Hemanter Pakhi",
+   "titleBn": "হেমন্তের পাখি",
+   "writerIds": [
+    "suchitra"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Arjun",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Arjun",
+   "titleBn": "অর্জুন",
+   "writerIds": [
+    "sunil"
+   ],
+   "genres": [
+    "adventure",
+    "detective"
+   ]
+  },
+  {
+   "lead": "Chhayapothik",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Chhayapothik",
+   "titleBn": "ছায়াপথিক",
+   "writerIds": [
+    "saradindu"
+   ],
+   "genres": [
+    "historical"
+   ]
+  },
+  {
+   "lead": "Aranyer Dinratri",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Aranyer Dinratri",
+   "titleBn": "অরণ্যের দিনরাত্রি",
+   "writerIds": [
+    "sunil"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Bishbrikkho",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Bishbrikkho",
+   "titleBn": "বিষবৃক্ষ",
+   "writerIds": [
+    "bankim"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Krishnakanter Will",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Krishnakanter Will",
+   "titleBn": "কৃষ্ণকান্তের উইল",
+   "writerIds": [
+    "bankim"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Bisher Dhnowa",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Bisher Dhnowa",
+   "titleBn": "বিষের ধোঁয়া",
+   "writerIds": [
+    "saradindu"
+   ],
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Bijaylakshmi",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Bijaylakshmi",
+   "titleBn": "বিজয়লক্ষ্মী",
+   "writerIds": [
+    "saradindu"
+   ],
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Rimjhim",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Rimjhim",
+   "titleBn": "রিমঝিম",
+   "writerIds": [
+    "saradindu"
+   ],
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Compass",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Compass",
+   "titleBn": "কম্পাস",
+   "writerIds": [
+    "smaranjit"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Noukadoobi",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Noukadoobi",
+   "titleBn": "নৌকাডুবি",
+   "writerIds": [
+    "rabindranath"
+   ],
+   "genres": [
+    "drama",
+    "romance"
+   ]
+  },
+  {
+   "lead": "Bou Thakuranir Haat",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Bou Thakuranir Haat",
+   "titleBn": "বউ ঠাকুরানীর হাট",
+   "writerIds": [
+    "rabindranath"
+   ],
+   "genres": [
+    "historical"
+   ]
+  },
+  {
+   "lead": "Chandranath",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Chandranath",
+   "titleBn": "চন্দ্রনাথ",
+   "writerIds": [
+    "sarat-chandra"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Patajhorar Morshume",
+   "pattern": "পাতাঝরার মরশুমে|patajhorar",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Patajhorar Morshume",
+   "titleBn": "পাতাঝরার মরশুমে",
+   "writerIds": [
+    "smaranjit"
+   ],
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Molla Naseeruddin-er Golpo",
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Mollah Naseeruddin-er Golpo",
+   "titleBn": "মোল্লা নাসিরুদ্দিনের গল্প",
+   "writerIds": [
+    "satyajit"
+   ],
+   "genres": [
+    "comedy"
+   ]
+  },
+  {
+   "lead": "নষ্ট মেয়ের উপাখ্যান",
+   "aliases": [
+    "Nashto Meyer Upakhyan"
+   ],
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Nashto Meyer Upakhyan",
+   "titleBn": "নষ্ট মেয়ের উপাখ্যান",
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Mahabharat",
+   "mode": "serial",
+   "programme": "Times of Puraan",
+   "titleEn": "Mahabharat",
+   "titleBn": "মহাভারত",
+   "genres": [
+    "mythology"
+   ]
+  },
+  {
+   "lead": "Krishna Katha",
+   "mode": "serial",
+   "programme": "Times of Puraan",
+   "titleEn": "Krishna Katha",
+   "titleBn": "কৃষ্ণ কথা",
+   "genres": [
+    "mythology"
+   ]
+  },
+  {
+   "lead": "Mahamayar Golpo",
+   "mode": "serial",
+   "programme": "Times of Puraan",
+   "titleEn": "Mahamayar Golpo",
+   "titleBn": "মহামায়ার গল্প",
+   "genres": [
+    "mythology"
+   ]
+  },
+  {
+   "lead": "Mahakalir Katha",
+   "mode": "anthology",
+   "programme": "Times of Puraan",
+   "genres": [
+    "mythology"
+   ],
+   "aliases": [
+    "Mahakali Katha"
+   ]
+  },
+  {
+   "lead": "Sarkari Chakri",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "comedy"
+   ]
+  },
+  {
+   "lead": "Detective Monomoy Tantrik",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "detective",
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Amarabati",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "horror"
+   ]
+  },
+  {
+   "lead": "Raat Ekhono Sesh Hoyni",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Jibak Katha",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Jokhon Eshechile",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Babushona Shone Na",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "comedy"
+   ]
+  },
+  {
+   "lead": "Side Line",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Adrishya Chaya",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "horror"
+   ]
+  },
+  {
+   "lead": "Ekti Dhusar Rupkatha",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "romance",
+    "drama"
+   ]
+  },
+  {
+   "lead": "Detective Jojo",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "detective",
+    "comedy"
+   ]
+  },
+  {
+   "lead": "Shurur Shesh",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "historical",
+    "drama"
+   ]
+  },
+  {
+   "lead": "Hotel Elgin Inn",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "drama",
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Uttore Jojo",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Atiter Andhokar",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Sei Canvas",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Truth or Scare",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "horror"
+   ]
+  },
+  {
+   "lead": "Fear Factory",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "horror"
+   ]
+  },
+  {
+   "lead": "Sporsho",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Ghost Office",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "horror"
+   ]
+  },
+  {
+   "lead": "Matir Putul",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Jheel Par",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Mukhosher Arale",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller",
+    "adventure"
+   ]
+  },
+  {
+   "lead": "Shorojontro",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Calling Bell",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Ashavari Rupkatha",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Bhoot Hoite Shabdhan",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "horror",
+    "comedy"
+   ]
+  },
+  {
+   "lead": "Bollei Hoy Nahole Noy",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "fantasy",
+    "comedy"
+   ]
+  },
+  {
+   "lead": "Tomay Notun Kore Pabo Bole",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Teestar Mohona",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Saat Paake Shesh",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "romance",
+    "drama"
+   ]
+  },
+  {
+   "lead": "Tukro Tukro",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Prem Up",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Prem Up Season 2",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Prem Parbon",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Mithilapuri",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "historical",
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Konkal Ki Kotha Bole ?",
+   "aliases": [
+    "Konkal Ki Kotha Bole"
+   ],
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Bhoot Naki Adbhoot",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "horror"
+   ]
+  },
+  {
+   "lead": "Path Bendhe Dilo",
+   "aliases": [
+    "পথ বেঁধে দিল"
+   ],
+   "mode": "serial",
+   "programme": "Golpo Goldmine",
+   "titleEn": "Path Bendhe Dilo",
+   "titleBn": "পথ বেঁধে দিল",
+   "writerIds": [
+    "saradindu"
+   ],
+   "genres": [
+    "romance"
+   ]
+  },
+  {
+   "lead": "Robir Chithir Goppo",
+   "pattern": "রবির চিঠির গপ্পো",
+   "mode": "serial",
+   "programme": "Goppo Mir-er Thek",
+   "titleEn": "Robir Chithir Goppo",
+   "titleBn": "রবির চিঠির গপ্পো",
+   "writerIds": [
+    "rabindranath"
+   ],
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "Debipokkho",
+   "mode": "exclude",
+   "reason": "talk-show"
+  },
+  {
+   "lead": "Kanchan Matir Mala",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Mohan Samanta",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Polatok",
+   "mode": "serial",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "drama"
+   ]
+  },
+  {
+   "lead": "World Crime",
+   "mode": "anthology",
+   "programme": "Mirchi Bangla Originals",
+   "genres": [
+    "thriller"
+   ]
+  },
+  {
+   "lead": "Kali Katha",
+   "pattern": "kali\\s*katha|কালী\\s*কথা",
+   "mode": "anthology",
+   "programme": "Times of Puraan",
+   "genres": [
+    "mythology"
+   ]
+  }
+ ]
+}

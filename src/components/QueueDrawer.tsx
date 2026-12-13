@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, ListPlus, Play, Trash2 } from "lucide-react";
 import type { QueueEpisode } from "../episodes";
+import { storyDisplayTitle } from "../storyCatalogue";
 import { handleThumbError, ytThumb } from "../utils/thumbnail";
 
 interface QueueDrawerProps {
@@ -13,9 +14,10 @@ interface QueueDrawerProps {
   onExplore: () => void;
 }
 
-const displayTitle = (episode: QueueEpisode) => episode.titleIsFallback && episode.titleBn
-  ? episode.titleBn
-  : episode.titleEn;
+const displayTitle = (episode: QueueEpisode) => {
+  const title = storyDisplayTitle(episode).primary;
+  return episode.partCount > 1 ? `${title} · Part ${episode.part}/${episode.partCount}` : title;
+};
 
 export function QueueDrawer({ queue, currentIndex, hasPlaybackStarted, onPlay, onRemove, onMove, onClear, onExplore }: QueueDrawerProps) {
   const current = queue[currentIndex];
@@ -40,7 +42,7 @@ export function QueueDrawer({ queue, currentIndex, hasPlaybackStarted, onPlay, o
           <img src={ytThumb(current.id)} onError={(event) => handleThumbError(event, current.id)} alt="" />
           <div>
             <strong>{displayTitle(current)}</strong>
-            <span>{current.source.collectionLabel}</span>
+            <span>{current.source.label}</span>
           </div>
         </div>
       </section>
@@ -61,7 +63,7 @@ export function QueueDrawer({ queue, currentIndex, hasPlaybackStarted, onPlay, o
                   <img src={ytThumb(episode.id)} onError={(event) => handleThumbError(event, episode.id)} alt="" loading="lazy" />
                   <span className="queue-item-copy">
                     <strong>{displayTitle(episode)}</strong>
-                    <small>{episode.source.collectionLabel}</small>
+                    <small>{episode.source.label}</small>
                   </span>
                   <Play size={13} />
                 </button>
