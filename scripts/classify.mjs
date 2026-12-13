@@ -64,6 +64,27 @@ const fold = (text = "") => {
   return value;
 };
 
+// A spelling-proof key for people's names: honorifics dropped, surname
+// variants folded (Banerjee = Bandyopadhyay, Mandal = Mondal, Chakrabarti =
+// Chakraborty), then vowels and h removed so "Suddhasatwa" = "Shuddhasattwa".
+const NAME_KEY_VARIANTS = [
+  [/\b(?:late|dr|sri|shri|sree|smt|mirchi|rj|sir)\b/g, " "],
+  [/\b(?:badyopadhyay|bandhyopadhyay|bandyopadhay|banerje)\b/g, "bandyopadhyay"],
+  [/\bmukhopahdyay\b/g, "mukhopadhyay"],
+  [/\b(?:gangapadhyay|gangopadhyay)\b/g, "gangopadhyay"],
+  [/\b(?:mandal|mondol|mandol)\b/g, "mondal"],
+  [/\b(?:chakrabarti|chakraborti|chakravarty|chakrabarty|chakroborty)\b/g, "chakraborty"],
+  [/\b(?:chowdhury|choudhury|chaudhuri|chaudhury|roychowdhury)\b/g, "chowdhury"],
+  [/\b(?:parasharuram|parasuram|parushuram|rajsekhar basu|rajeshekhar basu|rajshekhar basu)\b/g, "parashuram"],
+  [/\brabindranatha\b/g, "rabindranath"],
+  [/\bniharanjan\b/g, "nihar ranjan"],
+];
+const nameKey = (name = "") => {
+  let value = fold(name.replace(/\(.*?\)/g, " "));
+  for (const [pattern, replacement] of NAME_KEY_VARIANTS) value = value.replace(pattern, replacement);
+  return value.split(/\s+/).filter(Boolean).map((word) => word.replace(/[aeiouyhw]+/g, "").replace(/(.)\1+/g, "$1")).join(" ");
+};
+
 const splitTitle = (title) => clean(title)
   .split(/\s*[|।]\s*|\s+[–—-]\s+/)
   .map((segment) => segment.replace(/^#/, "").trim())
@@ -146,9 +167,16 @@ class WriterIndex {
   }
 
   rejected = new Set();
+  byKey = new Map();
 
   add(writer, aliases = []) {
     if (!this.byId.has(writer.id)) this.byId.set(writer.id, { ...writer });
+    for (const name of [writer.nameEn, ...aliases, ...(writer.aliases ?? [])].filter(Boolean)) {
+      const key = nameKey(name);
+      if (key && !this.byKey.has(key)) this.byKey.set(key, writer.id);
+      const words = key.split(" ");
+      if (words.length > 2 && !this.byKey.has(`${words[0]} ${words.at(-1)}`)) this.byKey.set(`${words[0]} ${words.at(-1)}`, writer.id);
+    }
     for (const name of [writer.nameEn, writer.nameBn, ...aliases, ...(writer.aliases ?? [])].filter(Boolean)) {
       const key = fold(name.replace(/\(.*?\)/g, ""));
       if (key.length >= 5) this.matchers.push({ key, id: writer.id });
@@ -170,9 +198,12 @@ class WriterIndex {
 
   // A name the catalogue has not met yet, e.g. the writer of an original drama.
   resolveName(name) {
-    const trimmed = clean(name).replace(/[’']s\b.*$/, "").replace(/[.,;:]+$/, "");
+    const trimmed = clean(name).replace(/[’']s\b.*$/, "").replace(/[.,;:]+$/, "").replace(/^(?:late|dr\.?|sri|shri)\s+/i, "").replace(/\b([A-Z])\.(?=[A-Z])/g, "$1. ");
     if (trimmed.length < 4 || trimmed.split(" ").length > 5 || NOT_A_WRITER.test(trimmed) || this.rejected.has(fold(trimmed))) return undefined;
-    const known = this.matchSegment(trimmed) ?? this.findIn(trimmed);
+    const key = nameKey(trimmed);
+    const words = key.split(" ");
+    const known = this.matchSegment(trimmed) ?? this.findIn(trimmed) ?? this.byKey.get(key)
+      ?? (words.length > 2 ? this.byKey.get(`${words[0]} ${words.at(-1)}`) : undefined);
     if (known) return known;
     const id = slug(trimmed);
     if (!id) return undefined;
@@ -181,12 +212,85 @@ class WriterIndex {
   }
 
   list() {
-    return [...this.byId.values()].map(({ id, nameEn, nameBn }) => ({ id, nameEn, ...(nameBn ? { nameBn } : {}) }));
+    return [...this.byId.values()].map(({ id, nameEn, nameBn, kind }) => ({ id, nameEn, ...(nameBn ? { nameBn } : {}), ...(kind ? { kind } : {}) }));
   }
 }
 
-const WRITTEN_BY = /(?<![Ii]ntroduction[ \t])(?:[Ww]ritten|[Pp]enned|[Ss]tory|[Aa]dapted from a story)[ \t]+[Bb]y[ \t]*[-–:]?[ \t]*([A-Z][A-Za-z.]+(?:[ \t]+(?!Narrat|Story|Plot|Sound|Voice|Music)[A-Z(][A-Za-z.()]+){0,3})/;
 const TITLE_BY = /^(.+?)\s+by\s+(.+)$/i;
+
+// ---------- description credits ----------
+// Audio dramas credit two different people: who wrote the original story and
+// who wrote the audio script. The catalogue files a story under the original
+// author and keeps the scriptwriter as its adapter.
+// "Original story by X", "Story by X", "Based on a story by X", "মূল গল্প – X".
+const ORIGINAL_EXPLICIT = /^\s*(?:original\s+stor(?:y|ies)\s*(?:by\b)?|stor(?:y|ies)\s+(?:written\s+)?by\b|based\s+on\s+(?:a\s+|the\s+)?(?:short\s+)?(?:story|novel|work)s?\s+(?:written\s+)?by\b|from\s+the\s+(?:story|novel)\s+by\b|মূল\s*(?:গল্প|কাহিনি|কাহিনী))\s*[-–—:]*\s*(.+)$/i;
+// "Mirchi Bangla presents D.H. Lawrence’s provocative masterpiece …"
+const PRESENTS_AUTHOR = /\bpresents\s+((?:[A-Z][A-Za-z.]*\.?\s*){1,4}?)[’']s\s/;
+// "Story – X" / "কাহিনি: X" also introduces story titles, so X must be a known writer.
+const ORIGINAL_BARE = /^\s*(?:stor(?:y|ies)|কাহিনি|কাহিনী|গল্প)\s*[-–—:]+\s*(.+)$/i;
+// People who wrote the piece itself (in-house originals): can stand as the writer.
+const AUTHOR_CREDIT = /^\s*(?:written|penned|writer|story\s*(?:&|and)\s*(?:script|screenplay)|script(?:ed)?|script\s*writer|screenplay|লেখা|লেখক|কলমে|চিত্রনাট্য)\s*(?:by\b)?\s*[-–—:]*\s*(?:by\b)?\s*[-–—:]*\s*(.+)$/i;
+// People who adapted, translated or dramatised someone else's story: adapter only.
+const ADAPTER_CREDIT = /^\s*(?:(?:radio|audio)\s+)?(?:adapt(?:ed|ation)|translat(?:ed|ion)|dramati[sz](?:ed|ation)|নাট্যরূপ|রূপান্তর|অনুবাদ)(?:\s*(?:&|and)\s*(?:adapt(?:ed|ation)|translat(?:ed|ion)|script|screenplay|dramati[sz]ation))?\s*(?:by\b)?\s*[-–—:]*\s*(?:by\b)?\s*[-–—:]*\s*(.+)$/i;
+// Credit words that are roles, not names ("Story Supervision", "Plot", "Narration").
+const ROLE_WORD = /^(?:plot|supervision|introduction|oversight|adapted|adaptation|narration|narrator|direction|director|presenter|presentation|mentoring|mentor|team|word\s*doc|concept|idea|research|design|script|screenplay|music|sound|voice|cast|production|producer|editing|editor|translation|translator)\b/i;
+
+// Lines that name performers and crew, never the writer.
+const CAST_LINE = /^\s*(?:narrat|voice|cast|sound|music|mix|edit|record|produc|direct|host|present|concept|special\s+thanks|thanks|feat|ft\b|featuring|starring|guest|artwork|illustrat|poster|camera|video|singer|song|lyrics|creative|rupai|character)/i;
+const ROLE_LINE = /^\s*[^:\-–—]{2,40}\s*[-–—:]\s*(?:mirchi\s+)?[A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?\s*$/;
+
+function cleanCreditName(raw) {
+  let name = raw
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/^[\s"“'‘(@]+|[\s"”'’).,;!]+$/g, "")
+    .replace(/^(?:mirchi|rj|dr\.?|sri|shri)\s+/i, "")
+    .split(/\s*(?:,|&|\band\b|\||\/|\s-\s|\(|।)\s*/)[0]
+    .trim();
+  name = name.replace(/[’']s\b.*$/, "").trim();
+  return name;
+}
+
+/**
+ * Credit names read from the description: original (who wrote the story),
+ * bare (a "Story – X" line, trusted only for known writers), author (who wrote
+ * this piece) and adapter (who adapted or translated it).
+ */
+// Consonant skeleton: "Ek Ratri" and "Ek Raatri" compare equal.
+const skeleton = (text) => fold(text).replace(/[aeiouyh\s]+/g, "");
+
+function parseDescriptionCredits(description = "", titles = [], fullTitle = "") {
+  const titleKeys = new Set(titles.filter(Boolean).map(fold));
+  const titleSkeletons = titles.filter(Boolean).map(skeleton).filter(Boolean);
+  // Explicit credits only need to differ from the story title; a bare "Story – X"
+  // must not appear in the YouTube title at all (which often holds the story name).
+  const isTitle = (name, bare) => titleKeys.has(fold(name))
+    || titleSkeletons.some((title) => skeleton(name).length >= 3 && title === skeleton(name))
+    || (bare && skeleton(name).length >= 3 && skeleton(fullTitle).includes(skeleton(name)));
+  const credits = {};
+  for (const line of description.split("\n").slice(0, 40)) {
+    if (CAST_LINE.test(line)) continue;
+    for (const [role, pattern] of [["original", ORIGINAL_EXPLICIT], ["adapter", ADAPTER_CREDIT], ["author", AUTHOR_CREDIT], ["bare", ORIGINAL_BARE]]) {
+      if (credits[role]) continue;
+      const match = line.match(pattern);
+      if (!match) continue;
+      const name = cleanCreditName(match[1]);
+      if (!name || ROLE_WORD.test(name) || isTitle(name, role === "bare") || !NAME_LIKE.test(name) || name.split(/\s+/).length > 4 || /\d/.test(name)) continue;
+      credits[role] = name;
+      break; // one role per line
+    }
+  }
+  if (!credits.original) {
+    const presented = description.slice(0, 300).match(PRESENTS_AUTHOR)?.[1]?.trim();
+    // …unless that person is the narrator or a performer ("Narration – X").
+    const performer = presented && description.split("\n").some((line) => (CAST_LINE.test(line) || ROLE_LINE.test(line)) && fold(line).includes(fold(presented)));
+    if (presented && !performer && !/^(?:Mirchi|Sunday|Friday|Golpo|Haar|Times|Goppo|Bengali|Bangla|A|An|The)\b/.test(presented) && !isTitle(presented, false)) credits.original = presented;
+  }
+  return credits;
+}
+
+/** The description with performer and crew lines removed, for name spotting. */
+const descriptionWithoutCast = (description = "") =>
+  description.split("\n").filter((line) => !CAST_LINE.test(line) && !ROLE_LINE.test(line)).join("\n");
 
 // ---------- segment roles ----------
 
@@ -211,6 +315,10 @@ const MULTI_STORY = /best\s+of|back\s*(?:2|to)\s*back|marathon|\band\s+more\b|&\
 const TRAILING_CREDIT = /^(.+?)\s*\(([^)]+)\)\s*$/;
 const NAME_LIKE = /^(?:[A-Z][A-Za-z.’'-]*\.?\s+){0,3}[A-Z][A-Za-z.’'-]+(?:\s*\([A-Za-z .]+\))?$|^[ঀ-৿\s.]+$/;
 const NOT_A_WRITER = /^(?:finale|sunday|suspense|golpo|goldmine|friday|haar|times|goppo|gmt|premdotcom|mirchi|mir|radio|bangla|bengali|kolkata|india|season|episode|part|special|classics?|originals?|world|new|best|story|audio)\b|\bmirchi\b|\bbangla\b/i;
+// Programmes written in-house rather than adapted from published stories.
+const IN_HOUSE_PROGRAMMES = new Set(["Haar Heem Horror", "PremDotCom", "Mirchi Bangla Originals", "GMT Shorts", "GMT Onstage"]);
+// Curated character playlists that also hold other stories.
+const MIXED_CHARACTER_LISTS = new Set(["ss-kiriti"]);
 const NAMED_WRITER_PROGRAMMES = new Set(["Sunday Suspense", "Friday Classics", "Golpo Goldmine", "Golpo Bari", "Golpo Mancho"]);
 const CHARACTER_GENRES = {
   "ss-feluda": ["detective"], "ss-byomkesh": ["detective"], "ss-kiriti": ["detective", "horror"], "ss-eken": ["detective", "comedy"],
@@ -304,6 +412,13 @@ async function main() {
   const { writers: catalogueWriters, collections } = await readCatalogueSource();
   const seriesConfig = (await readJson("data/curation/series.json", { series: [] })).series;
   const overrides = await readJson("data/curation/overrides.json", { writers: [], videos: {}, stories: {} });
+  // Recurring characters (data/curation/characters.json).
+  const characterList = (await readJson("data/curation/characters.json", { characters: [] })).characters.map((character) => ({
+    ...character,
+    titleRe: new RegExp(character.title, "i"),
+    castRe: character.cast ? new RegExp(character.cast, "i") : undefined,
+  }));
+  const charactersById = new Map(characterList.map((character) => [character.id, character]));
   const writerGenreMap = new Map(Object.entries((await readJson("data/curation/writer-genres.json", { writers: {} })).writers).map(([name, genres]) => [fold(name.replace(/\(.*?\)/g, "")), genres]));
 
   const writers = new WriterIndex(catalogueWriters);
@@ -385,31 +500,49 @@ async function main() {
     });
     const picked = pickTitle(titleSegments, ctx);
 
-    // Writers: hand rule > title > curated collection > description.
+    // Writers: hand rule > original-story credit > title byline > curated
+    // collection > writer named in the title (programmes that name writers
+    // there) > script credit > a known writer mentioned in the description.
     const writerIds = new Set(override.writerIds ?? (override.writer ? [writers.resolveName(override.writer)].filter(Boolean) : undefined) ?? rule?.writerIds ?? []);
     // A rule with writerIds: [] means "no single writer" (folk tales, epics).
     let writerSource = writerIds.size || Array.isArray(rule?.writerIds) ? "rule" : undefined;
+    const credits = parseDescriptionCredits(video.description, [picked.titleEn, picked.titleBn], video.title);
+    const resolveCredit = (name) => name ? writers.matchSegment(name) ?? writers.findIn(name) ?? writers.resolveName(name) : undefined;
+    const knownWriter = (name) => {
+      const id = name ? writers.matchSegment(name) ?? writers.findIn(name) : undefined;
+      return id && !writers.byId.get(id)?.discovered ? id : undefined;
+    };
+    const fromAdapter = resolveCredit(credits.adapter);
+    const fromAuthor = resolveCredit(credits.author);
     if (!writerSource) {
+      const fromOriginal = resolveCredit(credits.original) ?? knownWriter(credits.bare)
+        ?? (credits.bare && credits.bare.trim().split(/\s+/).length >= 2 ? resolveCredit(credits.bare) : undefined);
+      const namesWriters = NAMED_WRITER_PROGRAMMES.has(programme);
       // Anthology titles read "Programme | Story | গল্প | Writer | Mirchi Bangla":
       // a name-shaped segment after the title is the writer.
       const usedAsTitle = new Set([picked.titleEn, picked.titleBn].filter(Boolean).map(fold));
-      const nameSegment = NAMED_WRITER_PROGRAMMES.has(programme)
+      const nameSegment = namesWriters
         ? titleSegments.find((segment) => !usedAsTitle.has(fold(segment)) && NAME_LIKE.test(segment) && !GENERIC_SEGMENT.test(segment) && !NOT_A_WRITER.test(segment) && !genresIn(segment).length)
         : undefined;
-      const fromSegment = (gmt?.writer ? titleWriter : undefined)
-        ?? segments.map((segment) => writers.matchSegment(segment)).find(Boolean)
-        ?? titleWriter
-        ?? writers.findIn(segments.slice(1).join(" | "))
-        ?? (nameSegment ? writers.resolveName(nameSegment) : undefined);
+      const fromByline = titleWriter;
       const fromCollection = curated.find((entry) => entry.writerId)?.writerId
         ?? curated.map((entry) => entry.sourceWriter && writers.resolveName(entry.sourceWriter)).find(Boolean);
-      const credit = video.description.match(WRITTEN_BY)?.[1];
-      const fromCredit = credit ? writers.matchSegment(credit) ?? writers.findIn(credit) ?? writers.resolveName(credit) : undefined;
-      const fromDescription = writers.findIn(video.description.slice(0, 400));
-      const found = fromSegment ?? fromCollection ?? fromCredit ?? fromDescription;
+      // Elsewhere title segments list the cast ("Deep | Mir | Ayantika").
+      const fromSegment = namesWriters
+        ? segments.map((segment) => writers.matchSegment(segment)).find(Boolean)
+          ?? writers.findIn(segments.slice(1).join(" | "))
+          ?? (nameSegment ? writers.resolveName(nameSegment) : undefined)
+        : undefined;
+      const fromDescription = writers.findIn(descriptionWithoutCast(video.description).slice(0, 400));
+      // An adaptation credit with no author named means the author is unknown,
+      // not that the adapter wrote it.
+      const mentioned = fromDescription && fromDescription !== fromAdapter ? fromDescription : undefined;
+      const found = fromOriginal ?? fromByline ?? fromSegment ?? fromCollection ?? fromAuthor ?? mentioned;
       if (found) writerIds.add(found);
-      writerSource = fromSegment ? "title" : fromCollection ? "collection" : fromCredit ? "credit" : fromDescription ? "description" : undefined;
+      writerSource = fromOriginal || (found === fromAuthor && fromAuthor) ? "credit" : fromByline || fromSegment ? "title" : fromCollection ? "collection" : fromDescription ? "description" : undefined;
     }
+    // Who adapted or scripted it, when someone else wrote the original story.
+    const adapterIds = [fromAdapter, fromAuthor].filter((id) => id && !writerIds.has(id)).slice(0, 1);
 
     // Genres: hand rule > title > curated collection > channel playlists > description > tags.
     const characterGenres = curated.flatMap((entry) => CHARACTER_GENRES[entry.id] ?? []);
@@ -431,7 +564,33 @@ async function main() {
     ];
     const [genreSource, genres] = genreSources.find(([, found]) => found.length) ?? [undefined, []];
 
-    const characters = [...new Set(curated.filter((entry) => entry.kind === "character").map((entry) => entry.id.replace(/^(?:ss|gmt)-/, "")))];
+    // Characters. Hints carry whether they stand alone ("title": the title names
+    // them) or need the story to be by the character's creator ("creator").
+    // Mixed playlists such as "Kiriti Roy & Horror" don't tag every member.
+    const characterHints = [];
+    for (const entry of curated.filter((entry) => entry.kind === "character" && !MIXED_CHARACTER_LISTS.has(entry.id))) {
+      characterHints.push({ id: entry.id.replace(/^(?:ss|gmt)-/, ""), needsCreator: false });
+    }
+    const titleText = [video.title, picked.titleEn, picked.titleBn].filter(Boolean).join(" | ");
+    const descriptionLines = (video.description ?? "").split("\n").slice(0, 60);
+    const castRoles = descriptionLines
+      .map((line) => line.match(/^\s*([^:\-–—]{2,48}?)(?:\s+[-–—]\s+|\s*[–—:]\s*)\S/)?.[1])
+      .filter(Boolean)
+      .join("\n");
+    // "Dracula-র সৃষ্টিকর্তা Bram Stoker…", "the creator of Feluda" describe the writer.
+    const prose = descriptionWithoutCast(video.description).slice(0, 600)
+      .replace(/\b(?:creator|author|writer|father)\s+of\s+[^,.।;]+/gi, " ")
+      .replace(/\S+\s*(?:সৃষ্টিকর্তা|স্রষ্টা|জনক)/g, " ");
+    const proseMentions = characterList.filter((character) => character.titleRe.test(prose));
+    for (const character of characterList) {
+      if (character.titleRe.test(titleText)) characterHints.push({ id: character.id, needsCreator: Boolean(character.strict) });
+      else if (character.castRe && castRoles.split("\n").some((role) => character.castRe.test(role))) characterHints.push({ id: character.id, needsCreator: true });
+      // A description that names several of one creator's characters ("the
+      // creator of Feluda and Shonku…") is talking about the writer, not this story.
+      else if (proseMentions.includes(character) && proseMentions.filter((other) => other.creators.some((id) => character.creators.includes(id))).length === 1) {
+        characterHints.push({ id: character.id, needsCreator: true });
+      }
+    }
 
     let storyKey;
     let titleEn = override.titleEn;
@@ -463,10 +622,12 @@ async function main() {
       titleEn,
       titleBn,
       writerIds: [...writerIds],
+      adapterIds,
       writerSource,
       genres: genres.slice(0, 3),
       genreSource,
-      characters,
+      characterHints,
+      characterOverride: override.characters,
       part: override.part ?? gmt?.part ?? number,
       compilation: override.compilation ?? compilation,
       reviewed: Boolean(override.reviewed),
@@ -531,8 +692,13 @@ async function main() {
       return [...counts.entries()].sort((left, right) => right[1] - left[1]).map(([value]) => value);
     };
     const writerIds = vote((draft) => draft.writerIds).slice(0, 2);
+    const adapterIds = vote((draft) => draft.adapterIds).filter((writerId) => !writerIds.includes(writerId)).slice(0, 1);
     const genres = vote((draft) => draft.genres).slice(0, 3);
-    const characters = vote((draft) => draft.characters);
+    // A character sticks when any part's title names them, or when the story is
+    // by their creator and some part mentions them.
+    const characters = group.find((draft) => draft.characterOverride)?.characterOverride ?? [...new Set(group.flatMap((draft) => draft.characterHints)
+      .filter((hint) => !hint.needsCreator || (charactersById.get(hint.id)?.creators ?? []).some((creator) => writerIds.includes(creator)))
+      .map((hint) => hint.id))];
     const titleEn = group.map((draft) => draft.titleEn).find(Boolean);
     const titleBn = group.map((draft) => draft.titleBn).find(Boolean);
     const totalDurationSec = parts.reduce((sum, part) => sum + part.durationSec, 0);
@@ -557,7 +723,8 @@ async function main() {
       titleEn: storyOverride.titleEn ?? titleEn ?? titleBn ?? head.video.title,
       ...(storyOverride.titleBn ?? titleBn ? { titleBn: storyOverride.titleBn ?? titleBn } : {}),
       writerIds: storyOverride.writerIds ?? writerIds,
-      ...(characters.length ? { characters } : {}),
+      ...((storyOverride.adapterIds ?? adapterIds).length ? { adapterIds: storyOverride.adapterIds ?? adapterIds } : {}),
+      ...((storyOverride.characters ?? characters).length ? { characters: storyOverride.characters ?? characters } : {}),
       genres: storyOverride.genres ?? genres,
       parts,
       ...(alternates.length ? { alternates } : {}),
@@ -573,7 +740,54 @@ async function main() {
   }
 
   stories.sort((left, right) => left.parts[0].publishedAt.localeCompare(right.parts[0].publishedAt));
-  const usedWriterIds = new Set(stories.flatMap((story) => story.writerIds));
+  // "Godhuli" and "Godhuli Sharma" are one person when Godhuli is the only
+  // full name with that first name among the writers actually used.
+  {
+    const used = new Set(stories.flatMap((story) => [...story.writerIds, ...(story.adapterIds ?? [])]));
+    const entries = [...used].map((id) => writers.byId.get(id)).filter(Boolean);
+    const merge = new Map();
+    for (const single of entries.filter((writer) => writer.discovered && !/\s/.test(writer.nameEn.trim()))) {
+      const first = nameKey(single.nameEn);
+      const full = entries.filter((writer) => writer.id !== single.id && /\s/.test(writer.nameEn.trim()) && nameKey(writer.nameEn).split(" ")[0] === first);
+      if (full.length === 1) merge.set(single.id, full[0].id);
+    }
+    const remap = (ids) => [...new Set(ids.map((id) => merge.get(id) ?? id))];
+    for (const story of stories) {
+      story.writerIds = remap(story.writerIds);
+      if (story.adapterIds) {
+        story.adapterIds = remap(story.adapterIds).filter((id) => !story.writerIds.includes(id));
+        if (!story.adapterIds.length) delete story.adapterIds;
+      }
+    }
+    if (merge.size) console.log(`Merged first-name credits: ${[...merge].map(([from, to]) => `${writers.byId.get(from).nameEn} → ${writers.byId.get(to).nameEn}`).join(", ")}`);
+  }
+  const usedWriterIds = new Set(stories.flatMap((story) => [...story.writerIds, ...(story.adapterIds ?? [])]));
+
+  // Literary authors (published work the station adapts) vs studio writers
+  // (Mirchi / GMT in-house writers and adapters). A writer is "studio" when
+  // most of their credits are on in-house programmes or they only adapt;
+  // overrides.writers[].kind settles the rest.
+  {
+    const credits = new Map();
+    const tally = (id, key) => {
+      const entry = credits.get(id) ?? { authored: 0, inHouse: 0, adapted: 0 };
+      entry[key] += 1;
+      credits.set(id, entry);
+    };
+    for (const story of stories) {
+      for (const id of story.writerIds) {
+        tally(id, "authored");
+        if (IN_HOUSE_PROGRAMMES.has(story.programme)) tally(id, "inHouse");
+      }
+      for (const id of story.adapterIds ?? []) tally(id, "adapted");
+    }
+    for (const [id, entry] of credits) {
+      const writer = writers.byId.get(id);
+      if (!writer || writer.kind) continue;
+      const studio = entry.authored === 0 || entry.inHouse / entry.authored >= 0.6 || (writer.discovered && entry.adapted > entry.authored);
+      writer.kind = studio ? "studio" : "literary";
+    }
+  }
   const catalogue = {
     generatedAt: new Date().toISOString(),
     writers: writers.list().filter((writer) => usedWriterIds.has(writer.id)),
@@ -599,7 +813,11 @@ async function main() {
   }
   const appCatalogue = {
     generatedAt: catalogue.generatedAt,
-    writers: catalogue.writers.map((writer) => ({ id: writer.id, n: writer.nameEn, ...(writer.nameBn ? { nb: writer.nameBn } : {}) })),
+    characters: characterList
+      .map((character) => ({ ...character, count: catalogue.stories.filter((story) => story.characters?.includes(character.id)).length }))
+      .filter((character) => character.count > 0)
+      .map((character) => ({ id: character.id, n: character.nameEn, nb: character.nameBn, w: character.creators, k: character.kind })),
+    writers: catalogue.writers.map((writer) => ({ id: writer.id, n: writer.nameEn, ...(writer.nameBn ? { nb: writer.nameBn } : {}), ...(writer.kind === "studio" ? { k: "s" } : {}) })),
     stories: catalogue.stories.map((story) => ({
       id: story.id,
       ch: story.channelId,
@@ -607,6 +825,7 @@ async function main() {
       t: story.titleEn,
       ...(story.titleBn ? { tb: story.titleBn } : {}),
       w: story.writerIds,
+      ...(story.adapterIds?.length ? { a: story.adapterIds } : {}),
       g: story.genres,
       ...(story.characters?.length ? { c: story.characters } : {}),
       b: story.durationBucket,

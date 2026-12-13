@@ -27,6 +27,18 @@ export interface Writer {
   id: string; // e.g. "satyajit"; matches writerId in src/catalogue.ts
   nameEn: string;
   nameBn?: string;
+  // "literary": published authors the station adapts; "studio": in-house writers and adapters.
+  kind: "literary" | "studio";
+}
+
+export type CharacterKind = "detective" | "adventurer" | "storyteller" | "occult" | "comic";
+
+export interface Character {
+  id: string; // e.g. "feluda"; curated collections are "ss-feluda" / "gmt-feluda"
+  nameEn: string;
+  nameBn?: string;
+  creatorIds: string[];
+  kind: CharacterKind;
 }
 
 export interface StoryPart {
@@ -78,7 +90,8 @@ export interface StoryCatalogue {
 
 interface RawCatalogue {
   generatedAt: string;
-  writers: { id: string; n: string; nb?: string }[];
+  writers: { id: string; n: string; nb?: string; k?: "s" }[];
+  characters?: { id: string; n: string; nb?: string; w: string[]; k: CharacterKind }[];
   stories: {
     id: string;
     ch: Story["channelId"];
@@ -86,6 +99,7 @@ interface RawCatalogue {
     t: string;
     tb?: string;
     w: string[];
+    a?: string[];
     g: Genre[];
     c?: string[];
     b: DurationBucket;
@@ -103,6 +117,9 @@ export interface CatalogueStory {
   titleBn?: string;
   writerIds: string[];
   writerNames: string[];
+  // Who wrote the radio adaptation, when it isn't the original author.
+  adapterIds: string[];
+  adapterNames: string[];
   genres: Genre[];
   characters: string[];
   bucket: DurationBucket;
@@ -116,6 +133,7 @@ export interface LoadedCatalogue {
   byId: Map<string, CatalogueStory>;
   byVideo: Map<string, CatalogueStory>;
   writers: Map<string, Writer>;
+  characters: Map<string, Character>;
   collections: Map<string, CatalogueStory[]>;
 }
 
@@ -128,7 +146,8 @@ export function loadCatalogue(): Promise<LoadedCatalogue> {
       return response.json() as Promise<RawCatalogue>;
     })
     .then((raw) => {
-      const writers = new Map(raw.writers.map((writer) => [writer.id, { id: writer.id, nameEn: writer.n, nameBn: writer.nb }]));
+      const writers = new Map(raw.writers.map((writer) => [writer.id, { id: writer.id, nameEn: writer.n, nameBn: writer.nb, kind: writer.k === "s" ? "studio" as const : "literary" as const }]));
+      const names = (ids: string[]) => ids.map((id) => writers.get(id)?.nameEn).filter((name): name is string => Boolean(name));
       const stories = raw.stories.map<CatalogueStory>((story) => ({
         id: story.id,
         channelId: story.ch,
@@ -136,7 +155,9 @@ export function loadCatalogue(): Promise<LoadedCatalogue> {
         titleEn: story.t,
         titleBn: story.tb,
         writerIds: story.w,
-        writerNames: story.w.map((id) => writers.get(id)?.nameEn).filter((name): name is string => Boolean(name)),
+        writerNames: names(story.w),
+        adapterIds: story.a ?? [],
+        adapterNames: names(story.a ?? []),
         genres: story.g,
         characters: story.c ?? [],
         bucket: story.b,
@@ -150,7 +171,8 @@ export function loadCatalogue(): Promise<LoadedCatalogue> {
         id,
         storyIds.map((storyId) => byId.get(storyId)).filter((story): story is CatalogueStory => Boolean(story)),
       ]));
-      return { stories, byId, byVideo, writers, collections };
+      const characters = new Map((raw.characters ?? []).map((character) => [character.id, { id: character.id, nameEn: character.n, nameBn: character.nb, creatorIds: character.w, kind: character.k }]));
+      return { stories, byId, byVideo, writers, characters, collections };
     })
     .catch((error) => {
       cataloguePromise = null; // allow a retry on the next call

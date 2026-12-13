@@ -14,13 +14,33 @@ import {
   GENRE_LABELS,
   formatRuntime,
   type CatalogueStory,
+  type CharacterKind,
   type DurationBucket,
   type Genre,
   type LoadedCatalogue,
 } from "../storyCatalogue";
+import { GuideDirectory, type DirectoryFilter, type DirectoryRow } from "./GuideDirectory";
 import { StoryList } from "./StoryList";
 
 type GuideKind = "stories" | "all" | CollectionKind;
+
+const WRITER_FILTERS: DirectoryFilter[] = [
+  { value: "all", label: "All", title: "Every credited writer" },
+  { value: "literary", label: "Authors", title: "Literary authors: the published stories behind the broadcasts" },
+  { value: "studio", label: "Studio", title: "Studio writers: originals, scripts and adaptations written for radio" },
+];
+const CHARACTER_KIND_LABELS: Record<CharacterKind, { one: string; many: string }> = {
+  detective: { one: "Detective", many: "Detectives" },
+  adventurer: { one: "Adventurer", many: "Adventurers" },
+  storyteller: { one: "Storyteller", many: "Storytellers" },
+  occult: { one: "Occult", many: "Occult" },
+  comic: { one: "Comic", many: "Comic" },
+};
+const CHARACTER_FILTERS: DirectoryFilter[] = [
+  { value: "all", label: "All" },
+  ...(Object.keys(CHARACTER_KIND_LABELS) as CharacterKind[]).map((value) => ({ value, label: CHARACTER_KIND_LABELS[value].many })),
+];
+const latestOf = (stories: CatalogueStory[]) => stories.reduce((max, story) => story.publishedAt > max ? story.publishedAt : max, "");
 
 export interface StoryGroup {
   stories: CatalogueStory[];
@@ -70,7 +90,7 @@ const searchTextCache = new WeakMap<CatalogueStory, string>();
 const storySearchText = (story: CatalogueStory) => {
   let text = searchTextCache.get(story);
   if (text === undefined) {
-    text = [story.titleEn, story.titleBn, story.programme, ...story.writerNames, ...story.characters].filter(Boolean).join(" ").toLocaleLowerCase();
+    text = [story.titleEn, story.titleBn, story.programme, ...story.writerNames, ...story.adapterNames, ...story.characters].filter(Boolean).join(" ").toLocaleLowerCase();
     searchTextCache.set(story, text);
   }
   return text;
@@ -100,6 +120,7 @@ export function ProgrammeGuide({
   const [query, setQuery] = useState("");
   const [selectedWriterId, setSelectedWriterId] = useState<string | null>(null);
   const [writerScope, setWriterScope] = useState<"all" | "series">("all");
+  const [selectedCharacterId, setSelectedCharacterId] = useState<string | null>(null);
   const [programme, setProgramme] = useState<string | null>(null);
   const [genre, setGenre] = useState<Genre | null>(null);
   const [bucket, setBucket] = useState<DurationBucket | null>(null);
@@ -113,6 +134,7 @@ export function ProgrammeGuide({
     setKind("stories");
     setQuery("");
     setSelectedWriterId(null);
+    setSelectedCharacterId(null);
     setProgramme(null);
     setGenre(null);
     setBucket(null);
@@ -129,17 +151,33 @@ export function ProgrammeGuide({
     [catalogue, channel.collections, storiesFor],
   );
 
+  // Every writer credited on this channel: the hand-curated profiles (with
+  // artwork) first, then everyone else the catalogue names, as author or adapter.
   const writerProfiles = useMemo<WriterProfile[]>(() => {
-    if (channel.writers?.length) return channel.writers;
-    return channel.collections
-      .filter((entry) => entry.kind === "writer")
-      .map((entry) => ({
-        id: entry.writerId ?? entry.id,
-        label: entry.sourceWriter ?? entry.label,
-        bengaliLabel: entry.sourceWriter ? undefined : entry.bengaliLabel,
-        artwork: entry.artwork,
-      }));
-  }, [channel]);
+    const curated: WriterProfile[] = channel.writers?.length
+      ? channel.writers
+      : channel.collections
+        .filter((entry) => entry.kind === "writer")
+        .map((entry) => ({
+          id: entry.writerId ?? entry.id,
+          label: entry.sourceWriter ?? entry.label,
+          bengaliLabel: entry.sourceWriter ? undefined : entry.bengaliLabel,
+          artwork: entry.artwork,
+        }));
+    const profiles = new Map(curated.map((writer) => [writer.id, { ...writer, curated: true }]));
+    for (const story of channelStories) {
+      for (const id of [...story.writerIds, ...story.adapterIds]) {
+        const known = catalogue?.writers.get(id);
+        if (!known || profiles.has(id)) continue;
+        profiles.set(id, { id, label: known.nameEn, bengaliLabel: known.nameBn, artwork: channel.defaultArtwork, curated: false });
+      }
+    }
+    return [...profiles.values()].map((writer) => ({
+      ...writer,
+      group: catalogue?.writers.get(writer.id)?.kind ?? "literary",
+      bengaliLabel: writer.bengaliLabel ?? catalogue?.writers.get(writer.id)?.nameBn,
+    }));
+  }, [catalogue, channel, channelStories]);
 
   const collectionsForWriter = useCallback((writerId: string) => collections.filter((entry) => (entry.writerId ?? (channel.writers?.length ? undefined : entry.id)) === writerId), [channel.writers, collections]);
 
@@ -154,24 +192,42 @@ export function ProgrammeGuide({
     };
     channelStories.filter((story) => story.writerIds.includes(writerId)).forEach(add);
     collectionsForWriter(writerId).forEach((entry) => storiesFor(entry).forEach(add));
+    channelStories.filter((story) => story.adapterIds.includes(writerId)).forEach(add);
     return result;
   }, [channelStories, collectionsForWriter, storiesFor]);
 
   const writers = useMemo(
     () => writerProfiles
       .map((writer) => ({ writer, stories: storiesForWriter(writer.id) }))
-      .filter(({ stories }) => !catalogue || stories.length > 0),
+      .filter(({ stories }) => !catalogue || stories.length > 0)
+      .sort((a, b) => b.stories.length - a.stories.length || a.writer.label.localeCompare(b.writer.label)),
     [catalogue, storiesForWriter, writerProfiles],
   );
 
+  // Recurring characters on this channel, from the catalogue's character tags.
+  const characters = useMemo(() => {
+    if (!catalogue) return [];
+    const prefix = channel.id === "goppo-mirer-thek" ? "gmt" : "ss";
+    return [...catalogue.characters.values()].map((character) => {
+      const curated = channel.collections.find((entry) => entry.id === `${prefix}-${character.id}`);
+      return {
+        character,
+        curated,
+        artwork: curated?.artwork ?? channel.defaultArtwork,
+        creators: character.creatorIds.map((id) => catalogue.writers.get(id)?.nameEn).filter((name): name is string => Boolean(name)),
+        stories: channelStories.filter((story) => story.characters.includes(character.id)),
+      };
+    }).filter(({ stories }) => stories.length > 0);
+  }, [catalogue, channel, channelStories]);
   const availableKinds = useMemo(
     () => (["stories", "all", "character", "writer", "genre", "original"] as const).filter((item) => {
       if (item === "stories") return Boolean(catalogue);
       if (item === "all") return true;
       if (item === "writer") return writers.length > 0;
+      if (item === "character") return characters.length > 0 || collections.some((entry) => entry.kind === item);
       return collections.some((entry) => entry.kind === item);
     }),
-    [catalogue, collections, writers.length],
+    [catalogue, characters.length, collections, writers.length],
   );
   const activeKind: GuideKind = availableKinds.includes(kind) ? kind : "all";
 
@@ -183,6 +239,30 @@ export function ProgrammeGuide({
     () => writers.filter(({ writer, stories }) => !needle || [writer.label, writer.bengaliLabel].filter(Boolean).join(" ").toLocaleLowerCase().includes(needle) || stories.some((story) => storyMatches(story, needle))),
     [needle, writers],
   );
+  const writerRows = useMemo<DirectoryRow[]>(() => visibleWriters.map(({ writer, stories }) => ({
+    id: writer.id,
+    label: writer.label,
+    bengaliLabel: writer.bengaliLabel,
+    filter: writer.group ?? "literary",
+    tag: writer.group === "studio" ? "Studio" : "Author",
+    count: stories.length,
+    latest: latestOf(stories),
+  })), [visibleWriters]);
+
+  const characterRows = useMemo<DirectoryRow[]>(() => characters
+    .filter(({ character, creators, stories }) => !needle
+      || [character.nameEn, character.nameBn, ...creators].filter(Boolean).join(" ").toLocaleLowerCase().includes(needle)
+      || stories.some((story) => storyMatches(story, needle)))
+    .map(({ character, creators, stories }) => ({
+      id: character.id,
+      label: character.nameEn,
+      bengaliLabel: character.nameBn,
+      sub: creators.join(" & "),
+      filter: character.kind,
+      tag: CHARACTER_KIND_LABELS[character.kind].one,
+      count: stories.length,
+      latest: latestOf(stories),
+    })), [characters, needle]);
 
   // Story finder: each facet's counts reflect the other active filters.
   const finderMatches = useCallback((story: CatalogueStory, skip?: "programme" | "genre" | "bucket") => (
@@ -214,6 +294,9 @@ export function ProgrammeGuide({
   const writerSeries = activeWriter ? collectionsForWriter(activeWriter.id) : [];
   const writerStories = useMemo(() => activeWriter ? storiesForWriter(activeWriter.id) : [], [activeWriter, storiesForWriter]);
   const writerMode = activeKind === "writer" && Boolean(activeWriter);
+  const collectionCharacter = characters.find(({ curated }) => curated?.id === collection.id);
+  const activeCharacter = characters.find(({ character }) => character.id === selectedCharacterId) ?? collectionCharacter ?? characters[0];
+  const characterMode = activeKind === "character" && Boolean(activeCharacter);
   const finderMode = activeKind === "stories";
   const collectionStories = storiesFor(collection);
 
@@ -221,6 +304,8 @@ export function ProgrammeGuide({
     ? finderStories
     : writerMode && writerScope === "all"
     ? writerStories.filter((story) => storyMatches(story, needle))
+    : characterMode && activeCharacter
+    ? activeCharacter.stories.filter((story) => storyMatches(story, needle))
     : collectionStories.filter((story) => storyMatches(story, writerMode ? "" : needle));
 
   const finderLabel = [
@@ -232,6 +317,8 @@ export function ProgrammeGuide({
     ? { stories: listStories, label: finderLabel, artwork: channel.defaultArtwork }
     : writerMode && writerScope === "all" && activeWriter
     ? { stories: listStories, label: activeWriter.label, artwork: activeWriter.artwork }
+    : characterMode && activeCharacter
+    ? { stories: listStories, label: activeCharacter.character.nameEn, artwork: activeCharacter.artwork }
     : { stories: listStories, label: collection.label, artwork: collection.artwork };
   const groupQueued = group.stories.length > 0 && group.stories.every(isQueued);
   const groupReady = group.stories.length > 0;
@@ -289,6 +376,14 @@ export function ProgrammeGuide({
     setWriterScope("all");
     scrollToSelection();
   };
+  const selectWriterById = (writerId: string) => {
+    const entry = writers.find(({ writer }) => writer.id === writerId);
+    if (entry) selectWriter(entry.writer);
+  };
+  const selectCharacter = (characterId: string) => {
+    setSelectedCharacterId(characterId);
+    scrollToSelection();
+  };
   const selectKind = (nextKind: GuideKind) => {
     setKind(nextKind);
     if (nextKind === "writer" && writers.length) selectWriter(collectionWriter ?? writers[0].writer);
@@ -297,6 +392,7 @@ export function ProgrammeGuide({
     if (item === "stories") return channelStories.length;
     if (item === "all") return collections.length;
     if (item === "writer") return writers.length;
+    if (item === "character" && characters.length) return characters.length;
     return collections.filter((entry) => entry.kind === item).length;
   };
   const collectionCountLabel = (entry: StoryCollection) => {
@@ -304,10 +400,10 @@ export function ProgrammeGuide({
     return `${count}${entry.sourceWriter ? ` · ${entry.sourceWriter}` : ""}`;
   };
 
-  const heroArtwork = finderMode ? channel.defaultArtwork : writerMode ? activeWriter?.artwork : collection.artwork;
-  const heroKind = finderMode ? "story finder" : writerMode ? "writer archive" : collection.kind;
-  const heroBengali = finderMode ? (genre ? GENRE_LABELS[genre].bn : channel.bengaliTitle) : writerMode ? activeWriter?.bengaliLabel : collection.bengaliLabel;
-  const heroName = finderMode ? finderLabel : writerMode ? activeWriter?.label : collection.label;
+  const heroArtwork = finderMode ? channel.defaultArtwork : writerMode ? activeWriter?.artwork : characterMode ? activeCharacter?.artwork : collection.artwork;
+  const heroKind = finderMode ? "story finder" : writerMode ? "writer archive" : characterMode && activeCharacter ? `character · ${activeCharacter.creators.join(" & ")}` : collection.kind;
+  const heroBengali = finderMode ? (genre ? GENRE_LABELS[genre].bn : channel.bengaliTitle) : writerMode ? activeWriter?.bengaliLabel : characterMode ? activeCharacter?.character.nameBn : collection.bengaliLabel;
+  const heroName = finderMode ? finderLabel : writerMode ? activeWriter?.label : characterMode ? activeCharacter?.character.nameEn : collection.label;
   const heroDetail = !catalogue
     ? catalogueFailed ? "The story catalogue could not be loaded." : "Loading the story catalogue…"
     : `${group.stories.length} ${group.stories.length === 1 ? "story" : "stories"} · about ${totalHours(group.stories)} hours`;
@@ -375,23 +471,22 @@ export function ProgrammeGuide({
             ) : (
               <>
                 <div className="guide-section-title">
-                  <div><span>Browse by {activeKind === "all" ? "collection" : activeKind}</span><strong>{writerMode ? visibleWriters.length : visibleCollections.length} {writerMode ? "writers" : "collections"} found</strong></div>
+                  <div><span>Browse by {activeKind === "all" ? "collection" : activeKind}</span><strong>{writerMode ? `${writerRows.length} writers` : characterMode ? `${characterRows.length} characters` : `${visibleCollections.length} collections`} found</strong></div>
                 </div>
 
-                <div className={`guide-collection-grid${writerMode ? " writer-grid" : ""}`}>
-                  {writerMode ? visibleWriters.map(({ writer, stories }) => (
-                    <button key={writer.id} type="button" className={writer.id === activeWriter?.id ? "active" : ""} onClick={() => selectWriter(writer)} style={{ backgroundImage: `linear-gradient(180deg, transparent 20%, rgba(5, 8, 13, .96) 100%), url(${writer.artwork})` }}>
-                      <span className="guide-card-kind">Writer archive</span>
-                      <span className="guide-card-copy">{writer.bengaliLabel && <small>{writer.bengaliLabel}</small>}<strong>{writer.label}</strong><em>{catalogue ? `${stories.length} ${stories.length === 1 ? "story" : "stories"}` : "Writer archive"}</em></span>
-                    </button>
-                  )) : visibleCollections.map((entry) => (
+                {writerMode ? (
+                  <GuideDirectory rows={writerRows} filters={WRITER_FILTERS} activeId={activeWriter?.id} ready={Boolean(catalogue)} label="Writer type" onSelect={selectWriterById} />
+                ) : characterMode ? (
+                  <GuideDirectory rows={characterRows} filters={CHARACTER_FILTERS} activeId={activeCharacter?.character.id} ready={Boolean(catalogue)} label="Character type" onSelect={selectCharacter} />
+                ) : <div className="guide-collection-grid">
+                  {visibleCollections.map((entry) => (
                     <button key={entry.id} type="button" className={entry.id === collection.id ? "active" : ""} onClick={() => selectCollection(entry.id)} style={{ backgroundImage: `linear-gradient(180deg, transparent 20%, rgba(5, 8, 13, .96) 100%), url(${entry.artwork})` }}>
                       <span className="guide-card-kind">{entry.entityLabel ?? entry.kind}</span>
                       <span className="guide-card-copy">{entry.bengaliLabel && <small>{entry.bengaliLabel}</small>}<strong>{entry.label}</strong><em>{collectionCountLabel(entry)}</em></span>
                     </button>
                   ))}
-                </div>
-                {(writerMode ? !visibleWriters.length : !visibleCollections.length) && <div className="guide-empty">No collections match “{query}”. Try another name or browse all programmes.</div>}
+                </div>}
+                {(writerMode ? !writerRows.length : characterMode ? !characterRows.length : !visibleCollections.length) && <div className="guide-empty">No {writerMode ? "writers" : characterMode ? "characters" : "collections"} match “{query}”. Try another name or browse all programmes.</div>}
               </>
             )}
           </section>

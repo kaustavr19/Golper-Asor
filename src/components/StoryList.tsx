@@ -31,6 +31,7 @@ export const StoryList = memo(function StoryList({ stationCode, stories, current
           const queued = isQueued?.(story) ?? false;
           const meta = [
             story.writerNames.join(", "),
+            story.adapterNames.length ? `adapted by ${story.adapterNames.join(", ")}` : "",
             story.genres.slice(0, 2).map((genre) => GENRE_LABELS[genre].en).join(" · "),
             story.parts.length > 1 ? `${story.parts.length} parts` : "",
           ].filter(Boolean).join("  ·  ");

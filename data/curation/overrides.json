@@ -1,781 +1,988 @@
 {
- "_help": "Hand corrections keyed by YouTube video id; they always win over the rules. Fields: exclude (reason), include, series, titleEn, titleBn, writer (name) or writerIds, genres, part, programme, storyId, compilation, reviewed. notWriters: names never to treat as writers. writers: extra writers or aliases ({id, nameEn, nameBn?, aliases?}).",
- "writers": [
-  {
-   "id": "birendra-krishna-bhadra",
-   "nameEn": "Birendra Krishna Bhadra",
-   "nameBn": "বীরেন্দ্রকৃষ্ণ ভদ্র"
-  },
-  {
-   "id": "manish-mukhopadhyay",
-   "nameEn": "Manish Mukhopadhyay"
-  },
-  {
-   "id": "rohit-soumya",
-   "nameEn": "Rohit Soumya",
-   "aliases": [
-    "Rohit And Soumya"
-   ]
-  },
-  {
-   "id": "uddalak-bhattacharya",
-   "nameEn": "Uddalak Bhattacharya",
-   "aliases": [
-    "Uddalak"
-   ]
-  }
- ],
- "notWriters": [
-  "Caulfield-er Shasti",
-  "Maran Dol",
-  "Sarbanashini",
-  "Ranga Kakima",
-  "Bagh Nokh",
-  "Kumbheer Bibhrat",
-  "Jyotsnaye Mrityur Ghraan",
-  "Manimandan",
-  "Rohit And Soumya"
- ],
- "videos": {
-  "jAehydIJgms": {
-   "exclude": "promo"
-  },
-  "Mbu-e11pbBc": {
-   "exclude": "not-a-story"
-  },
-  "h8sL0OPD63I": {
-   "exclude": "promo"
-  },
-  "qoOy5_kD7s0": {
-   "exclude": "talk-show"
-  },
-  "dkyzDPn0_wo": {
-   "exclude": "talk-show"
-  },
-  "y40338tVvcg": {
-   "exclude": "talk-show"
-  },
-  "Tbi_BjHxPfE": {
-   "exclude": "talk-show"
-  },
-  "9pjGulDEZVA": {
-   "exclude": "talk-show"
-  },
-  "NughZdAZ5Z0": {
-   "exclude": "talk-show"
-  },
-  "bdc7WbLpVTk": {
-   "exclude": "promo"
-  },
-  "9FDJsMbgQR8": {
-   "exclude": "talk-show"
-  },
-  "VpLENPSopUs": {
-   "exclude": "talk-show"
-  },
-  "hJbUYg0HHWc": {
-   "exclude": "talk-show"
-  },
-  "z7dC9IQDBDA": {
-   "exclude": "talk-show"
-  },
-  "I6vQYHo9doc": {
-   "exclude": "talk-show"
-  },
-  "Y2jkmYmMWi4": {
-   "exclude": "talk-show"
-  },
-  "T6fYS-ijhvo": {
-   "exclude": "talk-show"
-  },
-  "yMLbfYuSvNI": {
-   "exclude": "talk-show"
-  },
-  "ku6DFDoOOfA": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "SrYontJy8LY": {
-   "genres": [
-    "horror",
-    "comedy"
-   ],
-   "reviewed": true
-  },
-  "Ue_jSoosKkQ": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "cCTH_rP1Jj8": {
-   "genres": [
-    "fantasy",
-    "comedy"
-   ],
-   "reviewed": true
-  },
-  "w5HqwQMWc5A": {
-   "genres": [
-    "horror"
-   ],
-   "titleEn": "Chil-er Chhaad-er Ghar",
-   "titleBn": "চিলের ছাদের ঘর",
-   "reviewed": true
-  },
-  "cavHG3iRI20": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "B3AFqqeNU0Q": {
-   "genres": [
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "7cDo006C3I8": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "oAUdsI-O4hw": {
-   "genres": [
-    "horror"
-   ],
-   "titleEn": "Aadh Khawa Mawra",
-   "titleBn": "আধ-খাওয়া মড়া",
-   "reviewed": true
-  },
-  "a772j5mEFYw": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "hCqS3Tk2hBc": {
-   "genres": [
-    "horror",
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "PtsK-iCANhc": {
-   "genres": [
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "6aRgzuo2s08": {
-   "genres": [
-    "horror",
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "tgnN70RFGkQ": {
-   "titleEn": "Nilanjanchhaya",
-   "titleBn": "নীলাঞ্জনছায়া",
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "AFS58a2xxTo": {
-   "titleEn": "Tollywood-e Tarinikhuro",
-   "titleBn": "টলিউডে তারিণীখুড়ো",
-   "genres": [
-    "comedy",
-    "fantasy"
-   ],
-   "reviewed": true
-  },
-  "QAIlC4EZGtg": {
-   "titleEn": "Jok-er Dhon",
-   "titleBn": "যকের ধন",
-   "genres": [
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "wSSuQ7ItT4M": {
-   "titleEn": "Abar Jok-er Dhon",
-   "titleBn": "আবার যকের ধন",
-   "genres": [
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "LT6G4y_CiII": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "abyTrpvSuTI": {
-   "titleEn": "Kaalratri",
-   "titleBn": "কালরাত্রি",
-   "reviewed": true
-  },
-  "TnIk0dbrD04": {
-   "titleEn": "Aloukik Golpo",
-   "titleBn": "অলৌকিক গল্প",
-   "reviewed": true
-  },
-  "wAgWlo7lmXc": {
-   "titleEn": "Four Eerie Stories",
-   "titleBn": "৪টি গা ছমছমে গল্প",
-   "genres": [
-    "horror",
-    "fantasy"
-   ],
-   "reviewed": true
-  },
-  "CTT7O9snD3E": {
-   "titleEn": "Three Ghost Stories",
-   "titleBn": "তিনটি ভূতের গল্প",
-   "reviewed": true
-  },
-  "YN-B-6owkTU": {
-   "titleEn": "Ghost Stories",
-   "titleBn": "ভূতের গল্প",
-   "reviewed": true
-  },
-  "zFXJAMu5pu0": {
-   "titleEn": "Duti Bhooter Galpo",
-   "titleBn": "দুটি ভূতের গল্প",
-   "reviewed": true
-  },
-  "TY4XG1Iq86c": {
-   "titleEn": "Bhog o Shodh",
-   "titleBn": "ভোগ ও শোধ",
-   "reviewed": true
-  },
-  "f-75or32Les": {
-   "titleEn": "Bakul",
-   "titleBn": "বকুল",
-   "genres": [
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "jS741GPRgeA": {
-   "genres": [
-    "drama",
-    "fantasy"
-   ],
-   "reviewed": true
-  },
-  "jNPmiqsX_P0": {
-   "writer": "Guy de Maupassant",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "uaCDQVuLpZ8": {
-   "genres": [
-    "comedy"
-   ],
-   "reviewed": true
-  },
-  "RRfP27AthMc": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "kLrn8zsLU2M": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "Qs-yV8uttKI": {
-   "genres": [
-    "comedy"
-   ],
-   "reviewed": true
-  },
-  "GRl1GywJf3c": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "DrD_N6TDJm0": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "fA5ewbDPul8": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "OKy56OgJyjg": {
-   "titleEn": "Rabindranath Tagore: Three Stories",
-   "writer": "Rabindranath Tagore",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "lUiSZ5yIeh0": {
-   "writer": "William Shakespeare",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "Nek_W9Yd0jM": {
-   "titleEn": "Mother",
-   "titleBn": "মাদার",
-   "writer": "Maxim Gorky",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "O36rdZ5NMPM": {
-   "writer": "Sarat Chandra Chattopadhyay",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "ZHVjbf-3jHA": {
-   "titleEn": "Haricharan",
-   "writer": "Sarat Chandra Chattopadhyay",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "kctThnFvBc4": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "BYx-zqEH9qM": {
-   "genres": [
-    "fantasy"
-   ],
-   "reviewed": true
-  },
-  "k4tvhS6JNJY": {
-   "titleEn": "Kapalkundala",
-   "part": 2,
-   "genres": [
-    "historical",
-    "romance"
-   ],
-   "reviewed": true
-  },
-  "EyowKo40uy4": {
-   "genres": [
-    "fantasy",
-    "comedy"
-   ],
-   "reviewed": true
-  },
-  "7cfk9piEW-o": {
-   "genres": [
-    "detective",
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "Q3fSpZ1RN-o": {
-   "genres": [
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "p1ndiRWYJXY": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "yP-WYveskw4": {
-   "genres": [
-    "thriller",
-    "fantasy"
-   ],
-   "reviewed": true
-  },
-  "9VhsRn89biA": {
-   "genres": [
-    "thriller",
-    "historical"
-   ],
-   "reviewed": true
-  },
-  "NuCsxF90pvU": {
-   "genres": [
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "uaHk7Fn_o8I": {
-   "genres": [
-    "comedy",
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "7hNeGL0A1fY": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "eHYNGI1gSVQ": {
-   "genres": [
-    "science-fiction",
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "mxHzT53rOcY": {
-   "genres": [
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "t4wzURkypEs": {
-   "genres": [
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "EKX-LZg1Juw": {
-   "genres": [
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "0tYZ9Oz6QMY": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "aeCtL3l1g1k": {
-   "genres": [
-    "horror",
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "21JvbPuLZ6M": {
-   "genres": [
-    "comedy",
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "aF20OmIBt68": {
-   "genres": [
-    "drama",
-    "adventure"
-   ],
-   "reviewed": true
-  },
-  "vL0PbxkmSSA": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "xiazZzSwG78": {
-   "genres": [
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "Koa7v38_PJQ": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "GeQdFjJFsUM": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "sTk_pYrh5HY": {
-   "exclude": "interview"
-  },
-  "WRCE38EX5zU": {
-   "exclude": "interview"
-  },
-  "NiIrFB0IjPU": {
-   "exclude": "interview"
-  },
-  "5VjF0iAaoDk": {
-   "exclude": "interview"
-  },
-  "CVpYYHwxwtw": {
-   "exclude": "interview"
-  },
-  "gqlXIHr2FRk": {
-   "exclude": "interview"
-  },
-  "-lBJ0VHxTO4": {
-   "exclude": "interview"
-  },
-  "0k4VivRUKPg": {
-   "exclude": "interview"
-  },
-  "0lvsZlcztqA": {
-   "exclude": "duplicate"
-  },
-  "6MYA1zhPUGQ": {
-   "exclude": "duplicate"
-  },
-  "wPn8g-AfZtY": {
-   "exclude": "duplicate"
-  },
-  "HNU6Uiwx71c": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "9Qjqy8YCkt0": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "JmJa_m4q6II": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "l92egHU2TeA": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "yclRkTA-kzo": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "qGjBducaJGY": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "DEvjCtoB9go": {
-   "genres": [
-    "adventure",
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "te-qkHXNleo": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "hC-lEvSIW74": {
-   "genres": [
-    "thriller",
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "A1aaBn6G0i0": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "KRAaRId-P8I": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "0FSFCoqQMc0": {
-   "genres": [
-    "horror",
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "wEwXA_TnkZc": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "t-l5n95Evkw": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "6bQMvcr1b7c": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "TVG8z7EhA4s": {
-   "genres": [
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "HlIs75WWxEo": {
-   "genres": [
-    "comedy"
-   ],
-   "reviewed": true
-  },
-  "tbWez8T5mjc": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "UXzWMdMS4E4": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "lCGTxVe7np8": {
-   "genres": [
-    "mythology"
-   ],
-   "reviewed": true
-  },
-  "ay9GERLQFU4": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "fSFQ1aa7kBQ": {
-   "genres": [
-    "comedy"
-   ],
-   "reviewed": true
-  },
-  "rMyHTWdSFwE": {
-   "genres": [
-    "horror",
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "RVNLXItRT8A": {
-   "genres": [
-    "thriller",
-    "comedy"
-   ],
-   "reviewed": true
-  },
-  "Tr9K-XHCZL0": {
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "m9s3-4fbOpQ": {
-   "genres": [
-    "thriller"
-   ],
-   "reviewed": true
-  },
-  "Y5JnAQJf3ZQ": {
-   "genres": [
-    "thriller",
-    "horror"
-   ],
-   "reviewed": true
-  },
-  "XWV3w1pkJOI": {
-   "writer": "Rabindranath Tagore",
-   "genres": [
-    "drama",
-    "romance"
-   ],
-   "reviewed": true
-  },
-  "bSSBMxByNYc": {
-   "writer": "Debashis Dutta",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "9IsNxjBctbI": {
-   "writer": "Sayani Aparna",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "sTU-cD2R9iQ": {
-   "writer": "Avijit Halder",
-   "genres": [
-    "drama",
-    "mythology"
-   ],
-   "reviewed": true
-  },
-  "rlLoGFCz_m4": {
-   "writer": "Aniruddha Bose",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "_icFbSiQ-gQ": {
-   "writer": "Satwata Bandyopadhyay",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  },
-  "4rzmcRPcu74": {
-   "writer": "Ishani Roy",
-   "genres": [
-    "science-fiction"
-   ],
-   "reviewed": true
-  },
-  "GVC_TI5KSyI": {
-   "exclude": "duplicate"
-  },
-  "t2p5ScNM66w": {
-   "writer": "Henrik Ibsen",
-   "genres": [
-    "drama"
-   ],
-   "reviewed": true
-  }
- },
- "stories": {}
+  "_help": "Hand corrections keyed by YouTube video id; they always win over the rules. Fields: exclude (reason), include, series, titleEn, titleBn, writer (name) or writerIds, genres, part, programme, storyId, compilation, reviewed. notWriters: names never to treat as writers. writers: extra writers or aliases ({id, nameEn, nameBn?, aliases?}).",
+  "writers": [
+    {
+      "id": "birendra-krishna-bhadra",
+      "nameEn": "Birendra Krishna Bhadra",
+      "nameBn": "বীরেন্দ্রকৃষ্ণ ভদ্র"
+    },
+    {
+      "id": "manish-mukhopadhyay",
+      "nameEn": "Manish Mukhopadhyay"
+    },
+    {
+      "id": "rohit-soumya",
+      "nameEn": "Rohit Soumya",
+      "aliases": [
+        "Rohit And Soumya"
+      ]
+    },
+    {
+      "id": "uddalak-bhattacharya",
+      "nameEn": "Uddalak Bhattacharya",
+      "aliases": [
+        "Uddalak"
+      ],
+      "nameBn": "উদ্দালক ভট্টাচার্য",
+      "kind": "literary"
+    },
+    {
+      "id": "parashuram",
+      "nameEn": "Parashuram (Rajshekhar Basu)",
+      "nameBn": "পরশুরাম (রাজশেখর বসু)",
+      "aliases": [
+        "Rajshekhar Basu",
+        "Rajsekhar Basu",
+        "Rajeshekhar Basu",
+        "Parasuram",
+        "Parushuram",
+        "Parasharuram",
+        "Raj Shekhar Basu"
+      ]
+    },
+    {
+      "id": "arthur-conan-doyle",
+      "nameEn": "Arthur Conan Doyle",
+      "nameBn": "আর্থার কোনান ডয়েল",
+      "aliases": [
+        "Arthur Ignatius Conan Doyle",
+        "Sir Arthur Conan Doyle",
+        "Conan Doyle",
+        "A. Conan Doyle"
+      ]
+    },
+    {
+      "id": "g-k-chesterton",
+      "nameEn": "G. K. Chesterton",
+      "nameBn": "জি. কে. চেস্টারটন",
+      "aliases": [
+        "G.K. Chesterton",
+        "Gilbert Keith Chesterton"
+      ]
+    },
+    {
+      "id": "d-h-lawrence",
+      "nameEn": "D. H. Lawrence",
+      "nameBn": "ডি. এইচ. লরেন্স",
+      "aliases": [
+        "D.H. Lawrence",
+        "David Herbert Lawrence"
+      ]
+    },
+    {
+      "id": "e-f-benson",
+      "nameEn": "E. F. Benson",
+      "aliases": [
+        "E.F. Benson"
+      ],
+      "nameBn": "ই. এফ. বেনসন"
+    },
+    {
+      "id": "priyonath-mukhopadhyay",
+      "nameEn": "Priyonath Mukhopadhyay",
+      "nameBn": "প্রিয়নাথ মুখোপাধ্যায়",
+      "aliases": [
+        "Priyanath Mukhopadhyay",
+        "Daroga Priyonath Mukhopadhyay"
+      ]
+    },
+    {
+      "id": "kaushik-ray",
+      "nameEn": "Kaushik Ray",
+      "aliases": [
+        "Koushik Ray",
+        "Kaushik Roy",
+        "Koushik Roy"
+      ]
+    },
+    {
+      "id": "ullash-mallick",
+      "nameEn": "Ullash Mallick",
+      "nameBn": "উল্লাস মল্লিক",
+      "aliases": [
+        "Ullas Mallick",
+        "Ullash Mallik"
+      ]
+    },
+    {
+      "id": "manik-bandopadhyay",
+      "nameEn": "Manik Bandopadhyay",
+      "nameBn": "মানিক বন্দ্যোপাধ্যায়"
+    },
+    {
+      "id": "prabhat-kumar-mukhopadhyay",
+      "nameEn": "Prabhat Kumar Mukhopadhyay",
+      "nameBn": "প্রভাতকুমার মুখোপাধ্যায়"
+    },
+    {
+      "id": "narendranath-mitra",
+      "nameEn": "Narendranath Mitra",
+      "nameBn": "নরেন্দ্রনাথ মিত্র"
+    },
+    {
+      "id": "panchkori-dey",
+      "nameEn": "Panchkori Dey",
+      "nameBn": "পাঁচকড়ি দে"
+    },
+    {
+      "id": "o-henry",
+      "nameEn": "O. Henry",
+      "nameBn": "ও. হেনরি"
+    },
+    {
+      "id": "jagadish-gupta",
+      "nameEn": "Jagadish Gupta",
+      "nameBn": "জগদীশ গুপ্ত"
+    },
+    {
+      "id": "robert-louis-stevenson",
+      "nameEn": "Robert Louis Stevenson",
+      "nameBn": "রবার্ট লুই স্টিভেনসন"
+    },
+    {
+      "id": "moti-nandi",
+      "nameEn": "Moti Nandi",
+      "nameBn": "মতি নন্দী"
+    },
+    {
+      "id": "ishwar-chandra-vidyasagar",
+      "nameEn": "Ishwar Chandra Vidyasagar",
+      "nameBn": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+    },
+    {
+      "id": "shibram-chakraborty",
+      "nameEn": "Shibram Chakraborty",
+      "nameBn": "শিবরাম চক্রবর্তী"
+    },
+    {
+      "id": "troilokyanath-mukhopadhyay",
+      "nameEn": "Troilokyanath Mukhopadhyay",
+      "nameBn": "ত্রৈলোক্যনাথ মুখোপাধ্যায়"
+    },
+    {
+      "id": "oscar-wilde",
+      "nameEn": "Oscar Wilde",
+      "nameBn": "অস্কার ওয়াইল্ড"
+    },
+    {
+      "id": "jules-verne",
+      "nameEn": "Jules Verne",
+      "nameBn": "জুল ভের্ন"
+    },
+    {
+      "id": "h-g-wells",
+      "nameEn": "H. G. Wells",
+      "nameBn": "এইচ. জি. ওয়েলস"
+    },
+    {
+      "id": "mark-twain",
+      "nameEn": "Mark Twain",
+      "nameBn": "মার্ক টোয়েন"
+    },
+    {
+      "id": "abhijnan-roychowdhury",
+      "nameEn": "Abhijnan Roychowdhury",
+      "nameBn": "অভিজ্ঞান রায়চৌধুরী"
+    },
+    {
+      "id": "avik-sarkar",
+      "nameEn": "Avik Sarkar",
+      "nameBn": "অভীক সরকার"
+    },
+    {
+      "id": "kaushik-majumdar",
+      "nameEn": "Kaushik Majumdar",
+      "nameBn": "কৌশিক মজুমদার"
+    },
+    {
+      "id": "h-p-lovecraft",
+      "nameEn": "H. P. Lovecraft",
+      "nameBn": "এইচ. পি. লাভক্র্যাফট",
+      "aliases": [
+        "HP Lovecraft",
+        "H.P. Lovecraft",
+        "Howard Phillips Lovecraft"
+      ]
+    },
+    {
+      "id": "abhinandan",
+      "nameEn": "Abhinandan Bandyopadhyay",
+      "aliases": [
+        "Abhinanan Banerjee",
+        "Abhinandan Banerjee"
+      ]
+    }
+  ],
+  "notWriters": [
+    "Caulfield-er Shasti",
+    "Maran Dol",
+    "Sarbanashini",
+    "Ranga Kakima",
+    "Bagh Nokh",
+    "Kumbheer Bibhrat",
+    "Jyotsnaye Mrityur Ghraan",
+    "Manimandan",
+    "Rohit And Soumya",
+    "Assist",
+    "Assistance- Barsha",
+    "Assistance",
+    "Authentic Kolikata",
+    "Bhindeshi Tara",
+    "Chil-er Chhaad-er Ghar",
+    "Valentine",
+    "Verse On",
+    "Team Prem Dot Com",
+    "Word Doc",
+    "Father Brown",
+    "Daroga Priyonath",
+    "Prokhor Rudra"
+  ],
+  "videos": {
+    "jAehydIJgms": {
+      "exclude": "promo"
+    },
+    "Mbu-e11pbBc": {
+      "exclude": "not-a-story"
+    },
+    "h8sL0OPD63I": {
+      "exclude": "promo"
+    },
+    "qoOy5_kD7s0": {
+      "exclude": "talk-show"
+    },
+    "dkyzDPn0_wo": {
+      "exclude": "talk-show"
+    },
+    "y40338tVvcg": {
+      "exclude": "talk-show"
+    },
+    "Tbi_BjHxPfE": {
+      "exclude": "talk-show"
+    },
+    "9pjGulDEZVA": {
+      "exclude": "talk-show"
+    },
+    "NughZdAZ5Z0": {
+      "exclude": "talk-show"
+    },
+    "bdc7WbLpVTk": {
+      "exclude": "promo"
+    },
+    "9FDJsMbgQR8": {
+      "exclude": "talk-show"
+    },
+    "VpLENPSopUs": {
+      "exclude": "talk-show"
+    },
+    "hJbUYg0HHWc": {
+      "exclude": "talk-show"
+    },
+    "z7dC9IQDBDA": {
+      "exclude": "talk-show"
+    },
+    "I6vQYHo9doc": {
+      "exclude": "talk-show"
+    },
+    "Y2jkmYmMWi4": {
+      "exclude": "talk-show"
+    },
+    "T6fYS-ijhvo": {
+      "exclude": "talk-show"
+    },
+    "yMLbfYuSvNI": {
+      "exclude": "talk-show"
+    },
+    "ku6DFDoOOfA": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "SrYontJy8LY": {
+      "genres": [
+        "horror",
+        "comedy"
+      ],
+      "reviewed": true
+    },
+    "Ue_jSoosKkQ": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "cCTH_rP1Jj8": {
+      "genres": [
+        "fantasy",
+        "comedy"
+      ],
+      "reviewed": true
+    },
+    "w5HqwQMWc5A": {
+      "genres": [
+        "horror"
+      ],
+      "titleEn": "Chil-er Chhaad-er Ghar",
+      "titleBn": "চিলের ছাদের ঘর",
+      "reviewed": true
+    },
+    "cavHG3iRI20": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "B3AFqqeNU0Q": {
+      "genres": [
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "7cDo006C3I8": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "oAUdsI-O4hw": {
+      "genres": [
+        "horror"
+      ],
+      "titleEn": "Aadh Khawa Mawra",
+      "titleBn": "আধ-খাওয়া মড়া",
+      "reviewed": true
+    },
+    "a772j5mEFYw": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "hCqS3Tk2hBc": {
+      "genres": [
+        "horror",
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "PtsK-iCANhc": {
+      "genres": [
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "6aRgzuo2s08": {
+      "genres": [
+        "horror",
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "tgnN70RFGkQ": {
+      "titleEn": "Nilanjanchhaya",
+      "titleBn": "নীলাঞ্জনছায়া",
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "AFS58a2xxTo": {
+      "titleEn": "Tollywood-e Tarinikhuro",
+      "titleBn": "টলিউডে তারিণীখুড়ো",
+      "genres": [
+        "comedy",
+        "fantasy"
+      ],
+      "reviewed": true
+    },
+    "QAIlC4EZGtg": {
+      "titleEn": "Jok-er Dhon",
+      "titleBn": "যকের ধন",
+      "genres": [
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "wSSuQ7ItT4M": {
+      "titleEn": "Abar Jok-er Dhon",
+      "titleBn": "আবার যকের ধন",
+      "genres": [
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "LT6G4y_CiII": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "abyTrpvSuTI": {
+      "titleEn": "Kaalratri",
+      "titleBn": "কালরাত্রি",
+      "reviewed": true
+    },
+    "TnIk0dbrD04": {
+      "titleEn": "Aloukik Golpo",
+      "titleBn": "অলৌকিক গল্প",
+      "reviewed": true
+    },
+    "wAgWlo7lmXc": {
+      "titleEn": "Four Eerie Stories",
+      "titleBn": "৪টি গা ছমছমে গল্প",
+      "genres": [
+        "horror",
+        "fantasy"
+      ],
+      "reviewed": true
+    },
+    "CTT7O9snD3E": {
+      "titleEn": "Three Ghost Stories",
+      "titleBn": "তিনটি ভূতের গল্প",
+      "reviewed": true
+    },
+    "YN-B-6owkTU": {
+      "titleEn": "Ghost Stories",
+      "titleBn": "ভূতের গল্প",
+      "reviewed": true
+    },
+    "zFXJAMu5pu0": {
+      "titleEn": "Duti Bhooter Galpo",
+      "titleBn": "দুটি ভূতের গল্প",
+      "reviewed": true
+    },
+    "TY4XG1Iq86c": {
+      "titleEn": "Bhog o Shodh",
+      "titleBn": "ভোগ ও শোধ",
+      "reviewed": true
+    },
+    "f-75or32Les": {
+      "titleEn": "Bakul",
+      "titleBn": "বকুল",
+      "genres": [
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "jS741GPRgeA": {
+      "genres": [
+        "drama",
+        "fantasy"
+      ],
+      "reviewed": true
+    },
+    "jNPmiqsX_P0": {
+      "writer": "Guy de Maupassant",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "uaCDQVuLpZ8": {
+      "genres": [
+        "comedy"
+      ],
+      "reviewed": true
+    },
+    "RRfP27AthMc": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "kLrn8zsLU2M": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "Qs-yV8uttKI": {
+      "genres": [
+        "comedy"
+      ],
+      "reviewed": true
+    },
+    "GRl1GywJf3c": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "DrD_N6TDJm0": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "fA5ewbDPul8": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "OKy56OgJyjg": {
+      "titleEn": "Rabindranath Tagore: Three Stories",
+      "writer": "Rabindranath Tagore",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "lUiSZ5yIeh0": {
+      "writer": "William Shakespeare",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "Nek_W9Yd0jM": {
+      "titleEn": "Mother",
+      "titleBn": "মাদার",
+      "writer": "Maxim Gorky",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "O36rdZ5NMPM": {
+      "writer": "Sarat Chandra Chattopadhyay",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "ZHVjbf-3jHA": {
+      "titleEn": "Haricharan",
+      "writer": "Sarat Chandra Chattopadhyay",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "kctThnFvBc4": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "BYx-zqEH9qM": {
+      "genres": [
+        "fantasy"
+      ],
+      "reviewed": true
+    },
+    "k4tvhS6JNJY": {
+      "titleEn": "Kapalkundala",
+      "part": 2,
+      "genres": [
+        "historical",
+        "romance"
+      ],
+      "reviewed": true
+    },
+    "EyowKo40uy4": {
+      "genres": [
+        "fantasy",
+        "comedy"
+      ],
+      "reviewed": true
+    },
+    "7cfk9piEW-o": {
+      "genres": [
+        "detective",
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "Q3fSpZ1RN-o": {
+      "genres": [
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "p1ndiRWYJXY": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "yP-WYveskw4": {
+      "genres": [
+        "thriller",
+        "fantasy"
+      ],
+      "reviewed": true
+    },
+    "9VhsRn89biA": {
+      "genres": [
+        "thriller",
+        "historical"
+      ],
+      "reviewed": true
+    },
+    "NuCsxF90pvU": {
+      "genres": [
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "uaHk7Fn_o8I": {
+      "genres": [
+        "comedy",
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "7hNeGL0A1fY": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "eHYNGI1gSVQ": {
+      "genres": [
+        "science-fiction",
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "mxHzT53rOcY": {
+      "genres": [
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "t4wzURkypEs": {
+      "genres": [
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "EKX-LZg1Juw": {
+      "genres": [
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "0tYZ9Oz6QMY": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "aeCtL3l1g1k": {
+      "genres": [
+        "horror",
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "21JvbPuLZ6M": {
+      "genres": [
+        "comedy",
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "aF20OmIBt68": {
+      "genres": [
+        "drama",
+        "adventure"
+      ],
+      "reviewed": true
+    },
+    "vL0PbxkmSSA": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "xiazZzSwG78": {
+      "genres": [
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "Koa7v38_PJQ": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "GeQdFjJFsUM": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "sTk_pYrh5HY": {
+      "exclude": "interview"
+    },
+    "WRCE38EX5zU": {
+      "exclude": "interview"
+    },
+    "NiIrFB0IjPU": {
+      "exclude": "interview"
+    },
+    "5VjF0iAaoDk": {
+      "exclude": "interview"
+    },
+    "CVpYYHwxwtw": {
+      "exclude": "interview"
+    },
+    "gqlXIHr2FRk": {
+      "exclude": "interview"
+    },
+    "-lBJ0VHxTO4": {
+      "exclude": "interview"
+    },
+    "0k4VivRUKPg": {
+      "exclude": "interview"
+    },
+    "0lvsZlcztqA": {
+      "exclude": "duplicate"
+    },
+    "6MYA1zhPUGQ": {
+      "exclude": "duplicate"
+    },
+    "wPn8g-AfZtY": {
+      "exclude": "duplicate"
+    },
+    "HNU6Uiwx71c": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "9Qjqy8YCkt0": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "JmJa_m4q6II": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "l92egHU2TeA": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "yclRkTA-kzo": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "qGjBducaJGY": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "DEvjCtoB9go": {
+      "genres": [
+        "adventure",
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "te-qkHXNleo": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "hC-lEvSIW74": {
+      "genres": [
+        "thriller",
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "A1aaBn6G0i0": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "KRAaRId-P8I": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "0FSFCoqQMc0": {
+      "genres": [
+        "horror",
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "wEwXA_TnkZc": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "t-l5n95Evkw": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "6bQMvcr1b7c": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "TVG8z7EhA4s": {
+      "genres": [
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "HlIs75WWxEo": {
+      "genres": [
+        "comedy"
+      ],
+      "reviewed": true
+    },
+    "tbWez8T5mjc": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "UXzWMdMS4E4": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "lCGTxVe7np8": {
+      "genres": [
+        "mythology"
+      ],
+      "reviewed": true
+    },
+    "ay9GERLQFU4": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "fSFQ1aa7kBQ": {
+      "genres": [
+        "comedy"
+      ],
+      "reviewed": true
+    },
+    "rMyHTWdSFwE": {
+      "genres": [
+        "horror",
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "RVNLXItRT8A": {
+      "genres": [
+        "thriller",
+        "comedy"
+      ],
+      "reviewed": true
+    },
+    "Tr9K-XHCZL0": {
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "m9s3-4fbOpQ": {
+      "genres": [
+        "thriller"
+      ],
+      "reviewed": true
+    },
+    "Y5JnAQJf3ZQ": {
+      "genres": [
+        "thriller",
+        "horror"
+      ],
+      "reviewed": true
+    },
+    "XWV3w1pkJOI": {
+      "writer": "Rabindranath Tagore",
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "reviewed": true
+    },
+    "bSSBMxByNYc": {
+      "writer": "Debashis Dutta",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "9IsNxjBctbI": {
+      "writer": "Sayani Aparna",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "sTU-cD2R9iQ": {
+      "writer": "Avijit Halder",
+      "genres": [
+        "drama",
+        "mythology"
+      ],
+      "reviewed": true
+    },
+    "rlLoGFCz_m4": {
+      "writer": "Aniruddha Bose",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "_icFbSiQ-gQ": {
+      "writer": "Satwata Bandyopadhyay",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "4rzmcRPcu74": {
+      "writer": "Ishani Roy",
+      "genres": [
+        "science-fiction"
+      ],
+      "reviewed": true
+    },
+    "GVC_TI5KSyI": {
+      "exclude": "duplicate"
+    },
+    "t2p5ScNM66w": {
+      "writer": "Henrik Ibsen",
+      "genres": [
+        "drama"
+      ],
+      "reviewed": true
+    },
+    "dwBvYUQqsCk": {
+      "exclude": "talk-episode"
+    },
+    "Z67fSbHgBrA": {
+      "exclude": "talk-episode"
+    }
+  },
+  "stories": {}
 }

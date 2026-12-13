@@ -1,0 +1,32 @@
+{
+  "_help": "Recurring characters. A story is tagged when its title names the character, or when a story by one of the creators names them in a cast line or the description. 'strict' characters have common names, so even a title match needs the creator. 'kind' groups them in the guide. Patterns are case-insensitive regular expressions.",
+  "characters": [
+    { "id": "feluda", "nameEn": "Feluda", "nameBn": "ফেলুদা", "creators": ["satyajit"], "kind": "detective", "title": "feluda|ফেলুদা", "cast": "feluda|topshe|jatayu|lalmohan" },
+    { "id": "shonku", "nameEn": "Professor Shonku", "nameBn": "প্রফেসর শঙ্কু", "creators": ["satyajit"], "kind": "adventurer", "title": "shonku|শঙ্কু", "cast": "shonku|শঙ্কু" },
+    { "id": "tarini-khuro", "nameEn": "Tarini Khuro", "nameBn": "তারিণীখুড়ো", "creators": ["satyajit"], "kind": "storyteller", "title": "tarini\\s*khuro|tarinikhuro|তারিণী\\s*খুড়ো|তারিণীখুড়ো", "cast": "tarini" },
+    { "id": "byomkesh", "nameEn": "Byomkesh Bakshi", "nameBn": "ব্যোমকেশ বক্সী", "creators": ["saradindu"], "kind": "detective", "title": "byomkesh|ব্যোমকেশ", "cast": "byomkesh|ব্যোমকেশ" },
+    { "id": "baroda", "nameEn": "Baroda", "nameBn": "বরদা", "creators": ["saradindu"], "kind": "storyteller", "title": "\\bbaroda\\b|বরদা", "cast": "\\bbaroda\\b", "strict": true },
+    { "id": "taranath", "nameEn": "Taranath Tantrik", "nameBn": "তারানাথ তান্ত্রিক", "creators": ["bibhutibhushan", "taradas"], "kind": "occult", "title": "taranath|তারানাথ", "cast": "taranath" },
+    { "id": "kakababu", "nameEn": "Kakababu", "nameBn": "কাকাবাবু", "creators": ["sunil"], "kind": "adventurer", "title": "kakababu|কাকাবাবু", "cast": "kakababu|santu|সন্তু" },
+    { "id": "tenida", "nameEn": "Tenida", "nameBn": "টেনিদা", "creators": ["narayan"], "kind": "comic", "title": "tenida|টেনিদা", "cast": "tenida|habul|pyalaram|kyabla" },
+    { "id": "ghanada", "nameEn": "Ghanada", "nameBn": "ঘনাদা", "creators": ["premendra"], "kind": "storyteller", "title": "ghanada|ঘনাদা", "cast": "ghanada" },
+    { "id": "parashar-barma", "nameEn": "Parashar Barma", "nameBn": "পরাশর বর্মা", "creators": ["premendra"], "kind": "detective", "title": "parashar|পরাশর", "cast": "parashar", "strict": true },
+    { "id": "kiriti", "nameEn": "Kiriti Roy", "nameBn": "কিরীটী রায়", "creators": ["nihar-ranjan"], "kind": "detective", "title": "kiriti|কিরীটী", "cast": "kiriti|কিরীটী" },
+    { "id": "eken", "nameEn": "Eken Babu", "nameBn": "একেনবাবু", "creators": ["sujan-dasgupta"], "kind": "detective", "title": "eken\\s*babu|ekenbabu|একেন", "cast": "eken" },
+    { "id": "colonel", "nameEn": "Colonel Niladri Sarkar", "nameBn": "কর্নেল নীলাদ্রি সরকার", "creators": ["syed-mustafa-siraj"], "kind": "detective", "title": "colonel|কর্নেল", "cast": "colonel|niladri", "strict": true },
+    { "id": "jayanta-manik", "nameEn": "Jayanta & Manik", "nameBn": "জয়ন্ত-মানিক", "creators": ["hemendra-kumar-roy"], "kind": "detective", "title": "jayanta|জয়ন্ত", "cast": "jayanta|manik|জয়ন্ত", "strict": true },
+    { "id": "bimal-kumar", "nameEn": "Bimal & Kumar", "nameBn": "বিমল-কুমার", "creators": ["hemendra-kumar-roy"], "kind": "adventurer", "title": "bimal|বিমল", "cast": "^\\s*(?:bimal|kumar)\\b", "strict": true },
+    { "id": "arjun", "nameEn": "Arjun", "nameBn": "অর্জুন", "creators": ["samaresh-majumdar"], "kind": "detective", "title": "\\barjun\\b|অর্জুন", "cast": "\\barjun\\b", "strict": true },
+    { "id": "prokhor-rudra", "nameEn": "Prokhor Rudra", "nameBn": "প্রখর রুদ্র", "creators": ["kaushik-ray"], "kind": "detective", "title": "prokhor|প্রখর", "cast": "prokhor|rudra" },
+    { "id": "priyonath", "nameEn": "Daroga Priyonath", "nameBn": "দারোগা প্রিয়নাথ", "creators": ["priyonath-mukhopadhyay"], "kind": "detective", "title": "priyonath|প্রিয়নাথ", "cast": "priyonath" },
+    { "id": "mitin-mashi", "nameEn": "Mitin Mashi", "nameBn": "মিতিন মাসি", "creators": ["suchitra"], "kind": "detective", "title": "mitin|মিতিন", "cast": "mitin" },
+    { "id": "shabor", "nameEn": "Shabor Dasgupta", "nameBn": "শবর দাশগুপ্ত", "creators": ["shirshendu"], "kind": "detective", "title": "shabor|শবর", "cast": "shabor" },
+    { "id": "gogol", "nameEn": "Gogol", "nameBn": "গোগোল", "creators": ["samaresh-basu"], "kind": "detective", "title": "gogol|গোগোল", "cast": "gogol", "strict": true },
+    { "id": "pagla-dashu", "nameEn": "Pagla Dashu", "nameBn": "পাগলা দাশু", "creators": ["sukumar-ray"], "kind": "comic", "title": "pagla\\s*dashu|পাগলা\\s*দাশু", "cast": "dashu" },
+    { "id": "sherlock", "nameEn": "Sherlock Holmes", "nameBn": "শার্লক হোমস", "creators": ["arthur-conan-doyle"], "kind": "detective", "title": "sherlock|holmes|শার্লক|হোমস", "cast": "sherlock|holmes|watson" },
+    { "id": "father-brown", "nameEn": "Father Brown", "nameBn": "ফাদার ব্রাউন", "creators": ["g-k-chesterton"], "kind": "detective", "title": "father\\s+brown|ফাদার\\s*ব্রাউন", "cast": "father\\s+brown" },
+    { "id": "poirot", "nameEn": "Hercule Poirot", "nameBn": "এরকুল পোয়ারো", "creators": ["agatha-christie"], "kind": "detective", "title": "poirot|পোয়ারো|orient\\s+express|roger\\s+ackroyd|evil\\s+under\\s+the\\s+sun", "cast": "poirot|hastings" },
+    { "id": "marple", "nameEn": "Miss Marple", "nameBn": "মিস মার্পল", "creators": ["agatha-christie"], "kind": "detective", "title": "marple|মার্পল", "cast": "marple" },
+    { "id": "dracula", "nameEn": "Count Dracula", "nameBn": "কাউন্ট ড্রাকুলা", "creators": ["bram-stoker"], "kind": "occult", "title": "dracula|ড্রাকুলা", "cast": "dracula", "strict": true }
+  ]
+}
