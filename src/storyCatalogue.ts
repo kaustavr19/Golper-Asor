@@ -187,6 +187,23 @@ export const storyDisplayTitle = (story: { titleEn: string; titleBn?: string }) 
   bengaliPrimary: !/[A-Za-z]/.test(story.titleEn),
 });
 
+/**
+ * The title to headline a story with. A short Bengali title leads; a long
+ * Bengali line is usually a tagline ("ষড়যন্ত্র ও বিশ্বাসঘাতকতার গল্প"), so the
+ * English title leads then and the Bengali line becomes the subtitle.
+ */
+export function leadTitle(story: { titleEn: string; titleBn?: string }) {
+  const title = storyDisplayTitle(story);
+  const english = title.bengaliPrimary ? undefined : title.primary;
+  const bengali = story.titleBn ?? (title.bengaliPrimary ? title.primary : undefined);
+  const bengaliLeads = Boolean(bengali && (!english || bengali.length <= 22));
+  return {
+    main: (bengaliLeads ? bengali : english) ?? story.titleEn,
+    sub: bengaliLeads ? english : bengali,
+    bengaliLeads,
+  };
+}
+
 export function formatRuntime(seconds: number) {
   const minutes = Math.max(1, Math.round(seconds / 60));
   if (minutes < 60) return `${minutes} min`;

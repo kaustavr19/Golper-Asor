@@ -7,9 +7,11 @@ interface NowPlayingCardProps {
   isPlaying: boolean;
   contextLabel?: string;
   frequency: string;
+  resumeAt?: number;
+  formatTime: (seconds: number) => string;
 }
 
-export function NowPlayingCard({ episode, isPlaying, contextLabel, frequency }: NowPlayingCardProps) {
+export function NowPlayingCard({ episode, isPlaying, contextLabel, frequency, resumeAt = 0, formatTime }: NowPlayingCardProps) {
   const title = episode ? storyDisplayTitle(episode) : null;
   const secondary = episode
     ? [episode.writer, episode.partCount > 1 ? `Part ${episode.part} of ${episode.partCount}` : null, episode.programme ?? contextLabel].filter(Boolean).join(" · ")
@@ -39,6 +41,7 @@ export function NowPlayingCard({ episode, isPlaying, contextLabel, frequency }: 
             <h2 className={`now-playing-title${title.bengaliPrimary ? " bengali-primary" : ""}`}>{title.primary}</h2>
             {title.secondary && <p className="now-playing-title-bn">{title.secondary}</p>}
             {secondary && <p className="now-playing-series">{secondary}</p>}
+            {resumeAt > 0 && <p className="now-playing-resume">Resumes at {formatTime(resumeAt)}</p>}
           </>
         ) : (
           <h2 className="now-playing-title">Tuning to {frequency}…</h2>

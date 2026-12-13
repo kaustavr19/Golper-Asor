@@ -5,6 +5,35 @@ import type { QueueEpisode } from "../episodes";
 const QUEUE_STORAGE_KEY = "golper-asor-listening-queue-v2";
 let apiPromise: Promise<void> | null = null;
 
+// Where you stopped in each video, so a three-hour story resumes in place.
+const POSITIONS_STORAGE_KEY = "golper-asor-positions-v1";
+const MAX_SAVED_POSITIONS = 300;
+const MIN_RESUME_SECONDS = 30;
+
+function readPositions(): Record<string, number> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(POSITIONS_STORAGE_KEY) ?? "{}");
+    return saved && typeof saved === "object" ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
+function writePosition(videoId: string, seconds: number | null) {
+  const positions = readPositions();
+  delete positions[videoId];
+  if (seconds !== null) positions[videoId] = Math.floor(seconds);
+  // Insertion order is recency order; keep only the newest entries.
+  const entries = Object.entries(positions).slice(-MAX_SAVED_POSITIONS);
+  localStorage.setItem(POSITIONS_STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
+}
+
+/** Seconds to resume this video from, or 0 to start at the top. */
+export function savedPosition(videoId: string) {
+  const seconds = readPositions()[videoId] ?? 0;
+  return seconds >= MIN_RESUME_SECONDS ? seconds : 0;
+}
+
 function loadYouTubeApi(): Promise<void> {
   if (window.YT?.Player) return Promise.resolve();
   if (apiPromise) return apiPromise;
@@ -71,6 +100,11 @@ export function useYouTubePlayer(containerId: string) {
   const savedQueueRef = useRef(readSavedQueue());
   const playbackPlayerRef = useRef<any>(null);
   const rafRef = useRef<number | null>(null);
+  const lastSavedAtRef = useRef(0);
+  const volumeRef = useRef(80);
+  const fadeTimerRef = useRef<number | null>(null);
+  // Set by the sleep timer: called instead of moving on when the current story ends.
+  const stopAfterStoryRef = useRef<(() => void) | null>(null);
   const queueRef = useRef<QueueEpisode[]>(savedQueueRef.current.queue);
   const queueIndexRef = useRef(savedQueueRef.current.queueIndex);
 
@@ -106,7 +140,16 @@ export function useYouTubePlayer(containerId: string) {
   const tick = useCallback(() => {
     const player = playbackPlayerRef.current;
     if (player?.getCurrentTime) {
-      patch({ currentTime: player.getCurrentTime() || 0, duration: player.getDuration() || 0 });
+      const currentTime = player.getCurrentTime() || 0;
+      const duration = player.getDuration() || 0;
+      patch({ currentTime, duration });
+      const now = Date.now();
+      const videoId = queueRef.current[queueIndexRef.current]?.id;
+      if (videoId && duration && now - lastSavedAtRef.current > 5000) {
+        lastSavedAtRef.current = now;
+        // Near the end counts as finished.
+        writePosition(videoId, currentTime >= MIN_RESUME_SECONDS && duration - currentTime > 45 ? currentTime : null);
+      }
     }
     rafRef.current = requestAnimationFrame(tick);
   }, [patch]);
@@ -122,8 +165,9 @@ export function useYouTubePlayer(containerId: string) {
     queueIndexRef.current = nextIndex;
     patch({ queueIndex: nextIndex, currentTime: 0, duration: 0, isBuffering: autoStart, hasPlaybackStarted: true });
     const player = playbackPlayerRef.current;
-    if (autoStart) player?.loadVideoById?.(queue[nextIndex].id);
-    else player?.cueVideoById?.(queue[nextIndex].id);
+    const request = { videoId: queue[nextIndex].id, startSeconds: savedPosition(queue[nextIndex].id) };
+    if (autoStart) player?.loadVideoById?.(request);
+    else player?.cueVideoById?.(request);
   }, [patch]);
 
   const next = useCallback(() => {
@@ -170,7 +214,26 @@ export function useYouTubePlayer(containerId: string) {
             patch({ isPlaying: playing, isBuffering: buffering });
             if (playing) startTicking();
             else if (!buffering) stopTicking();
-            if (event.data === YTState.ENDED) next();
+            if (event.data === YTState.PAUSED) {
+              const player = playbackPlayerRef.current;
+              const paused = queueRef.current[queueIndexRef.current];
+              const at = player?.getCurrentTime?.() || 0;
+              const length = player?.getDuration?.() || 0;
+              if (paused && length) writePosition(paused.id, at >= MIN_RESUME_SECONDS && length - at > 45 ? at : null);
+            }
+            if (event.data === YTState.ENDED) {
+              const finished = queueRef.current[queueIndexRef.current];
+              if (finished) writePosition(finished.id, null);
+              const upcoming = queueRef.current[queueIndexRef.current + 1];
+              const onStop = stopAfterStoryRef.current;
+              if (onStop && (!upcoming || upcoming.storyId !== finished?.storyId)) {
+                stopAfterStoryRef.current = null;
+                if (upcoming) playQueueIndex(queueIndexRef.current + 1, false);
+                onStop();
+                return;
+              }
+              next();
+            }
           },
         },
       });
@@ -182,7 +245,7 @@ export function useYouTubePlayer(containerId: string) {
       playbackPlayerRef.current?.destroy?.();
       playbackPlayerRef.current = null;
     };
-  }, [containerId, next, patch, startTicking, stopTicking]);
+  }, [containerId, next, patch, playQueueIndex, startTicking, stopTicking]);
 
   /** Replace the queue with these episodes and start playing. */
   const playEpisodes = useCallback((episodes: QueueEpisode[], shuffle = false) => {
@@ -252,8 +315,36 @@ export function useYouTubePlayer(containerId: string) {
     seekTo(Math.max(0, Math.min(player.getDuration?.() || 0, (player.getCurrentTime?.() || 0) + delta)));
   }, [seekTo]);
 
+  /** Lower the volume to silence over `ms`, pause, then restore the volume. */
+  const fadeOutAndPause = useCallback((ms: number) => new Promise<void>((resolve) => {
+    const player = playbackPlayerRef.current;
+    if (fadeTimerRef.current !== null) window.clearInterval(fadeTimerRef.current);
+    if (!player) {
+      resolve();
+      return;
+    }
+    const startVolume = volumeRef.current;
+    const steps = 40;
+    let step = 0;
+    fadeTimerRef.current = window.setInterval(() => {
+      step += 1;
+      player.setVolume?.(Math.round(startVolume * (1 - step / steps)));
+      if (step < steps) return;
+      window.clearInterval(fadeTimerRef.current!);
+      fadeTimerRef.current = null;
+      player.pauseVideo?.();
+      player.setVolume?.(startVolume);
+      resolve();
+    }, ms / steps);
+  }), []);
+
+  const setStopAfterStory = useCallback((onStop: (() => void) | null) => {
+    stopAfterStoryRef.current = onStop;
+  }, []);
+
   const setVolume = useCallback((value: number) => {
     const volume = Math.max(0, Math.min(100, value));
+    volumeRef.current = volume;
     playbackPlayerRef.current?.setVolume?.(volume);
     if (volume > 0 && state.muted) playbackPlayerRef.current?.unMute?.();
     patch({ volume, muted: volume > 0 ? false : state.muted });
@@ -291,6 +382,8 @@ export function useYouTubePlayer(containerId: string) {
     playEpisodes,
     playNow,
     addEpisodes,
+    fadeOutAndPause,
+    setStopAfterStory,
     removeQueueItem,
     moveQueueItem,
     clearUpNext,

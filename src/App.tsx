@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Headphones, Info, ListMusic, Pause, Play, Radio, X } from "lucide-react";
+import { CloudRain, Headphones, Info, ListMusic, Moon, Pause, Play, Radio, X } from "lucide-react";
 import "./App.css";
-import { useYouTubePlayer } from "./hooks/useYouTubePlayer";
+import { savedPosition, useYouTubePlayer } from "./hooks/useYouTubePlayer";
+import { useRoomTone } from "./hooks/useRoomTone";
+import { useSleepTimer, type SleepMode } from "./hooks/useSleepTimer";
 import { SignalWaveform } from "./components/SignalWaveform";
 import { TransportControls } from "./components/TransportControls";
 import { NowPlayingCard } from "./components/NowPlayingCard";
@@ -12,12 +14,23 @@ import { YouTubeMark } from "./components/YouTubeMark";
 import { useListenerPresence } from "./hooks/useListenerPresence";
 import { CHANNELS, getChannel, getCollection, type ChannelId } from "./catalogue";
 import { ProgrammeGuide, type StoryGroup } from "./components/ProgrammeGuide";
-import { loadCatalogue, type CatalogueStory, type LoadedCatalogue } from "./storyCatalogue";
+import { leadTitle, loadCatalogue, type CatalogueStory, type LoadedCatalogue } from "./storyCatalogue";
 import { storiesToEpisodes, storyEpisodes, type EpisodeSource } from "./episodes";
 import { QueueDrawer } from "./components/QueueDrawer";
+import { Backdrop } from "./components/Backdrop";
+import { StoryTitleCard } from "./components/StoryTitleCard";
+import { useIdle } from "./hooks/useIdle";
 
 const PLAYER_CONTAINER_ID = "yt-hidden-player";
 const TUNING_DURATION_MS = 1800;
+const LIGHTS_DOWN_AFTER_MS = 12000;
+
+const sleepLabel = (mode: SleepMode, remainingMs: number) => {
+  if (mode === "off") return "Sleep";
+  if (mode === "story") return "Sleep · story end";
+  const seconds = Math.ceil(remainingMs / 1000);
+  return `Sleep · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+};
 
 function App() {
   const [activeChannelId, setActiveChannelId] = useState<ChannelId>("sunday-suspense");
@@ -45,10 +58,22 @@ function App() {
     playEpisodes,
     playNow,
     addEpisodes,
+    fadeOutAndPause,
+    setStopAfterStory,
     removeQueueItem,
     moveQueueItem,
     clearUpNext,
   } = useYouTubePlayer(PLAYER_CONTAINER_ID);
+  const roomTone = useRoomTone();
+  const sleep = useSleepTimer({
+    fadeOutAndPause,
+    setStopAfterStory,
+    onSleep: (fadeMs) => {
+      if (roomTone.on) roomTone.stop(fadeMs / 1000);
+    },
+  });
+  const { toggle: toggleRain } = roomTone;
+  const { cycle: cycleSleep } = sleep;
 
   // With an empty queue the receiver stands by on the selected collection;
   // pressing play starts it from the top.
@@ -70,6 +95,19 @@ function App() {
   const [stationTuning, setStationTuning] = useState(false);
   const [pendingChannelId, setPendingChannelId] = useState<ChannelId | null>(null);
   const stationTimerRef = useRef<number | null>(null);
+  const [lightsForced, setLightsForced] = useState(false);
+  const overlayOpen = showDisclaimer || showShortcuts || showGuide || showEpisodes;
+  const idle = useIdle(state.isPlaying && !overlayOpen, LIGHTS_DOWN_AFTER_MS);
+  const lightsDown = !overlayOpen && (lightsForced || idle);
+
+  // "L" dims the room on demand; moving the pointer or touching brings it back.
+  useEffect(() => {
+    if (!lightsForced) return;
+    const wake = () => setLightsForced(false);
+    const events = ["pointermove", "pointerdown", "touchstart"] as const;
+    events.forEach((name) => window.addEventListener(name, wake, { passive: true }));
+    return () => events.forEach((name) => window.removeEventListener(name, wake));
+  }, [lightsForced]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -123,6 +161,18 @@ function App() {
         case "?":
           setShowShortcuts(true);
           break;
+        case "r":
+        case "R":
+          toggleRain();
+          break;
+        case "t":
+        case "T":
+          cycleSleep();
+          break;
+        case "l":
+        case "L":
+          setLightsForced((value) => !value);
+          break;
         default:
           break;
       }
@@ -130,7 +180,7 @@ function App() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [showDisclaimer, showShortcuts, showGuide, showEpisodes, toggle, prev, next, seekRelative, setVolume, toggleMute, toggleShuffle, state.volume]);
+  }, [showDisclaimer, showShortcuts, showGuide, showEpisodes, toggle, prev, next, seekRelative, setVolume, toggleMute, toggleShuffle, state.volume, toggleRain, cycleSleep]);
 
   useEffect(() => {
     if (!showGuide && !showEpisodes) return;
@@ -178,6 +228,7 @@ function App() {
     ? `https://www.youtube.com/watch?v=${currentEpisode.id}`
     : `https://www.youtube.com/playlist?list=${activeCollection.playlistId}`;
   const displayDuration = state.duration || currentEpisode?.durationSec || 0;
+  const ambientTitle = currentEpisode ? leadTitle(currentEpisode) : null;
   const { listenerCount, status: presenceStatus } = useListenerPresence(
     (queuedEpisode?.source.channelId as ChannelId | undefined) ?? activeChannelId,
     currentEpisode?.id,
@@ -198,18 +249,24 @@ function App() {
 
   return (
     <div
-      className={`app channel-${activeChannel.id}${stationTuning ? " station-tuning" : ""}`}
+      className={`app channel-${activeChannel.id}${stationTuning ? " station-tuning" : ""}${state.isPlaying ? " on-air" : ""}${lightsDown ? " lights-down" : ""}`}
       style={{ "--channel-accent": activeChannel.accent } as CSSProperties}
     >
       <div id={`${PLAYER_CONTAINER_ID}-mount`} className="hidden-player-slot" />
 
-      <div
-        key={sceneArtwork}
-        className="scene"
-        style={{ backgroundImage: `url(${sceneArtwork})` }}
-        aria-hidden
-      />
-      <div className="scene-shade" aria-hidden />
+      <Backdrop artwork={sceneArtwork} videoId={queuedEpisode?.id} onAir={state.isPlaying} />
+      <StoryTitleCard episode={queuedEpisode} isPlaying={state.isPlaying} suppressed={overlayOpen} />
+      {currentEpisode && (
+        <div className="ambient-caption" aria-hidden={!lightsDown}>
+          <span className="ambient-on-air"><i /> {state.isPlaying ? "On air" : "Standing by"} · {currentEpisode.programme}</span>
+          <strong className={ambientTitle?.bengaliLeads ? "bengali" : ""}>{ambientTitle?.main}</strong>
+          <span className="ambient-meta">
+            {[ambientTitle?.sub, currentEpisode.writer, currentEpisode.partCount > 1 ? `Part ${currentEpisode.part} of ${currentEpisode.partCount}` : null].filter(Boolean).join("  ·  ")}
+          </span>
+          <span className="ambient-progress"><i style={{ transform: `scaleX(${displayDuration ? state.currentTime / displayDuration : 0})` }} /></span>
+          <span className="ambient-time">{formatTime(state.currentTime)} / {formatTime(displayDuration)}</span>
+        </div>
+      )}
 
       <header className="topbar">
         <div className="topbar-cluster">
@@ -275,10 +332,17 @@ function App() {
             <div className={`signal-meter${state.isBuffering || stationTuning ? " searching" : ""}`} aria-label={stationTuning ? "Searching for signal" : "Signal locked"}>
               {[1, 2, 3, 4].map((bar) => <i key={bar} />)}
             </div>
-            <span className="console-mode">FM · ARCHIVE · STEREO</span>
+            <div className="night-controls" role="group" aria-label="Night listening">
+              <button type="button" className={`night-btn${roomTone.on ? " active" : ""}`} onClick={roomTone.toggle} aria-pressed={roomTone.on} title="Rain under the story (r)">
+                <CloudRain size={11} /> Rain
+              </button>
+              <button type="button" className={`night-btn${sleep.mode !== "off" ? " active" : ""}`} onClick={sleep.cycle} title="Sleep timer: 15, 30, 60 min or end of story (t)" aria-label={`Sleep timer: ${sleep.mode === "off" ? "off" : sleep.mode === "story" ? "end of story" : `${sleep.mode} minutes`}`}>
+                <Moon size={11} /> {sleepLabel(sleep.mode, sleep.remainingMs)}
+              </button>
+            </div>
           </div>
           <div className="player-content">
-          <NowPlayingCard episode={currentEpisode} isPlaying={state.isPlaying} contextLabel={queuedEpisode?.source.label ?? activeCollection.label} frequency={activeChannel.frequency} />
+          <NowPlayingCard episode={currentEpisode} isPlaying={state.isPlaying} contextLabel={queuedEpisode?.source.label ?? activeCollection.label} frequency={activeChannel.frequency} resumeAt={!state.isPlaying && state.currentTime < 1 && currentEpisode ? savedPosition(currentEpisode.id) : 0} formatTime={formatTime} />
           <div className="player-progress">
             <SignalWaveform
               progress={progress}

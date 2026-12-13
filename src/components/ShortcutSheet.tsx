@@ -11,6 +11,9 @@ const SHORTCUTS: [string, string][] = [
   ["↑ / ↓", "Volume up / down"],
   ["M", "Mute"],
   ["S", "Shuffle"],
+  ["L", "Lights down (listening mode)"],
+  ["R", "Rain under the story"],
+  ["T", "Sleep timer (15 / 30 / 60 min / story end)"],
   ["?", "Toggle this sheet"],
 ];
 
