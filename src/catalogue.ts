@@ -32,6 +32,9 @@ export interface WriterProfile {
   label: string;
   bengaliLabel?: string;
   artwork: string;
+  // Hand-curated writers carry their own artwork; the rest are generated from the catalogue.
+  curated?: boolean;
+  group?: "literary" | "studio";
 }
 
 export interface StoryChannel {

@@ -7,6 +7,7 @@ export interface Episode {
   titleEn: string;
   titleBn?: string;
   writer?: string;
+  adapter?: string; // radio adaptation, credited apart from the original author
   programme: string;
   part: number; // 1-based
   partCount: number;
@@ -31,6 +32,7 @@ export function storyEpisodes(story: CatalogueStory, source: EpisodeSource): Que
     titleEn: story.titleEn,
     titleBn: story.titleBn,
     writer: story.writerNames.join(", ") || undefined,
+    adapter: story.adapterNames.join(", ") || undefined,
     programme: story.programme,
     part: index + 1,
     partCount: story.parts.length,

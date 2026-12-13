@@ -1,1104 +1,1703 @@
 {
- "generatedAt": "2026-12-13T08:56:10.459Z",
+ "generatedAt": "2026-12-13T14:35:05.575Z",
  "writers": [
   {
    "id": "victor-hugo",
    "nameEn": "Victor Hugo",
-   "nameBn": "ভিক্টর হুগো"
+   "nameBn": "ভিক্টর হুগো",
+   "kind": "literary"
   },
   {
    "id": "charles-dickens",
    "nameEn": "Charles Dickens",
-   "nameBn": "চার্লস ডিকেন্স"
+   "nameBn": "চার্লস ডিকেন্স",
+   "kind": "literary"
   },
   {
    "id": "bankim",
    "nameEn": "Bankim Chandra Chattopadhyay",
-   "nameBn": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+   "nameBn": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "rabindranath",
    "nameEn": "Rabindranath Tagore",
-   "nameBn": "রবীন্দ্রনাথ ঠাকুর"
+   "nameBn": "রবীন্দ্রনাথ ঠাকুর",
+   "kind": "literary"
   },
   {
    "id": "abanindranath",
    "nameEn": "Abanindranath Tagore",
-   "nameBn": "অবনীন্দ্রনাথ ঠাকুর"
+   "nameBn": "অবনীন্দ্রনাথ ঠাকুর",
+   "kind": "literary"
   },
   {
    "id": "tarapada",
    "nameEn": "Tarapada Ray",
-   "nameBn": "তারাপদ রায়"
+   "nameBn": "তারাপদ রায়",
+   "kind": "literary"
   },
   {
    "id": "abhirup",
    "nameEn": "Abhirup Sarkar",
-   "nameBn": "অভিরূপ সরকার"
+   "nameBn": "অভিরূপ সরকার",
+   "kind": "literary"
   },
   {
    "id": "saradindu",
    "nameEn": "Saradindu Bandyopadhyay",
-   "nameBn": "শরদিন্দু বন্দ্যোপাধ্যায়"
+   "nameBn": "শরদিন্দু বন্দ্যোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "suchitra",
    "nameEn": "Suchitra Bhattacharya",
-   "nameBn": "সুচিত্রা ভট্টাচার্য"
+   "nameBn": "সুচিত্রা ভট্টাচার্য",
+   "kind": "literary"
   },
   {
    "id": "abhigyan",
    "nameEn": "Abhigyan Ganguly",
-   "nameBn": "অভিজ্ঞান গঙ্গোপাধ্যায়"
+   "nameBn": "অভিজ্ঞান গঙ্গোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "debarati",
    "nameEn": "Debarati Mukhopadhyay",
-   "nameBn": "দেবারতি মুখোপাধ্যায়"
+   "nameBn": "দেবারতি মুখোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "sarat-chandra",
    "nameEn": "Sarat Chandra Chattopadhyay",
-   "nameBn": "শরৎচন্দ্র চট্টোপাধ্যায়"
+   "nameBn": "শরৎচন্দ্র চট্টোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "alexandre-dumas",
    "nameEn": "Alexandre Dumas",
-   "nameBn": "আলেকজান্ডার দ্যুমা"
+   "nameBn": "আলেকজান্ডার দ্যুমা",
+   "kind": "literary"
   },
   {
    "id": "sunil",
    "nameEn": "Sunil Gangopadhyay",
-   "nameBn": "সুনীল গঙ্গোপাধ্যায়"
+   "nameBn": "সুনীল গঙ্গোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "shakespeare",
    "nameEn": "William Shakespeare",
-   "nameBn": "উইলিয়াম শেক্সপিয়র"
+   "nameBn": "উইলিয়াম শেক্সপিয়র",
+   "kind": "literary"
   },
   {
    "id": "premendra",
    "nameEn": "Premendra Mitra",
-   "nameBn": "প্রেমেন্দ্র মিত্র"
+   "nameBn": "প্রেমেন্দ্র মিত্র",
+   "kind": "literary"
   },
   {
    "id": "agatha-christie",
    "nameEn": "Agatha Christie",
-   "nameBn": "আগাথা ক্রিস্টি"
+   "nameBn": "আগাথা ক্রিস্টি",
+   "kind": "literary"
   },
   {
    "id": "dipanwita",
    "nameEn": "Dipanwita Roy",
-   "nameBn": "দীপান্বিতা রায়"
+   "nameBn": "দীপান্বিতা রায়",
+   "kind": "literary"
   },
   {
    "id": "satyajit",
    "nameEn": "Satyajit Ray",
-   "nameBn": "সত্যজিৎ রায়"
+   "nameBn": "সত্যজিৎ রায়",
+   "kind": "literary"
   },
   {
    "id": "smaranjit",
    "nameEn": "Smaranjit Chakraborty",
-   "nameBn": "স্মরণজিৎ চক্রবর্তী"
+   "nameBn": "স্মরণজিৎ চক্রবর্তী",
+   "kind": "literary"
   },
   {
    "id": "subodh",
    "nameEn": "Subodh Ghosh",
-   "nameBn": "সুবোধ ঘোষ"
+   "nameBn": "সুবোধ ঘোষ",
+   "kind": "literary"
   },
   {
    "id": "pracheta",
    "nameEn": "Pracheta Gupta",
-   "nameBn": "প্রচেত গুপ্ত"
+   "nameBn": "প্রচেত গুপ্ত",
+   "kind": "literary"
   },
   {
    "id": "abhinandan",
    "nameEn": "Abhinandan Bandyopadhyay",
-   "nameBn": "অভিনন্দন বন্দ্যোপাধ্যায়"
+   "nameBn": "অভিনন্দন বন্দ্যোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "nihar-ranjan",
    "nameEn": "Nihar Ranjan Gupta",
-   "nameBn": "নীহাররঞ্জন গুপ্ত"
+   "nameBn": "নীহাররঞ্জন গুপ্ত",
+   "kind": "literary"
   },
   {
    "id": "parashuram",
    "nameEn": "Parashuram (Rajshekhar Basu)",
-   "nameBn": "পরশুরাম (রাজশেখর বসু)"
+   "nameBn": "পরশুরাম (রাজশেখর বসু)",
+   "kind": "literary"
   },
   {
    "id": "sukumar-ray",
    "nameEn": "Sukumar Ray",
-   "nameBn": "সুকুমার রায়"
+   "nameBn": "সুকুমার রায়",
+   "kind": "literary"
   },
   {
    "id": "narayan",
    "nameEn": "Narayan Gangopadhyay",
-   "nameBn": "নারায়ণ গঙ্গোপাধ্যায়"
+   "nameBn": "নারায়ণ গঙ্গোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "gajendra",
    "nameEn": "Gajendra Kumar Mitra",
-   "nameBn": "গজেন্দ্রকুমার মিত্র"
+   "nameBn": "গজেন্দ্রকুমার মিত্র",
+   "kind": "literary"
   },
   {
    "id": "baisali",
    "nameEn": "Baisali Dasgupta Nandi",
-   "nameBn": "বৈশালী দাশগুপ্ত নন্দী"
+   "nameBn": "বৈশালী দাশগুপ্ত নন্দী",
+   "kind": "literary"
   },
   {
    "id": "harinarayan",
    "nameEn": "Harinarayan Chattopadhyay",
-   "nameBn": "হরিনারায়ণ চট্টোপাধ্যায়"
+   "nameBn": "হরিনারায়ণ চট্টোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "anish-deb",
    "nameEn": "Anish Deb",
-   "nameBn": "অনীশ দেব"
+   "nameBn": "অনীশ দেব",
+   "kind": "literary"
   },
   {
    "id": "himadri-kishore",
    "nameEn": "Himadri Kishore Dasgupta",
-   "nameBn": "হিমাদ্রিকিশোর দাশগুপ্ত"
+   "nameBn": "হিমাদ্রিকিশোর দাশগুপ্ত",
+   "kind": "literary"
   },
   {
    "id": "leela-majumdar",
    "nameEn": "Leela Majumdar",
-   "nameBn": "লীলা মজুমদার"
+   "nameBn": "লীলা মজুমদার",
+   "kind": "literary"
   },
   {
    "id": "bibhutibhushan",
    "nameEn": "Bibhutibhushan Bandyopadhyay",
-   "nameBn": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+   "nameBn": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "hemendra-kumar-roy",
    "nameEn": "Hemendra Kumar Roy",
-   "nameBn": "হেমেন্দ্রকুমার রায়"
+   "nameBn": "হেমেন্দ্রকুমার রায়",
+   "kind": "literary"
   },
   {
    "id": "manoj-sen",
    "nameEn": "Manoj Sen",
-   "nameBn": "মনোজ সেন"
+   "nameBn": "মনোজ সেন",
+   "kind": "literary"
   },
   {
    "id": "shirshendu",
    "nameEn": "Shirshendu Mukhopadhyay",
-   "nameBn": "শীর্ষেন্দু মুখোপাধ্যায়"
+   "nameBn": "শীর্ষেন্দু মুখোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "saikat",
    "nameEn": "Saikat Mukhopadhyay",
-   "nameBn": "সৈকত মুখোপাধ্যায়"
+   "nameBn": "সৈকত মুখোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "bram-stoker",
    "nameEn": "Bram Stoker",
-   "nameBn": "ব্রাম স্টোকার"
+   "nameBn": "ব্রাম স্টোকার",
+   "kind": "literary"
   },
   {
    "id": "sayak-aman",
    "nameEn": "Sayak Aman",
-   "nameBn": "সায়ক আমান"
+   "nameBn": "সায়ক আমান",
+   "kind": "literary"
   },
   {
    "id": "samaresh-majumdar",
    "nameEn": "Samaresh Majumdar",
-   "nameBn": "সমরেশ মজুমদার"
+   "nameBn": "সমরেশ মজুমদার",
+   "kind": "literary"
   },
   {
    "id": "sujan-dasgupta",
    "nameEn": "Sujan Dasgupta",
-   "nameBn": "সুজন দাশগুপ্ত"
+   "nameBn": "সুজন দাশগুপ্ত",
+   "kind": "literary"
   },
   {
    "id": "syed-mustafa-siraj",
    "nameEn": "Syed Mustafa Siraj",
-   "nameBn": "সৈয়দ মুস্তাফা সিরাজ"
+   "nameBn": "সৈয়দ মুস্তাফা সিরাজ",
+   "kind": "literary"
   },
   {
    "id": "taradas",
    "nameEn": "Taradas Bandyopadhyay",
-   "nameBn": "তারাদাস বন্দ্যোপাধ্যায়"
+   "nameBn": "তারাদাস বন্দ্যোপাধ্যায়",
+   "kind": "literary"
   },
   {
    "id": "ruskin-bond",
    "nameEn": "Ruskin Bond",
-   "nameBn": "রাসকিন বন্ড"
+   "nameBn": "রাসকিন বন্ড",
+   "kind": "literary"
   },
   {
    "id": "edgar-allan-poe",
    "nameEn": "Edgar Allan Poe",
-   "nameBn": "এডগার অ্যালান পো"
+   "nameBn": "এডগার অ্যালান পো",
+   "kind": "literary"
   },
   {
    "id": "birendra-krishna-bhadra",
    "nameEn": "Birendra Krishna Bhadra",
-   "nameBn": "বীরেন্দ্রকৃষ্ণ ভদ্র"
+   "nameBn": "বীরেন্দ্রকৃষ্ণ ভদ্র",
+   "kind": "literary"
   },
   {
    "id": "manish-mukhopadhyay",
-   "nameEn": "Manish Mukhopadhyay"
+   "nameEn": "Manish Mukhopadhyay",
+   "kind": "studio"
   },
   {
    "id": "rohit-soumya",
-   "nameEn": "Rohit Soumya"
+   "nameEn": "Rohit Soumya",
+   "kind": "studio"
   },
   {
    "id": "uddalak-bhattacharya",
-   "nameEn": "Uddalak Bhattacharya"
+   "nameEn": "Uddalak Bhattacharya",
+   "nameBn": "উদ্দালক ভট্টাচার্য",
+   "kind": "literary"
   },
   {
    "id": "arthur-conan-doyle",
-   "nameEn": "Arthur Conan Doyle"
-  },
-  {
-   "id": "tarashankar-bandopadhyay",
-   "nameEn": "Tarashankar Bandopadhyay"
-  },
-  {
-   "id": "bidhayak-bhattacharya",
-   "nameEn": "Bidhayak Bhattacharya"
-  },
-  {
-   "id": "stacy-aumonier",
-   "nameEn": "Stacy Aumonier"
-  },
-  {
-   "id": "prabhat-kumar-mukhopadhyay",
-   "nameEn": "Prabhat Kumar Mukhopadhyay"
-  },
-  {
-   "id": "ayantika",
-   "nameEn": "Ayantika"
-  },
-  {
-   "id": "abhinanan-banerjee",
-   "nameEn": "Abhinanan Banerjee"
-  },
-  {
-   "id": "hanns-heinz-ewers",
-   "nameEn": "Hanns Heinz Ewers"
-  },
-  {
-   "id": "alice-perrin",
-   "nameEn": "Alice Perrin"
-  },
-  {
-   "id": "panchkori-dey",
-   "nameEn": "Panchkori Dey"
-  },
-  {
-   "id": "f-marion-crawford",
-   "nameEn": "F. Marion Crawford"
-  },
-  {
-   "id": "jagadish-gupta",
-   "nameEn": "Jagadish Gupta"
-  },
-  {
-   "id": "nilanjan-chattopadhyay",
-   "nameEn": "Nilanjan Chattopadhyay"
-  },
-  {
-   "id": "jim-corbett",
-   "nameEn": "Jim Corbett"
-  },
-  {
-   "id": "bimal-kar",
-   "nameEn": "Bimal Kar"
-  },
-  {
-   "id": "buddhadev-basu",
-   "nameEn": "Buddhadev Basu"
-  },
-  {
-   "id": "milward-kennedy",
-   "nameEn": "Milward Kennedy"
-  },
-  {
-   "id": "manoranjan-dey",
-   "nameEn": "Manoranjan Dey"
-  },
-  {
-   "id": "murari-mohan-beet",
-   "nameEn": "Murari Mohan Beet"
-  },
-  {
-   "id": "achintya-kumar-sengupta",
-   "nameEn": "Achintya Kumar Sengupta"
-  },
-  {
-   "id": "sasthipada-chattopadhyay",
-   "nameEn": "Sasthipada Chattopadhyay"
-  },
-  {
-   "id": "manjil-sen",
-   "nameEn": "Manjil Sen"
-  },
-  {
-   "id": "samaresh-basu",
-   "nameEn": "Samaresh Basu"
-  },
-  {
-   "id": "daroga-priyonath",
-   "nameEn": "Daroga Priyonath"
-  },
-  {
-   "id": "nityananda-khan",
-   "nameEn": "Nityananda Khan"
-  },
-  {
-   "id": "abhishek-sengupta",
-   "nameEn": "Abhishek Sengupta"
-  },
-  {
-   "id": "sourav-mukhopadhyay",
-   "nameEn": "Sourav Mukhopadhyay"
-  },
-  {
-   "id": "henry-james",
-   "nameEn": "Henry James"
-  },
-  {
-   "id": "nirmal-kumar",
-   "nameEn": "Nirmal Kumar"
-  },
-  {
-   "id": "e-f-benson",
-   "nameEn": "E.F. Benson"
-  },
-  {
-   "id": "m-r-james",
-   "nameEn": "M.R. James"
-  },
-  {
-   "id": "mithil-bhattacharya",
-   "nameEn": "Mithil Bhattacharya"
-  },
-  {
-   "id": "sabyasachi",
-   "nameEn": "Sabyasachi"
-  },
-  {
-   "id": "pushpal",
-   "nameEn": "Pushpal"
-  },
-  {
-   "id": "dwiptarup-bhattacharyya",
-   "nameEn": "Dwiptarup Bhattacharyya"
-  },
-  {
-   "id": "prokhor-rudra",
-   "nameEn": "Prokhor Rudra"
-  },
-  {
-   "id": "aparna-chowdhury",
-   "nameEn": "Aparna Chowdhury"
-  },
-  {
-   "id": "rohit-banerjee",
-   "nameEn": "Rohit Banerjee"
-  },
-  {
-   "id": "godhuli",
-   "nameEn": "Godhuli"
-  },
-  {
-   "id": "pallab-halder",
-   "nameEn": "Pallab Halder"
-  },
-  {
-   "id": "kallol-lahiri",
-   "nameEn": "Kallol Lahiri"
-  },
-  {
-   "id": "kaushik-ray",
-   "nameEn": "Kaushik Ray"
-  },
-  {
-   "id": "mohor",
-   "nameEn": "Mohor"
-  },
-  {
-   "id": "atri-bhattacharyya",
-   "nameEn": "Atri Bhattacharyya"
-  },
-  {
-   "id": "shamita-das-dasgupta",
-   "nameEn": "Shamita Das Dasgupta"
-  },
-  {
-   "id": "md-alamgir-toimoor",
-   "nameEn": "Md. Alamgir Toimoor"
-  },
-  {
-   "id": "father-brown",
-   "nameEn": "Father Brown"
-  },
-  {
-   "id": "souvik-chakraborty",
-   "nameEn": "Souvik Chakraborty"
-  },
-  {
-   "id": "sheikh-sahebul-haque",
-   "nameEn": "Sheikh Sahebul Haque"
-  },
-  {
-   "id": "o-henry",
-   "nameEn": "O Henry"
-  },
-  {
-   "id": "ambrose-bierce",
-   "nameEn": "Ambrose Bierce"
-  },
-  {
-   "id": "amelia-b-edwards",
-   "nameEn": "Amelia B. Edwards"
-  },
-  {
-   "id": "mohammed-alomgir-toimoor",
-   "nameEn": "Mohammed Alomgir Toimoor"
-  },
-  {
-   "id": "somak",
-   "nameEn": "Somak"
-  },
-  {
-   "id": "robert-louis-stevenson",
-   "nameEn": "Robert Louis Stevenson"
-  },
-  {
-   "id": "sanjib-chattopadhyay",
-   "nameEn": "Sanjib Chattopadhyay"
-  },
-  {
-   "id": "arup-kumar-dutta",
-   "nameEn": "Arup Kumar Dutta"
-  },
-  {
-   "id": "rajshekhar-basu",
-   "nameEn": "Rajshekhar Basu"
-  },
-  {
-   "id": "manik-bandopadhyay",
-   "nameEn": "Manik Bandopadhyay"
-  },
-  {
-   "id": "ishwar-chandra-vidyasagar",
-   "nameEn": "Ishwar Chandra Vidyasagar"
-  },
-  {
-   "id": "moti-nandi",
-   "nameEn": "Moti Nandi"
-  },
-  {
-   "id": "arthur-ignatius-conan-doyle",
-   "nameEn": "Arthur Ignatius Conan Doyle"
-  },
-  {
-   "id": "dakshinaranjan-mitra-majumder",
-   "nameEn": "Dakshinaranjan Mitra Majumder"
-  },
-  {
-   "id": "shibram-chakraborty",
-   "nameEn": "Shibram Chakraborty"
-  },
-  {
-   "id": "gaylord-sabatini",
-   "nameEn": "Gaylord Sabatini"
-  },
-  {
-   "id": "rajarshee-gupta",
-   "nameEn": "Rajarshee Gupta"
-  },
-  {
-   "id": "arijit",
-   "nameEn": "Arijit"
-  },
-  {
-   "id": "mriganka-bhattacharya",
-   "nameEn": "Mriganka Bhattacharya"
-  },
-  {
-   "id": "utsa",
-   "nameEn": "Utsa"
-  },
-  {
-   "id": "sayan",
-   "nameEn": "Sayan"
-  },
-  {
-   "id": "narayan-sanyal",
-   "nameEn": "Narayan Sanyal"
-  },
-  {
-   "id": "hindol-sarkar",
-   "nameEn": "Hindol Sarkar"
-  },
-  {
-   "id": "moupia-mukherjee",
-   "nameEn": "Moupia Mukherjee"
-  },
-  {
-   "id": "souvik-guha-sarkar",
-   "nameEn": "Souvik Guha Sarkar"
-  },
-  {
-   "id": "moumita-biswas",
-   "nameEn": "Moumita Biswas"
-  },
-  {
-   "id": "nilay-samiran-nandi",
-   "nameEn": "Nilay Samiran Nandi"
-  },
-  {
-   "id": "sharmishta-basu",
-   "nameEn": "Sharmishta Basu"
-  },
-  {
-   "id": "atanu-tanuj-ghosh",
-   "nameEn": "Atanu Tanuj Ghosh"
-  },
-  {
-   "id": "arghya-debnath",
-   "nameEn": "Arghya Debnath"
-  },
-  {
-   "id": "swarnavo-banerjee",
-   "nameEn": "Swarnavo Banerjee"
-  },
-  {
-   "id": "shrayon-chanda",
-   "nameEn": "Shrayon Chanda"
-  },
-  {
-   "id": "akas-chakraborty",
-   "nameEn": "Akas Chakraborty"
-  },
-  {
-   "id": "abhijnan-roychowdhury",
-   "nameEn": "Abhijnan Roychowdhury"
-  },
-  {
-   "id": "rudranil-chattopadhayay",
-   "nameEn": "Rudranil Chattopadhayay"
-  },
-  {
-   "id": "anubha-nath",
-   "nameEn": "Anubha Nath"
-  },
-  {
-   "id": "aritri-chatterjee",
-   "nameEn": "Aritri Chatterjee"
-  },
-  {
-   "id": "chitradeep-chakraborty",
-   "nameEn": "Chitradeep Chakraborty"
-  },
-  {
-   "id": "lew-wallace",
-   "nameEn": "Lew Wallace"
-  },
-  {
-   "id": "troilokyanath-mukhopadhyay",
-   "nameEn": "Troilokyanath Mukhopadhyay"
-  },
-  {
-   "id": "ranadip-nandy",
-   "nameEn": "Ranadip Nandy"
-  },
-  {
-   "id": "caesar-bagchi",
-   "nameEn": "Caesar Bagchi"
-  },
-  {
-   "id": "avijit-deyashi",
-   "nameEn": "Avijit Deyashi"
-  },
-  {
-   "id": "abhishek-chowdhury",
-   "nameEn": "Abhishek Chowdhury"
-  },
-  {
-   "id": "karishma-agarwal",
-   "nameEn": "Karishma Agarwal"
-  },
-  {
-   "id": "deep-ghosh",
-   "nameEn": "Deep Ghosh"
-  },
-  {
-   "id": "h-p-lovecraft",
-   "nameEn": "H.P. Lovecraft"
-  },
-  {
-   "id": "avik-sarkar",
-   "nameEn": "Avik Sarkar"
-  },
-  {
-   "id": "hindol-nandy",
-   "nameEn": "Hindol Nandy"
-  },
-  {
-   "id": "rohan-roy",
-   "nameEn": "Rohan Roy"
-  },
-  {
-   "id": "panchkari-dey",
-   "nameEn": "Panchkari Dey"
-  },
-  {
-   "id": "lewis-carroll",
-   "nameEn": "Lewis Carroll"
-  },
-  {
-   "id": "oscar-wilde",
-   "nameEn": "Oscar Wilde"
-  },
-  {
-   "id": "sanjay-bhattacharya",
-   "nameEn": "Sanjay Bhattacharya"
-  },
-  {
-   "id": "guy-de-maupassant",
-   "nameEn": "Guy de Maupassant"
-  },
-  {
-   "id": "shravani-roy",
-   "nameEn": "Shravani Roy"
-  },
-  {
-   "id": "anick-modak",
-   "nameEn": "Anick Modak"
-  },
-  {
-   "id": "george-bernard-shaw",
-   "nameEn": "George Bernard Shaw"
-  },
-  {
-   "id": "sushovan-chakraborty",
-   "nameEn": "Sushovan Chakraborty"
-  },
-  {
-   "id": "hindol-nandi",
-   "nameEn": "Hindol Nandi"
-  },
-  {
-   "id": "shri-swapan-kumar",
-   "nameEn": "Shri Swapan Kumar"
-  },
-  {
-   "id": "jules-verne",
-   "nameEn": "Jules Verne"
-  },
-  {
-   "id": "arka-ray",
-   "nameEn": "Arka Ray"
-  },
-  {
-   "id": "h-g-wells",
-   "nameEn": "H.G. Wells"
-  },
-  {
-   "id": "arko-roy",
-   "nameEn": "Arko Roy"
-  },
-  {
-   "id": "louisa-may-alcott",
-   "nameEn": "Louisa May Alcott"
-  },
-  {
-   "id": "soumitra-biswas",
-   "nameEn": "Soumitra Biswas"
-  },
-  {
-   "id": "swarnavo",
-   "nameEn": "Swarnavo"
-  },
-  {
-   "id": "tathagata-banerjee",
-   "nameEn": "Tathagata Banerjee"
-  },
-  {
-   "id": "jonathan-swift",
-   "nameEn": "Jonathan Swift"
-  },
-  {
-   "id": "ullas-mallick",
-   "nameEn": "Ullas Mallick"
-  },
-  {
-   "id": "mary-shelley",
-   "nameEn": "Mary Shelley"
-  },
-  {
-   "id": "ranadeep-naskar",
-   "nameEn": "Ranadeep Naskar"
-  },
-  {
-   "id": "emily-bronte",
-   "nameEn": "Emily Bronte"
-  },
-  {
-   "id": "rupam-islam",
-   "nameEn": "Rupam Islam"
-  },
-  {
-   "id": "banhisekha-sarkar",
-   "nameEn": "Banhisekha Sarkar"
-  },
-  {
-   "id": "fyodor-dostoevsky",
-   "nameEn": "Fyodor Dostoevsky"
-  },
-  {
-   "id": "narendranath-mitra",
-   "nameEn": "Narendranath Mitra"
-  },
-  {
-   "id": "prabhabati-debi-saraswati",
-   "nameEn": "Prabhabati Debi Saraswati"
-  },
-  {
-   "id": "avilash-biswas",
-   "nameEn": "Avilash Biswas"
-  },
-  {
-   "id": "daniel-defoe",
-   "nameEn": "Daniel Defoe"
-  },
-  {
-   "id": "suparna-nath",
-   "nameEn": "Suparna Nath"
-  },
-  {
-   "id": "henrik-ibsen",
-   "nameEn": "Henrik Ibsen"
-  },
-  {
-   "id": "kaushik-majumdar",
-   "nameEn": "Kaushik Majumdar"
-  },
-  {
-   "id": "charlotte-perkins-gilman",
-   "nameEn": "Charlotte Perkins Gilman"
-  },
-  {
-   "id": "arunima-dey",
-   "nameEn": "Arunima Dey"
-  },
-  {
-   "id": "thomas-hardy",
-   "nameEn": "Thomas Hardy"
-  },
-  {
-   "id": "tanmoy-sarkar",
-   "nameEn": "Tanmoy Sarkar"
-  },
-  {
-   "id": "saurav-sarker",
-   "nameEn": "Saurav Sarker"
-  },
-  {
-   "id": "mark-twain",
-   "nameEn": "Mark Twain"
-  },
-  {
-   "id": "herman-melville",
-   "nameEn": "Herman Melville"
-  },
-  {
-   "id": "amrita-koner",
-   "nameEn": "Amrita Koner"
-  },
-  {
-   "id": "kritika-banerjee",
-   "nameEn": "Kritika Banerjee"
-  },
-  {
-   "id": "shri-bipin-behary-chattopadhyay",
-   "nameEn": "Shri Bipin Behary Chattopadhyay"
-  },
-  {
-   "id": "abhik-arjun-dutta",
-   "nameEn": "Abhik Arjun Dutta"
-  },
-  {
-   "id": "pranab-roy",
-   "nameEn": "Pranab Roy"
-  },
-  {
-   "id": "george-eliot",
-   "nameEn": "George Eliot"
-  },
-  {
-   "id": "abhik-dutta",
-   "nameEn": "Abhik Dutta"
-  },
-  {
-   "id": "alok-ghosh",
-   "nameEn": "Alok Ghosh"
-  },
-  {
-   "id": "abhinaba-basu",
-   "nameEn": "Abhinaba Basu"
-  },
-  {
-   "id": "sailajananda-mukhopadhyay",
-   "nameEn": "Sailajananda Mukhopadhyay"
-  },
-  {
-   "id": "nathaniel-hawthorne",
-   "nameEn": "Nathaniel Hawthorne"
-  },
-  {
-   "id": "franz-kafka",
-   "nameEn": "Franz Kafka"
-  },
-  {
-   "id": "suparna-chatterjee",
-   "nameEn": "Suparna Chatterjee"
-  },
-  {
-   "id": "shamik-rakshit",
-   "nameEn": "Shamik Rakshit"
-  },
-  {
-   "id": "ayan-raha",
-   "nameEn": "Ayan Raha"
-  },
-  {
-   "id": "kaushiki-bhattacharyya",
-   "nameEn": "Kaushiki Bhattacharyya"
-  },
-  {
-   "id": "john-buchan",
-   "nameEn": "John Buchan"
-  },
-  {
-   "id": "trinankur-banerjee",
-   "nameEn": "Trinankur Banerjee"
-  },
-  {
-   "id": "saki",
-   "nameEn": "Saki"
-  },
-  {
-   "id": "bandish-ghosh",
-   "nameEn": "Bandish Ghosh"
-  },
-  {
-   "id": "shatabdi-bhattacharyya",
-   "nameEn": "Shatabdi Bhattacharyya"
-  },
-  {
-   "id": "maxim-gorky",
-   "nameEn": "Maxim Gorky"
-  },
-  {
-   "id": "joydeep-chakraborty",
-   "nameEn": "Joydeep Chakraborty"
-  },
-  {
-   "id": "adrish-bardhan",
-   "nameEn": "Adrish Bardhan"
-  },
-  {
-   "id": "leo-tolstoy",
-   "nameEn": "Leo Tolstoy"
-  },
-  {
-   "id": "ulric-daubeny",
-   "nameEn": "Ulric Daubeny"
-  },
-  {
-   "id": "washington-irving",
-   "nameEn": "Washington Irving"
+   "nameEn": "Arthur Conan Doyle",
+   "nameBn": "আর্থার কোনান ডয়েল",
+   "kind": "literary"
+  },
+  {
+   "id": "g-k-chesterton",
+   "nameEn": "G. K. Chesterton",
+   "nameBn": "জি. কে. চেস্টারটন",
+   "kind": "literary"
   },
   {
    "id": "d-h-lawrence",
-   "nameEn": "D. H. Lawrence"
+   "nameEn": "D. H. Lawrence",
+   "nameBn": "ডি. এইচ. লরেন্স",
+   "kind": "literary"
+  },
+  {
+   "id": "e-f-benson",
+   "nameEn": "E. F. Benson",
+   "nameBn": "ই. এফ. বেনসন",
+   "kind": "literary"
+  },
+  {
+   "id": "priyonath-mukhopadhyay",
+   "nameEn": "Priyonath Mukhopadhyay",
+   "nameBn": "প্রিয়নাথ মুখোপাধ্যায়",
+   "kind": "literary"
+  },
+  {
+   "id": "kaushik-ray",
+   "nameEn": "Kaushik Ray",
+   "kind": "literary"
+  },
+  {
+   "id": "ullash-mallick",
+   "nameEn": "Ullash Mallick",
+   "nameBn": "উল্লাস মল্লিক",
+   "kind": "literary"
+  },
+  {
+   "id": "manik-bandopadhyay",
+   "nameEn": "Manik Bandopadhyay",
+   "nameBn": "মানিক বন্দ্যোপাধ্যায়",
+   "kind": "literary"
+  },
+  {
+   "id": "prabhat-kumar-mukhopadhyay",
+   "nameEn": "Prabhat Kumar Mukhopadhyay",
+   "nameBn": "প্রভাতকুমার মুখোপাধ্যায়",
+   "kind": "literary"
+  },
+  {
+   "id": "narendranath-mitra",
+   "nameEn": "Narendranath Mitra",
+   "nameBn": "নরেন্দ্রনাথ মিত্র",
+   "kind": "literary"
+  },
+  {
+   "id": "panchkori-dey",
+   "nameEn": "Panchkori Dey",
+   "nameBn": "পাঁচকড়ি দে",
+   "kind": "literary"
+  },
+  {
+   "id": "o-henry",
+   "nameEn": "O. Henry",
+   "nameBn": "ও. হেনরি",
+   "kind": "literary"
+  },
+  {
+   "id": "jagadish-gupta",
+   "nameEn": "Jagadish Gupta",
+   "nameBn": "জগদীশ গুপ্ত",
+   "kind": "literary"
+  },
+  {
+   "id": "robert-louis-stevenson",
+   "nameEn": "Robert Louis Stevenson",
+   "nameBn": "রবার্ট লুই স্টিভেনসন",
+   "kind": "literary"
+  },
+  {
+   "id": "moti-nandi",
+   "nameEn": "Moti Nandi",
+   "nameBn": "মতি নন্দী",
+   "kind": "literary"
+  },
+  {
+   "id": "ishwar-chandra-vidyasagar",
+   "nameEn": "Ishwar Chandra Vidyasagar",
+   "nameBn": "ঈশ্বরচন্দ্র বিদ্যাসাগর",
+   "kind": "literary"
+  },
+  {
+   "id": "shibram-chakraborty",
+   "nameEn": "Shibram Chakraborty",
+   "nameBn": "শিবরাম চক্রবর্তী",
+   "kind": "literary"
+  },
+  {
+   "id": "troilokyanath-mukhopadhyay",
+   "nameEn": "Troilokyanath Mukhopadhyay",
+   "nameBn": "ত্রৈলোক্যনাথ মুখোপাধ্যায়",
+   "kind": "literary"
+  },
+  {
+   "id": "oscar-wilde",
+   "nameEn": "Oscar Wilde",
+   "nameBn": "অস্কার ওয়াইল্ড",
+   "kind": "literary"
+  },
+  {
+   "id": "jules-verne",
+   "nameEn": "Jules Verne",
+   "nameBn": "জুল ভের্ন",
+   "kind": "literary"
+  },
+  {
+   "id": "h-g-wells",
+   "nameEn": "H. G. Wells",
+   "nameBn": "এইচ. জি. ওয়েলস",
+   "kind": "literary"
+  },
+  {
+   "id": "mark-twain",
+   "nameEn": "Mark Twain",
+   "nameBn": "মার্ক টোয়েন",
+   "kind": "literary"
+  },
+  {
+   "id": "abhijnan-roychowdhury",
+   "nameEn": "Abhijnan Roychowdhury",
+   "nameBn": "অভিজ্ঞান রায়চৌধুরী",
+   "kind": "literary"
+  },
+  {
+   "id": "avik-sarkar",
+   "nameEn": "Avik Sarkar",
+   "nameBn": "অভীক সরকার",
+   "kind": "literary"
+  },
+  {
+   "id": "kaushik-majumdar",
+   "nameEn": "Kaushik Majumdar",
+   "nameBn": "কৌশিক মজুমদার",
+   "kind": "literary"
+  },
+  {
+   "id": "h-p-lovecraft",
+   "nameEn": "H. P. Lovecraft",
+   "nameBn": "এইচ. পি. লাভক্র্যাফট",
+   "kind": "literary"
+  },
+  {
+   "id": "tarashankar-bandopadhyay",
+   "nameEn": "Tarashankar Bandopadhyay",
+   "kind": "literary"
+  },
+  {
+   "id": "bidhayak-bhattacharya",
+   "nameEn": "Bidhayak Bhattacharya",
+   "kind": "literary"
+  },
+  {
+   "id": "stacy-aumonier",
+   "nameEn": "Stacy Aumonier",
+   "kind": "literary"
+  },
+  {
+   "id": "ayantika",
+   "nameEn": "Ayantika",
+   "kind": "studio"
+  },
+  {
+   "id": "ritika-nath",
+   "nameEn": "Ritika Nath",
+   "kind": "studio"
+  },
+  {
+   "id": "hanns-heinz-ewers",
+   "nameEn": "Hanns Heinz Ewers",
+   "kind": "literary"
+  },
+  {
+   "id": "alice-perrin",
+   "nameEn": "Alice Perrin",
+   "kind": "literary"
+  },
+  {
+   "id": "barnali-ray",
+   "nameEn": "Barnali Ray",
+   "kind": "studio"
+  },
+  {
+   "id": "f-marion-crawford",
+   "nameEn": "F. Marion Crawford",
+   "kind": "literary"
+  },
+  {
+   "id": "nilanjan-chattopadhyay",
+   "nameEn": "Nilanjan Chattopadhyay",
+   "kind": "literary"
+  },
+  {
+   "id": "jim-corbett",
+   "nameEn": "Jim Corbett",
+   "kind": "literary"
+  },
+  {
+   "id": "bimal-kar",
+   "nameEn": "Bimal Kar",
+   "kind": "literary"
+  },
+  {
+   "id": "buddhadev-basu",
+   "nameEn": "Buddhadev Basu",
+   "kind": "literary"
+  },
+  {
+   "id": "milward-kennedy",
+   "nameEn": "Milward Kennedy",
+   "kind": "literary"
+  },
+  {
+   "id": "manoranjan-dey",
+   "nameEn": "Manoranjan Dey",
+   "kind": "literary"
+  },
+  {
+   "id": "murari-mohan-beet",
+   "nameEn": "Murari Mohan Beet",
+   "kind": "literary"
+  },
+  {
+   "id": "achintya-kumar-sengupta",
+   "nameEn": "Achintya Kumar Sengupta",
+   "kind": "literary"
+  },
+  {
+   "id": "sasthipada-chattopadhyay",
+   "nameEn": "Sasthipada Chattopadhyay",
+   "kind": "literary"
+  },
+  {
+   "id": "manjil-sen",
+   "nameEn": "Manjil Sen",
+   "kind": "literary"
+  },
+  {
+   "id": "samaresh-basu",
+   "nameEn": "Samaresh Basu",
+   "kind": "literary"
+  },
+  {
+   "id": "pushpal-ganguly",
+   "nameEn": "Pushpal Ganguly",
+   "kind": "studio"
+  },
+  {
+   "id": "shaon-mitra",
+   "nameEn": "Shaon Mitra",
+   "kind": "studio"
+  },
+  {
+   "id": "godhuli-sharma",
+   "nameEn": "Godhuli Sharma",
+   "kind": "studio"
+  },
+  {
+   "id": "nityananda-khan",
+   "nameEn": "Nityananda Khan",
+   "kind": "literary"
+  },
+  {
+   "id": "abhishek-sengupta",
+   "nameEn": "Abhishek Sengupta",
+   "kind": "studio"
+  },
+  {
+   "id": "jayanta-karmakar",
+   "nameEn": "Jayanta Karmakar",
+   "kind": "literary"
+  },
+  {
+   "id": "norottam-ganguly",
+   "nameEn": "Norottam Ganguly",
+   "kind": "literary"
+  },
+  {
+   "id": "rajasri-das",
+   "nameEn": "Rajasri Das",
+   "kind": "studio"
+  },
+  {
+   "id": "sourav-mukhopadhyay",
+   "nameEn": "Sourav Mukhopadhyay",
+   "kind": "literary"
+  },
+  {
+   "id": "henry-james",
+   "nameEn": "Henry James",
+   "kind": "literary"
+  },
+  {
+   "id": "upasana",
+   "nameEn": "Upasana",
+   "kind": "studio"
+  },
+  {
+   "id": "nirmal-kumar",
+   "nameEn": "Nirmal Kumar",
+   "kind": "literary"
+  },
+  {
+   "id": "prantosh-boidya",
+   "nameEn": "Prantosh Boidya",
+   "kind": "studio"
+  },
+  {
+   "id": "asish-mandal",
+   "nameEn": "Asish Mandal",
+   "kind": "studio"
+  },
+  {
+   "id": "suvadeep-sengupta",
+   "nameEn": "Suvadeep Sengupta",
+   "kind": "studio"
+  },
+  {
+   "id": "rajarshee-gupta",
+   "nameEn": "Rajarshee Gupta",
+   "kind": "studio"
+  },
+  {
+   "id": "m-r-james",
+   "nameEn": "M. R. James",
+   "kind": "literary"
+  },
+  {
+   "id": "abhishek-guha-roy",
+   "nameEn": "Abhishek Guha Roy",
+   "kind": "studio"
+  },
+  {
+   "id": "mithil-bhattacharya",
+   "nameEn": "Mithil Bhattacharya",
+   "kind": "literary"
+  },
+  {
+   "id": "souradeep-chatterjee",
+   "nameEn": "Souradeep Chatterjee",
+   "kind": "studio"
+  },
+  {
+   "id": "samya-sensarma",
+   "nameEn": "Samya Sensarma",
+   "kind": "studio"
+  },
+  {
+   "id": "pracheta-samajdar",
+   "nameEn": "Pracheta Samajdar",
+   "kind": "studio"
+  },
+  {
+   "id": "aparna-chaudhuri",
+   "nameEn": "Aparna Chaudhuri",
+   "kind": "studio"
+  },
+  {
+   "id": "sabyasachi",
+   "nameEn": "Sabyasachi",
+   "kind": "literary"
+  },
+  {
+   "id": "lajvanti",
+   "nameEn": "Lajvanti",
+   "kind": "studio"
+  },
+  {
+   "id": "debasmita",
+   "nameEn": "Debasmita",
+   "kind": "studio"
+  },
+  {
+   "id": "pallab-halder",
+   "nameEn": "Pallab Halder",
+   "kind": "literary"
+  },
+  {
+   "id": "kallol-lahiri",
+   "nameEn": "Kallol Lahiri",
+   "kind": "literary"
+  },
+  {
+   "id": "subhadip-chakrabarti",
+   "nameEn": "Subhadip Chakrabarti",
+   "kind": "studio"
+  },
+  {
+   "id": "mohor",
+   "nameEn": "Mohor",
+   "kind": "studio"
+  },
+  {
+   "id": "atri-bhattacharyya",
+   "nameEn": "Atri Bhattacharyya",
+   "kind": "studio"
+  },
+  {
+   "id": "shamita-das-dasgupta",
+   "nameEn": "Shamita Das Dasgupta",
+   "kind": "literary"
+  },
+  {
+   "id": "srimoyee-mukherjee",
+   "nameEn": "Srimoyee Mukherjee",
+   "kind": "studio"
+  },
+  {
+   "id": "alekhya-ghosh",
+   "nameEn": "Alekhya Ghosh",
+   "kind": "literary"
+  },
+  {
+   "id": "sanjukta-nag",
+   "nameEn": "Sanjukta Nag",
+   "kind": "studio"
+  },
+  {
+   "id": "md-alamgir-toimoor",
+   "nameEn": "Md. Alamgir Toimoor",
+   "kind": "literary"
+  },
+  {
+   "id": "debashish-ghosh",
+   "nameEn": "Debashish Ghosh",
+   "kind": "studio"
+  },
+  {
+   "id": "sarbari-ghoshal",
+   "nameEn": "Sarbari Ghoshal",
+   "kind": "studio"
+  },
+  {
+   "id": "paramesh-das",
+   "nameEn": "Paramesh Das",
+   "kind": "studio"
+  },
+  {
+   "id": "moushumi-chatterjee",
+   "nameEn": "Moushumi Chatterjee",
+   "kind": "studio"
+  },
+  {
+   "id": "souvik-chakraborty",
+   "nameEn": "Souvik Chakraborty",
+   "kind": "literary"
+  },
+  {
+   "id": "sheikh-sahebul-haque",
+   "nameEn": "Sheikh Sahebul Haque",
+   "kind": "literary"
+  },
+  {
+   "id": "ambrose-bierce",
+   "nameEn": "Ambrose Bierce",
+   "kind": "literary"
+  },
+  {
+   "id": "amelia-b-edwards",
+   "nameEn": "Amelia B. Edwards",
+   "kind": "literary"
+  },
+  {
+   "id": "ria-chakraborty",
+   "nameEn": "Ria Chakraborty",
+   "kind": "studio"
+  },
+  {
+   "id": "disha-chakraborty",
+   "nameEn": "Disha Chakraborty",
+   "kind": "studio"
+  },
+  {
+   "id": "sanjib-chattopadhyay",
+   "nameEn": "Sanjib Chattopadhyay",
+   "kind": "literary"
+  },
+  {
+   "id": "arup-kumar-dutta",
+   "nameEn": "Arup Kumar Dutta",
+   "kind": "literary"
+  },
+  {
+   "id": "priyanka-chakraborty",
+   "nameEn": "Priyanka Chakraborty",
+   "kind": "studio"
+  },
+  {
+   "id": "dakshinaranjan-mitra-majumder",
+   "nameEn": "Dakshinaranjan Mitra Majumder",
+   "kind": "literary"
+  },
+  {
+   "id": "gaylord-sabatini",
+   "nameEn": "Gaylord Sabatini",
+   "kind": "literary"
+  },
+  {
+   "id": "utsa-dey",
+   "nameEn": "Utsa Dey",
+   "kind": "studio"
+  },
+  {
+   "id": "arijit",
+   "nameEn": "Arijit",
+   "kind": "studio"
+  },
+  {
+   "id": "mriganka-bhattacharya",
+   "nameEn": "Mriganka Bhattacharya",
+   "kind": "literary"
+  },
+  {
+   "id": "hindol-nandy",
+   "nameEn": "Hindol Nandy",
+   "kind": "studio"
+  },
+  {
+   "id": "sayan-maiti",
+   "nameEn": "Sayan Maiti",
+   "kind": "studio"
+  },
+  {
+   "id": "sayan",
+   "nameEn": "Sayan",
+   "kind": "studio"
+  },
+  {
+   "id": "narayan-sanyal",
+   "nameEn": "Narayan Sanyal",
+   "kind": "literary"
+  },
+  {
+   "id": "hindol-sarkar",
+   "nameEn": "Hindol Sarkar",
+   "kind": "studio"
+  },
+  {
+   "id": "shrayon-chanda",
+   "nameEn": "Shrayon Chanda",
+   "kind": "studio"
+  },
+  {
+   "id": "moupia-mukherjee",
+   "nameEn": "Moupia Mukherjee",
+   "kind": "studio"
+  },
+  {
+   "id": "souvik-guha-sarkar",
+   "nameEn": "Souvik Guha Sarkar",
+   "kind": "literary"
+  },
+  {
+   "id": "moumita-biswas",
+   "nameEn": "Moumita Biswas",
+   "kind": "studio"
+  },
+  {
+   "id": "nilay-samiran-nandi",
+   "nameEn": "Nilay Samiran Nandi",
+   "kind": "studio"
+  },
+  {
+   "id": "sharmishta-basu",
+   "nameEn": "Sharmishta Basu",
+   "kind": "studio"
+  },
+  {
+   "id": "atanu-tanuj-ghosh",
+   "nameEn": "Atanu Tanuj Ghosh",
+   "kind": "studio"
+  },
+  {
+   "id": "arghya-debnath",
+   "nameEn": "Arghya Debnath",
+   "kind": "studio"
+  },
+  {
+   "id": "swarnavo-banerjee",
+   "nameEn": "Swarnavo Banerjee",
+   "kind": "studio"
+  },
+  {
+   "id": "arpan-chatterjee",
+   "nameEn": "Arpan Chatterjee",
+   "kind": "studio"
+  },
+  {
+   "id": "akas-chakraborty",
+   "nameEn": "Akas Chakraborty",
+   "kind": "studio"
+  },
+  {
+   "id": "poushali-samanta",
+   "nameEn": "Poushali Samanta",
+   "kind": "studio"
+  },
+  {
+   "id": "rudranil-chattopadhayay",
+   "nameEn": "Rudranil Chattopadhayay",
+   "kind": "studio"
+  },
+  {
+   "id": "urvashi-mukherjee",
+   "nameEn": "Urvashi Mukherjee",
+   "kind": "studio"
+  },
+  {
+   "id": "anubha-nath",
+   "nameEn": "Anubha Nath",
+   "kind": "literary"
+  },
+  {
+   "id": "prabuddha-ghosh",
+   "nameEn": "Prabuddha Ghosh",
+   "kind": "studio"
+  },
+  {
+   "id": "aritri-chatterjee",
+   "nameEn": "Aritri Chatterjee",
+   "kind": "literary"
+  },
+  {
+   "id": "chitradeep-chakraborty",
+   "nameEn": "Chitradeep Chakraborty",
+   "kind": "literary"
+  },
+  {
+   "id": "lew-wallace",
+   "nameEn": "Lew Wallace",
+   "kind": "literary"
+  },
+  {
+   "id": "sayak-chakrabarti",
+   "nameEn": "Sayak Chakrabarti",
+   "kind": "studio"
+  },
+  {
+   "id": "ranadip-nandy",
+   "nameEn": "Ranadip Nandy",
+   "kind": "literary"
+  },
+  {
+   "id": "caesar-bagchi",
+   "nameEn": "Caesar Bagchi",
+   "kind": "literary"
+  },
+  {
+   "id": "avijit-deyashi",
+   "nameEn": "Avijit Deyashi",
+   "kind": "studio"
+  },
+  {
+   "id": "abhishek-chowdhury",
+   "nameEn": "Abhishek Chowdhury",
+   "kind": "studio"
+  },
+  {
+   "id": "karishma-agarwal",
+   "nameEn": "Karishma Agarwal",
+   "kind": "studio"
+  },
+  {
+   "id": "deep-ghosh",
+   "nameEn": "Deep Ghosh",
+   "kind": "studio"
+  },
+  {
+   "id": "shibashis-bandyopadhyay",
+   "nameEn": "Shibashis Bandyopadhyay",
+   "kind": "studio"
+  },
+  {
+   "id": "mahua-banerjee",
+   "nameEn": "Mahua Banerjee",
+   "kind": "studio"
+  },
+  {
+   "id": "srimoyi-chatterjee",
+   "nameEn": "Srimoyi Chatterjee",
+   "kind": "studio"
+  },
+  {
+   "id": "rohan-roy",
+   "nameEn": "Rohan Roy",
+   "kind": "literary"
+  },
+  {
+   "id": "abhilash-banerjee",
+   "nameEn": "Abhilash Banerjee",
+   "kind": "studio"
+  },
+  {
+   "id": "lewis-carroll",
+   "nameEn": "Lewis Carroll",
+   "kind": "literary"
+  },
+  {
+   "id": "shambhobi-ghosh",
+   "nameEn": "Shambhobi Ghosh",
+   "kind": "studio"
+  },
+  {
+   "id": "charlotte-bronte",
+   "nameEn": "Charlotte Bronte",
+   "kind": "literary"
+  },
+  {
+   "id": "arpita-chattopadhyay",
+   "nameEn": "Arpita Chattopadhyay",
+   "kind": "studio"
+  },
+  {
+   "id": "sanjay-bhattacharya",
+   "nameEn": "Sanjay Bhattacharya",
+   "kind": "literary"
+  },
+  {
+   "id": "guy-de-maupassant",
+   "nameEn": "Guy de Maupassant",
+   "kind": "literary"
+  },
+  {
+   "id": "rudrarup-mukherjee",
+   "nameEn": "Rudrarup Mukherjee",
+   "kind": "studio"
+  },
+  {
+   "id": "shravani-roy",
+   "nameEn": "Shravani Roy",
+   "kind": "studio"
+  },
+  {
+   "id": "anick-modak",
+   "nameEn": "Anick Modak",
+   "kind": "studio"
+  },
+  {
+   "id": "george-bernard-shaw",
+   "nameEn": "George Bernard Shaw",
+   "kind": "literary"
+  },
+  {
+   "id": "moutrisha",
+   "nameEn": "Moutrisha",
+   "kind": "studio"
+  },
+  {
+   "id": "sushovan-chakraborty",
+   "nameEn": "Sushovan Chakraborty",
+   "kind": "studio"
+  },
+  {
+   "id": "swapan-kumar",
+   "nameEn": "Swapan Kumar",
+   "kind": "literary"
+  },
+  {
+   "id": "arka-ray",
+   "nameEn": "Arka Ray",
+   "kind": "studio"
+  },
+  {
+   "id": "louisa-may-alcott",
+   "nameEn": "Louisa May Alcott",
+   "kind": "literary"
+  },
+  {
+   "id": "soumitra-biswas",
+   "nameEn": "Soumitra Biswas",
+   "kind": "literary"
+  },
+  {
+   "id": "tathagata-banerjee",
+   "nameEn": "Tathagata Banerjee",
+   "kind": "literary"
+  },
+  {
+   "id": "jonathan-swift",
+   "nameEn": "Jonathan Swift",
+   "kind": "literary"
+  },
+  {
+   "id": "mary-shelley",
+   "nameEn": "Mary Shelley",
+   "kind": "literary"
+  },
+  {
+   "id": "ranadeep-naskar",
+   "nameEn": "Ranadeep Naskar",
+   "kind": "studio"
+  },
+  {
+   "id": "suddhasatwa-dasgupta",
+   "nameEn": "Suddhasatwa Dasgupta",
+   "kind": "studio"
+  },
+  {
+   "id": "piyali-das-chowdhury",
+   "nameEn": "Piyali Das Chowdhury",
+   "kind": "studio"
+  },
+  {
+   "id": "soumyadeep-bhattacharya",
+   "nameEn": "Soumyadeep Bhattacharya",
+   "kind": "studio"
+  },
+  {
+   "id": "emily-bronte",
+   "nameEn": "Emily Bronte",
+   "kind": "literary"
+  },
+  {
+   "id": "priya-ghosh",
+   "nameEn": "Priya Ghosh",
+   "kind": "studio"
+  },
+  {
+   "id": "rupam-islam",
+   "nameEn": "Rupam Islam",
+   "kind": "literary"
+  },
+  {
+   "id": "banhisekha-sarkar",
+   "nameEn": "Banhisekha Sarkar",
+   "kind": "studio"
+  },
+  {
+   "id": "fyodor-dostoevsky",
+   "nameEn": "Fyodor Dostoevsky",
+   "kind": "literary"
+  },
+  {
+   "id": "prabhabati-debi-saraswati",
+   "nameEn": "Prabhabati Debi Saraswati",
+   "kind": "literary"
+  },
+  {
+   "id": "avilash-biswas",
+   "nameEn": "Avilash Biswas",
+   "kind": "studio"
+  },
+  {
+   "id": "daniel-defoe",
+   "nameEn": "Daniel Defoe",
+   "kind": "literary"
+  },
+  {
+   "id": "suparna-nath",
+   "nameEn": "Suparna Nath",
+   "kind": "literary"
+  },
+  {
+   "id": "henrik-ibsen",
+   "nameEn": "Henrik Ibsen",
+   "kind": "literary"
+  },
+  {
+   "id": "soumitra-chattopadhyay",
+   "nameEn": "Soumitra Chattopadhyay",
+   "kind": "studio"
+  },
+  {
+   "id": "charlotte-perkins-gilman",
+   "nameEn": "Charlotte Perkins Gilman",
+   "kind": "literary"
+  },
+  {
+   "id": "arunima-dey",
+   "nameEn": "Arunima Dey",
+   "kind": "studio"
+  },
+  {
+   "id": "thomas-hardy",
+   "nameEn": "Thomas Hardy",
+   "kind": "literary"
+  },
+  {
+   "id": "jinia-roy",
+   "nameEn": "Jinia Roy",
+   "kind": "studio"
+  },
+  {
+   "id": "tanmoy-sarkar",
+   "nameEn": "Tanmoy Sarkar",
+   "kind": "studio"
+  },
+  {
+   "id": "saurav-sarker",
+   "nameEn": "Saurav Sarker",
+   "kind": "studio"
+  },
+  {
+   "id": "herman-melville",
+   "nameEn": "Herman Melville",
+   "kind": "literary"
+  },
+  {
+   "id": "amrita-koner",
+   "nameEn": "Amrita Koner",
+   "kind": "literary"
+  },
+  {
+   "id": "kritika-banerjee",
+   "nameEn": "Kritika Banerjee",
+   "kind": "studio"
+  },
+  {
+   "id": "pratik-mandal",
+   "nameEn": "Pratik Mandal",
+   "kind": "studio"
+  },
+  {
+   "id": "abhik-arjun-dutta",
+   "nameEn": "Abhik Arjun Dutta",
+   "kind": "literary"
+  },
+  {
+   "id": "pranab-roy",
+   "nameEn": "Pranab Roy",
+   "kind": "literary"
+  },
+  {
+   "id": "george-eliot",
+   "nameEn": "George Eliot",
+   "kind": "literary"
+  },
+  {
+   "id": "sunanda-bishnu",
+   "nameEn": "Sunanda Bishnu",
+   "kind": "studio"
+  },
+  {
+   "id": "abhinaba-basu",
+   "nameEn": "Abhinaba Basu",
+   "kind": "studio"
+  },
+  {
+   "id": "sailajananda-mukhopadhyay",
+   "nameEn": "Sailajananda Mukhopadhyay",
+   "kind": "literary"
+  },
+  {
+   "id": "nathaniel-hawthorne",
+   "nameEn": "Nathaniel Hawthorne",
+   "kind": "literary"
+  },
+  {
+   "id": "shatabdi-bhattacharyya",
+   "nameEn": "Shatabdi Bhattacharyya",
+   "kind": "studio"
+  },
+  {
+   "id": "franz-kafka",
+   "nameEn": "Franz Kafka",
+   "kind": "literary"
+  },
+  {
+   "id": "suparna-chatterjee",
+   "nameEn": "Suparna Chatterjee",
+   "kind": "literary"
+  },
+  {
+   "id": "shamik-kumar-rakshit",
+   "nameEn": "Shamik Kumar Rakshit",
+   "kind": "literary"
+  },
+  {
+   "id": "ayan-raha",
+   "nameEn": "Ayan Raha",
+   "kind": "literary"
+  },
+  {
+   "id": "kaushiki-bhattacharyya",
+   "nameEn": "Kaushiki Bhattacharyya",
+   "kind": "studio"
+  },
+  {
+   "id": "john-buchan",
+   "nameEn": "John Buchan",
+   "kind": "literary"
+  },
+  {
+   "id": "monosree-banerjee",
+   "nameEn": "Monosree Banerjee",
+   "kind": "studio"
+  },
+  {
+   "id": "trinankur-banerjee",
+   "nameEn": "Trinankur Banerjee",
+   "kind": "literary"
+  },
+  {
+   "id": "abhijit-bhunia",
+   "nameEn": "Abhijit Bhunia",
+   "kind": "studio"
+  },
+  {
+   "id": "james-fenimore-cooper",
+   "nameEn": "James Fenimore Cooper",
+   "kind": "literary"
+  },
+  {
+   "id": "saki",
+   "nameEn": "Saki",
+   "kind": "literary"
+  },
+  {
+   "id": "kunal-basu",
+   "nameEn": "Kunal Basu",
+   "kind": "studio"
+  },
+  {
+   "id": "bandish-ghosh",
+   "nameEn": "Bandish Ghosh",
+   "kind": "studio"
+  },
+  {
+   "id": "maxim-gorky",
+   "nameEn": "Maxim Gorky",
+   "kind": "literary"
+  },
+  {
+   "id": "chinmoy-das",
+   "nameEn": "Chinmoy Das",
+   "kind": "studio"
+  },
+  {
+   "id": "jaydip-chakraborty",
+   "nameEn": "Jaydip Chakraborty",
+   "kind": "literary"
+  },
+  {
+   "id": "adrish-bardhan",
+   "nameEn": "Adrish Bardhan",
+   "kind": "literary"
+  },
+  {
+   "id": "leo-tolstoy",
+   "nameEn": "Leo Tolstoy",
+   "kind": "literary"
+  },
+  {
+   "id": "ulric-daubeny",
+   "nameEn": "Ulric Daubeny",
+   "kind": "literary"
+  },
+  {
+   "id": "gopa-chakraborty",
+   "nameEn": "Gopa Chakraborty",
+   "kind": "studio"
+  },
+  {
+   "id": "washington-irving",
+   "nameEn": "Washington Irving",
+   "kind": "literary"
+  },
+  {
+   "id": "arunava-gangopadhyay",
+   "nameEn": "Arunava Gangopadhyay",
+   "kind": "studio"
+  },
+  {
+   "id": "sujata-bhattacharya",
+   "nameEn": "Sujata Bhattacharya",
+   "kind": "studio"
   },
   {
    "id": "nikolai-gogol",
-   "nameEn": "Nikolai Gogol"
+   "nameEn": "Nikolai Gogol",
+   "kind": "literary"
   },
   {
    "id": "srijato",
-   "nameEn": "Srijato"
-  },
-  {
-   "id": "bibhutibhusan",
-   "nameEn": "Bibhutibhusan"
+   "nameEn": "Srijato",
+   "kind": "literary"
   },
   {
    "id": "arpita-sarkar",
-   "nameEn": "Arpita Sarkar"
+   "nameEn": "Arpita Sarkar",
+   "kind": "literary"
   },
   {
-   "id": "dr-anindita-de",
-   "nameEn": "Dr. Anindita De"
+   "id": "rounak-chakraborty",
+   "nameEn": "Rounak Chakraborty",
+   "kind": "studio"
+  },
+  {
+   "id": "anindita-de",
+   "nameEn": "Anindita De",
+   "kind": "studio"
+  },
+  {
+   "id": "parama-dasgupta",
+   "nameEn": "Parama Dasgupta",
+   "kind": "studio"
+  },
+  {
+   "id": "ridhhi-chatterjee",
+   "nameEn": "Ridhhi Chatterjee",
+   "kind": "studio"
   },
   {
    "id": "piya-sarkar",
-   "nameEn": "Piya Sarkar"
+   "nameEn": "Piya Sarkar",
+   "kind": "literary"
+  },
+  {
+   "id": "anandarup-chakraborty",
+   "nameEn": "Anandarup Chakraborty",
+   "kind": "studio"
   },
   {
    "id": "subhamanash-ghosh",
-   "nameEn": "Subhamanash Ghosh"
+   "nameEn": "Subhamanash Ghosh",
+   "kind": "literary"
   },
   {
    "id": "w-somerset-maugham",
-   "nameEn": "W. Somerset Maugham"
+   "nameEn": "W. Somerset Maugham",
+   "kind": "literary"
   },
   {
    "id": "kabikankan-mukundaram",
-   "nameEn": "Kabikankan Mukundaram"
+   "nameEn": "Kabikankan Mukundaram",
+   "kind": "literary"
   },
   {
    "id": "nirban-roy",
-   "nameEn": "Nirban Roy"
+   "nameEn": "Nirban Roy",
+   "kind": "literary"
   },
   {
    "id": "soumoyadip-samanta",
-   "nameEn": "Soumoyadip Samanta"
+   "nameEn": "Soumoyadip Samanta",
+   "kind": "studio"
+  },
+  {
+   "id": "rudrakshee-banerjee",
+   "nameEn": "Rudrakshee Banerjee",
+   "kind": "studio"
   },
   {
    "id": "shubhannita-guha",
-   "nameEn": "Shubhannita Guha"
+   "nameEn": "Shubhannita Guha",
+   "kind": "studio"
+  },
+  {
+   "id": "tania-bose",
+   "nameEn": "Tania Bose",
+   "kind": "studio"
   },
   {
    "id": "ernest-hemingway",
-   "nameEn": "Ernest Hemingway"
+   "nameEn": "Ernest Hemingway",
+   "kind": "literary"
   },
   {
    "id": "prafulla-roy",
-   "nameEn": "Prafulla Roy"
+   "nameEn": "Prafulla Roy",
+   "kind": "literary"
   },
   {
    "id": "sarbajit-chatterjee",
-   "nameEn": "Sarbajit Chatterjee"
+   "nameEn": "Sarbajit Chatterjee",
+   "kind": "studio"
+  },
+  {
+   "id": "sounak-dutta",
+   "nameEn": "Sounak Dutta",
+   "kind": "studio"
   },
   {
    "id": "shirley-jackson",
-   "nameEn": "Shirley Jackson"
+   "nameEn": "Shirley Jackson",
+   "kind": "literary"
   },
   {
    "id": "bishu-thakur",
-   "nameEn": "Bishu Thakur"
+   "nameEn": "Bishu Thakur",
+   "kind": "literary"
   },
   {
    "id": "rudyard-kipling",
-   "nameEn": "Rudyard Kipling"
+   "nameEn": "Rudyard Kipling",
+   "kind": "literary"
   },
   {
    "id": "soham-das",
-   "nameEn": "Soham Das"
+   "nameEn": "Soham Das",
+   "kind": "literary"
   },
   {
    "id": "gautam-kulsi",
-   "nameEn": "Gautam Kulsi"
+   "nameEn": "Gautam Kulsi",
+   "kind": "literary"
+  },
+  {
+   "id": "l-frank-baum",
+   "nameEn": "L. Frank Baum",
+   "kind": "literary"
+  },
+  {
+   "id": "granthan-sengupta",
+   "nameEn": "Granthan Sengupta",
+   "kind": "studio"
   },
   {
    "id": "anirban-bhattacharya",
-   "nameEn": "Anirban Bhattacharya"
+   "nameEn": "Anirban Bhattacharya",
+   "kind": "literary"
   },
   {
    "id": "debashis-dutta",
-   "nameEn": "Debashis Dutta"
+   "nameEn": "Debashis Dutta",
+   "kind": "literary"
+  },
+  {
+   "id": "enamul-khan",
+   "nameEn": "Enamul Khan",
+   "kind": "studio"
+  },
+  {
+   "id": "asita-sen",
+   "nameEn": "Asita Sen",
+   "kind": "studio"
   },
   {
    "id": "kinnar-roy",
-   "nameEn": "Kinnar Roy"
+   "nameEn": "Kinnar Roy",
+   "kind": "literary"
   },
   {
    "id": "ajeyo-ray",
-   "nameEn": "Ajeyo Ray"
+   "nameEn": "Ajeyo Ray",
+   "kind": "literary"
   },
   {
    "id": "sayani-aparna",
-   "nameEn": "Sayani Aparna"
+   "nameEn": "Sayani Aparna",
+   "kind": "literary"
+  },
+  {
+   "id": "anway-bhattacharya",
+   "nameEn": "Anway Bhattacharya",
+   "kind": "studio"
   },
   {
    "id": "tamoghna-naskar",
-   "nameEn": "Tamoghna Naskar"
+   "nameEn": "Tamoghna Naskar",
+   "kind": "literary"
   },
   {
    "id": "george-orwell",
-   "nameEn": "George Orwell"
+   "nameEn": "George Orwell",
+   "kind": "literary"
   },
   {
    "id": "indranil-sanyal",
-   "nameEn": "Indranil Sanyal"
+   "nameEn": "Indranil Sanyal",
+   "kind": "literary"
+  },
+  {
+   "id": "bihongi-biswas",
+   "nameEn": "Bihongi Biswas",
+   "kind": "studio"
   },
   {
    "id": "avijit-halder",
-   "nameEn": "Avijit Halder"
+   "nameEn": "Avijit Halder",
+   "kind": "literary"
   },
   {
    "id": "aniruddha-bose",
-   "nameEn": "Aniruddha Bose"
+   "nameEn": "Aniruddha Bose",
+   "kind": "literary"
+  },
+  {
+   "id": "dipanwita-kargupta",
+   "nameEn": "Dipanwita Kargupta",
+   "kind": "studio"
   },
   {
    "id": "madhabi-bhattacharya",
-   "nameEn": "Madhabi Bhattacharya"
+   "nameEn": "Madhabi Bhattacharya",
+   "kind": "literary"
   },
   {
    "id": "adhiraj",
-   "nameEn": "Adhiraj"
+   "nameEn": "Adhiraj",
+   "kind": "studio"
   },
   {
    "id": "somaja-das",
-   "nameEn": "Somaja Das"
+   "nameEn": "Somaja Das",
+   "kind": "literary"
   },
   {
    "id": "albert-camus",
-   "nameEn": "Albert Camus"
+   "nameEn": "Albert Camus",
+   "kind": "literary"
+  },
+  {
+   "id": "deep-kaizar-basu",
+   "nameEn": "Deep Kaizar Basu",
+   "kind": "studio"
   },
   {
    "id": "rajkumar",
-   "nameEn": "Rajkumar"
+   "nameEn": "Rajkumar",
+   "kind": "studio"
   },
   {
    "id": "dinendra-kumar-roy",
-   "nameEn": "Dinendra Kumar Roy"
+   "nameEn": "Dinendra Kumar Roy",
+   "kind": "studio"
+  },
+  {
+   "id": "sampriti-bhattacharya",
+   "nameEn": "Sampriti Bhattacharya",
+   "kind": "studio"
+  },
+  {
+   "id": "chandrima-das",
+   "nameEn": "Chandrima Das",
+   "kind": "studio"
+  },
+  {
+   "id": "sramana-bose",
+   "nameEn": "Sramana Bose",
+   "kind": "studio"
   },
   {
    "id": "gouranga-prasad-basu",
-   "nameEn": "Gouranga Prasad Basu"
+   "nameEn": "Gouranga Prasad Basu",
+   "kind": "literary"
+  },
+  {
+   "id": "tithi-saha",
+   "nameEn": "Tithi Saha",
+   "kind": "studio"
   },
   {
    "id": "shekhar-basu",
-   "nameEn": "Shekhar Basu"
+   "nameEn": "Shekhar Basu",
+   "kind": "literary"
   },
   {
    "id": "charu-bandopadhyay",
-   "nameEn": "Charu Bandopadhyay"
+   "nameEn": "Charu Bandopadhyay",
+   "kind": "studio"
   },
   {
    "id": "satwata-bandyopadhyay",
-   "nameEn": "Satwata Bandyopadhyay"
+   "nameEn": "Satwata Bandyopadhyay",
+   "kind": "literary"
   },
   {
    "id": "ishani-roy",
-   "nameEn": "Ishani Roy"
+   "nameEn": "Ishani Roy",
+   "kind": "literary"
   },
   {
    "id": "aniruddha-sau",
-   "nameEn": "Aniruddha Sau"
+   "nameEn": "Aniruddha Sau",
+   "kind": "literary"
   },
   {
-   "id": "abir",
-   "nameEn": "Abir"
+   "id": "mohona-debroy",
+   "nameEn": "Mohona Debroy",
+   "kind": "studio"
   },
   {
    "id": "w-w-jacobs",
-   "nameEn": "W.W. Jacobs"
+   "nameEn": "W. W. Jacobs",
+   "kind": "literary"
   },
   {
    "id": "walter-scott",
-   "nameEn": "Walter Scott"
+   "nameEn": "Walter Scott",
+   "kind": "literary"
+  },
+  {
+   "id": "subarna-chakrabarti",
+   "nameEn": "Subarna Chakrabarti",
+   "kind": "studio"
   }
  ],
  "stories": [
@@ -1355,6 +1954,9 @@
    "titleBn": "তারিণীখুড়ো ও বেতাল",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "tarini-khuro"
    ],
    "genres": [
     "fantasy"
@@ -1853,6 +2455,9 @@
    "titleEn": "Pagla Dashu",
    "writerIds": [
     "sukumar-ray"
+   ],
+   "characters": [
+    "pagla-dashu"
    ],
    "genres": [
     "comedy"
@@ -2679,7 +3284,7 @@
    "titleEn": "Roopkatha",
    "titleBn": "রূপকথা",
    "writerIds": [
-    "abhinanan-banerjee"
+    "abhinandan"
    ],
    "genres": [
     "fantasy"
@@ -2794,6 +3399,9 @@
    "titleBn": "দ্য স্পাইডার",
    "writerIds": [
     "hanns-heinz-ewers"
+   ],
+   "adapterIds": [
+    "ritika-nath"
    ],
    "genres": [
     "horror"
@@ -3052,6 +3660,9 @@
    "writerIds": [
     "sukumar-ray"
    ],
+   "characters": [
+    "pagla-dashu"
+   ],
    "genres": [
     "comedy"
    ],
@@ -3078,6 +3689,9 @@
    "titleBn": "বহুরূপী (বরদা সিরিজ)",
    "writerIds": [
     "saradindu"
+   ],
+   "characters": [
+    "baroda"
    ],
    "genres": [
     "detective",
@@ -3423,6 +4037,9 @@
    "writerIds": [
     "satyajit"
    ],
+   "characters": [
+    "tarini-khuro"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -3555,6 +4172,9 @@
    "writerIds": [
     "satyajit"
    ],
+   "characters": [
+    "tarini-khuro"
+   ],
    "genres": [
     "adventure"
    ],
@@ -3608,6 +4228,9 @@
    "writerIds": [
     "satyajit"
    ],
+   "characters": [
+    "tarini-khuro"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -3633,6 +4256,9 @@
    "titleEn": "Lucknow-er Duel",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "tarini-khuro"
    ],
    "genres": [
     "fantasy"
@@ -3713,6 +4339,9 @@
    "writerIds": [
     "satyajit"
    ],
+   "characters": [
+    "tarini-khuro"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -3738,6 +4367,9 @@
    "titleEn": "Dhumolgarh-er Hunting Lodge",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "tarini-khuro"
    ],
    "genres": [
     "adventure"
@@ -3765,6 +4397,9 @@
    "writerIds": [
     "satyajit"
    ],
+   "characters": [
+    "tarini-khuro"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -3790,6 +4425,9 @@
    "titleEn": "Conway Castle-er Pretatma",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "tarini-khuro"
    ],
    "genres": [
     "fantasy"
@@ -3843,6 +4481,9 @@
    "titleBn": "সতী শোভনা",
    "writerIds": [
     "panchkori-dey"
+   ],
+   "adapterIds": [
+    "barnali-ray"
    ],
    "genres": [
     "thriller"
@@ -4066,6 +4707,9 @@
    "titleBn": "শুভস্য শীঘ্রম",
    "writerIds": [
     "jagadish-gupta"
+   ],
+   "adapterIds": [
+    "barnali-ray"
    ],
    "genres": [
     "thriller",
@@ -4378,6 +5022,9 @@
    "titleBn": "সেপ্টোপাসের খিদে",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "shonku"
    ],
    "genres": [
     "thriller",
@@ -4731,9 +5378,6 @@
    "writerIds": [
     "nihar-ranjan"
    ],
-   "characters": [
-    "kiriti"
-   ],
    "genres": [
     "detective",
     "horror"
@@ -4818,6 +5462,9 @@
    "titleBn": "প্রেতপুরী",
    "writerIds": [
     "saradindu"
+   ],
+   "characters": [
+    "baroda"
    ],
    "genres": [
     "detective",
@@ -4904,6 +5551,9 @@
    "titleBn": "টিকটিকির ডিম",
    "writerIds": [
     "saradindu"
+   ],
+   "characters": [
+    "baroda"
    ],
    "genres": [
     "detective",
@@ -5457,7 +6107,10 @@
    "programme": "Sunday Suspense",
    "titleEn": "Raani Naa Khuni",
    "writerIds": [
-    "daroga-priyonath"
+    "priyonath-mukhopadhyay"
+   ],
+   "characters": [
+    "priyonath"
    ],
    "genres": [
     "thriller"
@@ -5532,13 +6185,16 @@
    }
   },
   {
-   "id": "mb-priyonath-mukhopadhyay",
+   "id": "mb-3mcp3um8vds",
    "channelId": "sunday-suspense",
    "programme": "Sunday Suspense",
-   "titleEn": "Priyonath Mukhopadhyay",
+   "titleEn": "Shesh Leela (শেষ লীলা)",
    "titleBn": "Shesh Leela (শেষ লীলা)",
    "writerIds": [
-    "daroga-priyonath"
+    "priyonath-mukhopadhyay"
+   ],
+   "characters": [
+    "priyonath"
    ],
    "genres": [
     "horror",
@@ -5556,7 +6212,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "low"
    }
   },
   {
@@ -5673,8 +6329,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "Sweekarokti (স্বীকারোক্তি)",
    "titleBn": "Sweekarokti (স্বীকারোক্তি)",
-   "writerIds": [
-    "daroga-priyonath"
+   "writerIds": [],
+   "characters": [
+    "priyonath"
    ],
    "genres": [
     "thriller"
@@ -5702,6 +6359,9 @@
    "titleBn": "টলিউডে তারিণীখুড়ো",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "tarini-khuro"
    ],
    "genres": [
     "comedy",
@@ -5757,7 +6417,10 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "TruthOrScare",
    "writerIds": [
-    "ayantika"
+    "godhuli-sharma"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
    ],
    "genres": [
     "horror",
@@ -5766,37 +6429,13 @@
    "parts": [
     {
      "videoId": "mfpRgYZjpPc",
-     "part": 9,
+     "part": 1,
      "durationSec": 331,
      "publishedAt": "2019-07-03"
-    },
-    {
-     "videoId": "bJu-M69g7AI",
-     "part": 10,
-     "durationSec": 453,
-     "publishedAt": "2019-07-17"
-    },
-    {
-     "videoId": "4z7w4DQ2mzo",
-     "part": 11,
-     "durationSec": 351,
-     "publishedAt": "2019-07-19"
-    },
-    {
-     "videoId": "zLIqRlRD4t0",
-     "part": 12,
-     "durationSec": 454,
-     "publishedAt": "2019-07-25"
-    },
-    {
-     "videoId": "tYu-Z20IeN8",
-     "part": 13,
-     "durationSec": 432,
-     "publishedAt": "2019-08-29"
     }
    ],
-   "totalDurationSec": 2021,
-   "durationBucket": "sitting",
+   "totalDurationSec": 331,
+   "durationBucket": "quick",
    "curation": {
     "status": "auto",
     "confidence": "medium"
@@ -5855,6 +6494,66 @@
    }
   },
   {
+   "id": "mb-truthorscare-jayanta-karmakar",
+   "channelId": "sunday-suspense",
+   "programme": "Sunday Suspense",
+   "titleEn": "TruthOrScare",
+   "writerIds": [
+    "jayanta-karmakar"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
+   ],
+   "genres": [
+    "horror",
+    "thriller"
+   ],
+   "parts": [
+    {
+     "videoId": "bJu-M69g7AI",
+     "part": 1,
+     "durationSec": 453,
+     "publishedAt": "2019-07-17"
+    }
+   ],
+   "totalDurationSec": 453,
+   "durationBucket": "quick",
+   "curation": {
+    "status": "auto",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "mb-truthorscare-norottam-ganguly",
+   "channelId": "sunday-suspense",
+   "programme": "Sunday Suspense",
+   "titleEn": "TruthOrScare",
+   "writerIds": [
+    "norottam-ganguly"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
+   ],
+   "genres": [
+    "horror",
+    "thriller"
+   ],
+   "parts": [
+    {
+     "videoId": "4z7w4DQ2mzo",
+     "part": 1,
+     "durationSec": 351,
+     "publishedAt": "2019-07-19"
+    }
+   ],
+   "totalDurationSec": 351,
+   "durationBucket": "quick",
+   "curation": {
+    "status": "auto",
+    "confidence": "high"
+   }
+  },
+  {
    "id": "mb-pochish-bawchor-pawre",
    "channelId": "sunday-suspense",
    "programme": "Sunday Suspense",
@@ -5880,6 +6579,36 @@
    "curation": {
     "status": "auto",
     "confidence": "high"
+   }
+  },
+  {
+   "id": "mb-truthorscare-rajasri-das",
+   "channelId": "sunday-suspense",
+   "programme": "Mirchi Bangla Originals",
+   "titleEn": "TruthOrScare",
+   "writerIds": [
+    "rajasri-das"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
+   ],
+   "genres": [
+    "horror",
+    "thriller"
+   ],
+   "parts": [
+    {
+     "videoId": "zLIqRlRD4t0",
+     "part": 1,
+     "durationSec": 454,
+     "publishedAt": "2019-07-25"
+    }
+   ],
+   "totalDurationSec": 454,
+   "durationBucket": "quick",
+   "curation": {
+    "status": "auto",
+    "confidence": "medium"
    }
   },
   {
@@ -5910,6 +6639,33 @@
    "curation": {
     "status": "auto",
     "confidence": "high"
+   }
+  },
+  {
+   "id": "mb-truthorscare-pushpal-ganguly",
+   "channelId": "sunday-suspense",
+   "programme": "Mirchi Bangla Originals",
+   "titleEn": "TruthOrScare",
+   "writerIds": [
+    "pushpal-ganguly"
+   ],
+   "genres": [
+    "horror",
+    "thriller"
+   ],
+   "parts": [
+    {
+     "videoId": "tYu-Z20IeN8",
+     "part": 1,
+     "durationSec": 432,
+     "publishedAt": "2019-08-29"
+    }
+   ],
+   "totalDurationSec": 432,
+   "durationBucket": "quick",
+   "curation": {
+    "status": "auto",
+    "confidence": "medium"
    }
   },
   {
@@ -5947,6 +6703,9 @@
    "writerIds": [
     "satyajit"
    ],
+   "characters": [
+    "tarini-khuro"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -5971,7 +6730,10 @@
    "programme": "Sunday Suspense",
    "titleEn": "Bewarish Laash",
    "writerIds": [
-    "daroga-priyonath"
+    "priyonath-mukhopadhyay"
+   ],
+   "characters": [
+    "priyonath"
    ],
    "genres": [
     "horror",
@@ -6189,6 +6951,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "godhuli-sharma"
+   ],
    "genres": [
     "historical"
    ],
@@ -6214,6 +6979,9 @@
    "titleEn": "The Black Cat",
    "writerIds": [
     "edgar-allan-poe"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
    ],
    "genres": [
     "horror"
@@ -6241,6 +7009,9 @@
    "writerIds": [
     "edgar-allan-poe"
    ],
+   "adapterIds": [
+    "pushpal-ganguly"
+   ],
    "genres": [
     "horror"
    ],
@@ -6266,6 +7037,9 @@
    "titleEn": "The Trial For Murder",
    "writerIds": [
     "charles-dickens"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
    ],
    "genres": [
     "thriller"
@@ -6293,6 +7067,9 @@
    "titleBn": "স্যার এডমন্ড ওর্ম",
    "writerIds": [
     "henry-james"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
    ],
    "genres": [
     "horror",
@@ -6387,7 +7164,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6396,7 +7173,10 @@
    "programme": "Sunday Suspense",
    "titleEn": "Ashmaani Laash",
    "writerIds": [
-    "daroga-priyonath"
+    "priyonath-mukhopadhyay"
+   ],
+   "characters": [
+    "priyonath"
    ],
    "genres": [
     "horror",
@@ -6423,7 +7203,7 @@
    "programme": "PremDotCom",
    "titleEn": "Share Taxi",
    "writerIds": [
-    "ayantika"
+    "upasana"
    ],
    "genres": [
     "romance"
@@ -6495,7 +7275,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6547,7 +7327,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6582,9 +7362,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Ek Dui Teen",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -6606,7 +7384,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6692,9 +7470,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Bhul Bhulaiya",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -6710,7 +7486,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6746,7 +7522,7 @@
    "programme": "PremDotCom",
    "titleEn": "Sesh Paate",
    "writerIds": [
-    "ayantika"
+    "o-henry"
    ],
    "genres": [
     "romance"
@@ -6763,7 +7539,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6797,9 +7573,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Shob Koro Shudhu Prem Korona",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -6815,7 +7589,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6850,9 +7624,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "C/o Corona",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -6868,7 +7640,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6894,7 +7666,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -6903,7 +7675,10 @@
    "programme": "PremDotCom",
    "titleEn": "Tumi Robe Nirobe",
    "writerIds": [
-    "ayantika"
+    "rabindranath"
+   ],
+   "adapterIds": [
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -6956,7 +7731,10 @@
    "programme": "PremDotCom",
    "titleEn": "To Biye Or Not To Biye",
    "writerIds": [
-    "ayantika"
+    "rabindranath"
+   ],
+   "adapterIds": [
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -6985,6 +7763,9 @@
    "writerIds": [
     "satyajit"
    ],
+   "characters": [
+    "tarini-khuro"
+   ],
    "genres": [
     "horror",
     "thriller",
@@ -7010,9 +7791,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Moonlight Sonata",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7028,7 +7807,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7062,9 +7841,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Cross Connection",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7080,7 +7857,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7116,9 +7893,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Espaar Ospaar",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7134,7 +7909,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7168,9 +7943,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "X=Prem",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7186,7 +7959,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7265,10 +8038,11 @@
    "programme": "PremDotCom",
    "titleEn": "Order Order",
    "writerIds": [
-    "ayantika"
+    "atanu-tanuj-ghosh"
    ],
    "genres": [
-    "romance"
+    "romance",
+    "drama"
    ],
    "parts": [
     {
@@ -7278,11 +8052,19 @@
      "publishedAt": "2020-07-10"
     }
    ],
+   "alternates": [
+    {
+     "videoId": "qO1lSIG2Rcc",
+     "part": 1,
+     "durationSec": 10553,
+     "publishedAt": "2025-10-24"
+    }
+   ],
    "totalDurationSec": 1018,
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7290,9 +8072,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Poshyo",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7308,7 +8088,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7346,9 +8126,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Baarishman",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7364,7 +8142,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7398,9 +8176,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Size Zero",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7416,7 +8192,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7453,9 +8229,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Whole Night Hubbas!",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7471,7 +8245,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7508,9 +8282,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Phul Phutbe",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7526,7 +8298,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7563,9 +8335,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "I Love Me",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7581,7 +8351,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7590,7 +8360,7 @@
    "programme": "PremDotCom",
    "titleEn": "Biye?",
    "writerIds": [
-    "ayantika"
+    "prantosh-boidya"
    ],
    "genres": [
     "romance"
@@ -7615,9 +8385,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Premer Setu Pvt Ltd",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7633,7 +8401,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7671,9 +8439,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Onyo Prem",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7689,7 +8455,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7698,7 +8464,7 @@
    "programme": "PremDotCom",
    "titleEn": "Daak Naamey Daako",
    "writerIds": [
-    "ayantika"
+    "asish-mandal"
    ],
    "genres": [
     "romance"
@@ -7801,7 +8567,9 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Ekti Raater Golpo",
-   "writerIds": [],
+   "writerIds": [
+    "suvadeep-sengupta"
+   ],
    "genres": [
     "romance"
    ],
@@ -7817,7 +8585,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -7825,7 +8593,9 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Exchange Offer",
-   "writerIds": [],
+   "writerIds": [
+    "godhuli-sharma"
+   ],
    "genres": [
     "romance"
    ],
@@ -7841,7 +8611,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -7879,9 +8649,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Chokkhudaan",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -7897,7 +8665,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -7908,6 +8676,9 @@
    "titleBn": "হৃদয়হারা",
    "writerIds": [
     "m-r-james"
+   ],
+   "adapterIds": [
+    "rajarshee-gupta"
    ],
    "genres": [
     "horror"
@@ -7933,7 +8704,7 @@
    "programme": "PremDotCom",
    "titleEn": "Jwolchobi",
    "writerIds": [
-    "ayantika"
+    "abhishek-guha-roy"
    ],
    "genres": [
     "romance"
@@ -7986,7 +8757,7 @@
    "programme": "PremDotCom",
    "titleEn": "Jontromanob",
    "writerIds": [
-    "ayantika"
+    "souradeep-chatterjee"
    ],
    "genres": [
     "romance"
@@ -8011,9 +8782,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Chor Police",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -8029,7 +8798,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8037,9 +8806,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Hyalulujah",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -8055,7 +8822,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8116,7 +8883,9 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Prothom Purush",
-   "writerIds": [],
+   "writerIds": [
+    "samya-sensarma"
+   ],
    "genres": [
     "romance"
    ],
@@ -8132,7 +8901,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -8141,7 +8910,7 @@
    "programme": "PremDotCom",
    "titleEn": "Notification",
    "writerIds": [
-    "ayantika"
+    "pracheta-samajdar"
    ],
    "genres": [
     "romance"
@@ -8167,7 +8936,10 @@
    "programme": "Sunday Suspense",
    "titleEn": "Shakkhi",
    "writerIds": [
-    "daroga-priyonath"
+    "priyonath-mukhopadhyay"
+   ],
+   "characters": [
+    "priyonath"
    ],
    "genres": [
     "thriller"
@@ -8192,9 +8964,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Jamirajar Istiri",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -8210,7 +8980,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8218,9 +8988,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Sheyana",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -8236,7 +9004,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8273,7 +9041,7 @@
    "programme": "PremDotCom",
    "titleEn": "Laal Pheetey",
    "writerIds": [
-    "ayantika"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -8290,7 +9058,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8387,6 +9155,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "godhuli-sharma"
+   ],
    "genres": [
     "historical"
    ],
@@ -8412,6 +9183,9 @@
    "titleEn": "Sei Haat Jyanto",
    "writerIds": [
     "saikat"
+   ],
+   "adapterIds": [
+    "godhuli-sharma"
    ],
    "genres": [
     "horror",
@@ -8439,7 +9213,7 @@
    "programme": "PremDotCom",
    "titleEn": "Freelance Reporter",
    "writerIds": [
-    "ayantika"
+    "aparna-chaudhuri"
    ],
    "genres": [
     "romance"
@@ -8492,9 +9266,7 @@
    "programme": "PremDotCom",
    "titleEn": "Protyaborton",
    "titleBn": "প্রত্যাবর্তন",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -8510,7 +9282,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8550,7 +9322,7 @@
    "titleEn": "Ekai Eksho",
    "titleBn": "একই একশো",
    "writerIds": [
-    "pushpal"
+    "pushpal-ganguly"
    ],
    "genres": [
     "romance"
@@ -8561,16 +9333,10 @@
      "part": 1,
      "durationSec": 1583,
      "publishedAt": "2021-03-05"
-    },
-    {
-     "videoId": "27oC_MWDhoc",
-     "part": 2,
-     "durationSec": 1583,
-     "publishedAt": "2021-08-27"
     }
    ],
-   "totalDurationSec": 3166,
-   "durationBucket": "sitting",
+   "totalDurationSec": 1583,
+   "durationBucket": "quick",
    "curation": {
     "status": "auto",
     "confidence": "medium"
@@ -8583,7 +9349,7 @@
    "titleEn": "Ekla",
    "titleBn": "একলা",
    "writerIds": [
-    "ayantika"
+    "pushpal-ganguly"
    ],
    "genres": [
     "romance"
@@ -8635,8 +9401,9 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Voice Note",
-   "writerIds": [
-    "dwiptarup-bhattacharyya"
+   "writerIds": [],
+   "adapterIds": [
+    "lajvanti"
    ],
    "genres": [
     "romance"
@@ -8653,7 +9420,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8662,6 +9429,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "Chintai-baaj Chhintaibaaj",
    "writerIds": [
+    "kaushik-ray"
+   ],
+   "characters": [
     "prokhor-rudra"
    ],
    "genres": [
@@ -8707,7 +9477,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -8769,8 +9539,9 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Crossover",
-   "writerIds": [
-    "aparna-chowdhury"
+   "writerIds": [],
+   "adapterIds": [
+    "debasmita"
    ],
    "genres": [
     "romance"
@@ -8787,7 +9558,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8848,8 +9619,9 @@
    "programme": "PremDotCom",
    "titleEn": "Ratri Seshe",
    "titleBn": "রাত্রি শেষে",
-   "writerIds": [
-    "rohit-banerjee"
+   "writerIds": [],
+   "adapterIds": [
+    "lajvanti"
    ],
    "genres": [
     "romance"
@@ -8866,7 +9638,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -8928,7 +9700,7 @@
    "titleEn": "Bondhu Hey Aamar",
    "titleBn": "বন্ধু হে আমার",
    "writerIds": [
-    "godhuli"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -9031,9 +9803,7 @@
    "programme": "PremDotCom",
    "titleEn": "Rakkhosh Gon",
    "titleBn": "রাক্ষস গণ",
-   "writerIds": [
-    "bibhutibhushan"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -9049,7 +9819,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -9060,6 +9830,9 @@
    "titleBn": "ছিন্নভিন্ন ছিন্নমস্তা",
    "writerIds": [
     "kaushik-ray"
+   ],
+   "characters": [
+    "prokhor-rudra"
    ],
    "genres": [
     "thriller"
@@ -9085,9 +9858,7 @@
    "programme": "PremDotCom",
    "titleEn": "Dorpohoron",
    "titleBn": "দর্পহরণ",
-   "writerIds": [
-    "rabindranath"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -9103,7 +9874,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -9113,6 +9884,9 @@
    "titleEn": "Durgo Rahasya",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "subhadip-chakrabarti"
    ],
    "characters": [
     "byomkesh"
@@ -9167,7 +9941,7 @@
    "titleEn": "ভিনদেশি তারা",
    "titleBn": "ভিনদেশি তারা",
    "writerIds": [
-    "godhuli"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -9250,7 +10024,7 @@
    "titleEn": "রং Route",
    "titleBn": "রং Route",
    "writerIds": [
-    "godhuli"
+    "mohor"
    ],
    "genres": [
     "romance"
@@ -9307,7 +10081,7 @@
    "titleEn": "দেড় চামচ চিনি",
    "titleBn": "দেড় চামচ চিনি",
    "writerIds": [
-    "godhuli"
+    "atri-bhattacharyya"
    ],
    "genres": [
     "romance"
@@ -9359,7 +10133,7 @@
    "programme": "PremDotCom",
    "titleEn": "Arranged Marriage",
    "writerIds": [
-    "godhuli"
+    "debasmita"
    ],
    "genres": [
     "romance"
@@ -9387,6 +10161,9 @@
    "titleBn": "যন্ত্র মন্ত্র তন্ত্র",
    "writerIds": [
     "kaushik-ray"
+   ],
+   "characters": [
+    "prokhor-rudra"
    ],
    "genres": [
     "thriller"
@@ -9436,7 +10213,7 @@
    "programme": "PremDotCom",
    "titleEn": "R&J",
    "writerIds": [
-    "godhuli"
+    "mohor"
    ],
    "genres": [
     "romance"
@@ -9453,7 +10230,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -9491,7 +10268,7 @@
    "programme": "PremDotCom",
    "titleEn": "Semi Colon",
    "writerIds": [
-    "godhuli"
+    "atri-bhattacharyya"
    ],
    "genres": [
     "romance"
@@ -9544,7 +10321,7 @@
    "programme": "PremDotCom",
    "titleEn": "Thank You For Calling",
    "writerIds": [
-    "godhuli"
+    "srimoyee-mukherjee"
    ],
    "genres": [
     "romance"
@@ -9570,7 +10347,10 @@
    "programme": "PremDotCom",
    "titleEn": "Medical Bulletin",
    "writerIds": [
-    "godhuli"
+    "alekhya-ghosh"
+   ],
+   "adapterIds": [
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -9625,7 +10405,7 @@
    "titleEn": "Ujjwol Holud T-Shirt",
    "titleBn": "উজ্জ্বল হলুদ T-Shirt",
    "writerIds": [
-    "mohor"
+    "sanjukta-nag"
    ],
    "genres": [
     "romance"
@@ -9673,12 +10453,41 @@
    }
   },
   {
+   "id": "mb-ekai-eksho-debashish-ghosh",
+   "channelId": "sunday-suspense",
+   "programme": "PremDotCom",
+   "titleEn": "Ekai Eksho",
+   "writerIds": [
+    "debashish-ghosh"
+   ],
+   "genres": [
+    "romance"
+   ],
+   "parts": [
+    {
+     "videoId": "27oC_MWDhoc",
+     "part": 1,
+     "durationSec": 1583,
+     "publishedAt": "2021-08-27"
+    }
+   ],
+   "totalDurationSec": 1583,
+   "durationBucket": "quick",
+   "curation": {
+    "status": "auto",
+    "confidence": "high"
+   }
+  },
+  {
    "id": "mb-amar-jiban",
    "channelId": "sunday-suspense",
    "programme": "Sunday Suspense",
    "titleEn": "Amar Jiban",
    "writerIds": [
     "taradas"
+   ],
+   "adapterIds": [
+    "sarbari-ghoshal"
    ],
    "characters": [
     "taranath"
@@ -9707,9 +10516,7 @@
    "programme": "PremDotCom",
    "titleEn": "Cricket-ta Aar Hoyna",
    "titleBn": "Cricket-টা আর হয়না",
-   "writerIds": [
-    "godhuli"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -9725,7 +10532,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -9762,7 +10569,7 @@
    "titleEn": "Bondhu Tomay",
    "titleBn": "বন্ধু তোমায়",
    "writerIds": [
-    "godhuli"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -9818,9 +10625,7 @@
    "programme": "PremDotCom",
    "titleEn": "Notepad-er Shuto",
    "titleBn": "Notepad-এর সুতো",
-   "writerIds": [
-    "mohor"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -9836,7 +10641,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -9845,7 +10650,7 @@
    "programme": "PremDotCom",
    "titleEn": "Trade Secret",
    "writerIds": [
-    "mohor"
+    "abhishek-guha-roy"
    ],
    "genres": [
     "romance"
@@ -9901,7 +10706,7 @@
    "programme": "PremDotCom",
    "titleEn": "DDLJ",
    "writerIds": [
-    "pushpal"
+    "paramesh-das"
    ],
    "genres": [
     "romance"
@@ -9955,7 +10760,7 @@
    "titleEn": "Asche Bochhor Abar Hawbe",
    "titleBn": "আসছে বছর আবার হবে",
    "writerIds": [
-    "mohor"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -9981,6 +10786,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "The Blue Cross",
    "writerIds": [
+    "g-k-chesterton"
+   ],
+   "characters": [
     "father-brown"
    ],
    "genres": [
@@ -10010,6 +10818,9 @@
    "writerIds": [
     "syed-mustafa-siraj"
    ],
+   "characters": [
+    "colonel"
+   ],
    "genres": [
     "horror"
    ],
@@ -10036,6 +10847,12 @@
    "titleBn": "যকের ধন",
    "writerIds": [
     "hemendra-kumar-roy"
+   ],
+   "adapterIds": [
+    "moushumi-chatterjee"
+   ],
+   "characters": [
+    "bimal-kumar"
    ],
    "genres": [
     "adventure"
@@ -10147,6 +10964,9 @@
    "writerIds": [
     "bibhutibhushan"
    ],
+   "adapterIds": [
+    "sarbari-ghoshal"
+   ],
    "genres": [
     "horror",
     "adventure"
@@ -10174,6 +10994,9 @@
    "writerIds": [
     "syed-mustafa-siraj"
    ],
+   "characters": [
+    "colonel"
+   ],
    "genres": [
     "detective",
     "thriller"
@@ -10200,6 +11023,9 @@
    "titleEn": "Phaansh",
    "writerIds": [
     "e-f-benson"
+   ],
+   "adapterIds": [
+    "rajarshee-gupta"
    ],
    "genres": [
     "horror"
@@ -10313,6 +11139,13 @@
    "writerIds": [
     "hemendra-kumar-roy"
    ],
+   "adapterIds": [
+    "moushumi-chatterjee"
+   ],
+   "characters": [
+    "jayanta-manik",
+    "bimal-kumar"
+   ],
    "genres": [
     "adventure"
    ],
@@ -10389,6 +11222,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "The Secret Garden",
    "writerIds": [
+    "g-k-chesterton"
+   ],
+   "characters": [
     "father-brown"
    ],
    "genres": [
@@ -10417,6 +11253,9 @@
    "titleEn": "Manhattan-ey Moonstone",
    "writerIds": [
     "sujan-dasgupta"
+   ],
+   "adapterIds": [
+    "sarbari-ghoshal"
    ],
    "characters": [
     "eken"
@@ -10476,6 +11315,9 @@
    "writerIds": [
     "alexandre-dumas"
    ],
+   "adapterIds": [
+    "rajarshee-gupta"
+   ],
    "genres": [
     "historical"
    ],
@@ -10506,6 +11348,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "The Sign of the Broken Sword",
    "writerIds": [
+    "g-k-chesterton"
+   ],
+   "characters": [
     "father-brown"
    ],
    "genres": [
@@ -10594,6 +11439,9 @@
    "writerIds": [
     "syed-mustafa-siraj"
    ],
+   "characters": [
+    "colonel"
+   ],
    "genres": [
     "detective",
     "thriller"
@@ -10647,6 +11495,9 @@
    "writerIds": [
     "bimal-kar"
    ],
+   "adapterIds": [
+    "godhuli-sharma"
+   ],
    "genres": [
     "detective",
     "thriller"
@@ -10673,6 +11524,9 @@
    "titleEn": "Der Din",
    "writerIds": [
     "samaresh-majumdar"
+   ],
+   "characters": [
+    "arjun"
    ],
    "genres": [
     "detective",
@@ -10757,7 +11611,7 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Making of #PremDotCom Season 3",
    "writerIds": [
-    "mohor"
+    "debasmita"
    ],
    "genres": [
     "romance"
@@ -10783,7 +11637,7 @@
    "programme": "PremDotCom",
    "titleEn": "Ei First Year",
    "writerIds": [
-    "godhuli"
+    "mohor"
    ],
    "genres": [
     "romance"
@@ -10800,7 +11654,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -10837,7 +11691,7 @@
    "programme": "PremDotCom",
    "titleEn": "Destiny 24x7",
    "writerIds": [
-    "mohor"
+    "sanjukta-nag"
    ],
    "genres": [
     "romance"
@@ -10863,7 +11717,7 @@
    "programme": "PremDotCom",
    "titleEn": "Adorer Nouko",
    "writerIds": [
-    "mohor"
+    "pracheta-samajdar"
    ],
    "genres": [
     "romance"
@@ -10880,7 +11734,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -10891,6 +11745,9 @@
    "titleBn": "মনোজদের অদ্ভুত বাড়ি",
    "writerIds": [
     "shirshendu"
+   ],
+   "adapterIds": [
+    "sarbari-ghoshal"
    ],
    "genres": [
     "horror",
@@ -10936,7 +11793,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -10973,7 +11830,7 @@
    "titleEn": "Neel Projapoti",
    "titleBn": "নীল প্রজাপতি",
    "writerIds": [
-    "godhuli"
+    "abhishek-guha-roy"
    ],
    "genres": [
     "romance"
@@ -11026,7 +11883,7 @@
    "titleEn": "Amar Praner Pawre",
    "titleBn": "আমার প্রাণের 'পরে",
    "writerIds": [
-    "godhuli"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -11079,7 +11936,7 @@
    "titleEn": "Kotha Dilam",
    "titleBn": "কথা দিলাম",
    "writerIds": [
-    "mohor"
+    "sanjukta-nag"
    ],
    "genres": [
     "romance"
@@ -11096,7 +11953,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -11105,6 +11962,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "The Wrong Shape",
    "writerIds": [
+    "g-k-chesterton"
+   ],
+   "characters": [
     "father-brown"
    ],
    "genres": [
@@ -11131,9 +11991,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Form Fillup",
-   "writerIds": [
-    "pushpal"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -11183,9 +12041,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Homecoming",
-   "writerIds": [
-    "pushpal"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -11201,7 +12057,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -11236,9 +12092,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Rab Ne Bana Di Jodi",
-   "writerIds": [
-    "ayantika"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -11254,7 +12108,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -11290,7 +12144,7 @@
    "programme": "PremDotCom",
    "titleEn": "500 Days of Summer",
    "writerIds": [
-    "pushpal"
+    "paramesh-das"
    ],
    "genres": [
     "romance"
@@ -11318,6 +12172,9 @@
    "writerIds": [
     "ambrose-bierce"
    ],
+   "adapterIds": [
+    "pushpal-ganguly"
+   ],
    "genres": [
     "horror"
    ],
@@ -11341,9 +12198,7 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "Prem At Parking",
-   "writerIds": [
-    "mohor"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -11359,7 +12214,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -11394,9 +12249,7 @@
    "programme": "PremDotCom",
    "titleEn": "Current Gelo Hothat",
    "titleBn": "Current গেলো হঠাৎ!",
-   "writerIds": [
-    "mohor"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -11423,6 +12276,9 @@
    "writerIds": [
     "bram-stoker"
    ],
+   "characters": [
+    "dracula"
+   ],
    "genres": [
     "horror"
    ],
@@ -11447,7 +12303,7 @@
    "programme": "PremDotCom",
    "titleEn": "Priyo Tumi",
    "writerIds": [
-    "pushpal"
+    "ria-chakraborty"
    ],
    "genres": [
     "romance"
@@ -11464,7 +12320,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -11490,7 +12346,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -11499,6 +12355,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "The Point of a Pin",
    "writerIds": [
+    "g-k-chesterton"
+   ],
+   "characters": [
     "father-brown"
    ],
    "genres": [
@@ -11526,7 +12385,7 @@
    "programme": "PremDotCom",
    "titleEn": "Ex Factor",
    "writerIds": [
-    "mohor"
+    "ria-chakraborty"
    ],
    "genres": [
     "romance"
@@ -11552,7 +12411,7 @@
    "programme": "Sunday Suspense",
    "titleEn": "Hakini",
    "writerIds": [
-    "mohammed-alomgir-toimoor"
+    "md-alamgir-toimoor"
    ],
    "genres": [
     "horror",
@@ -11579,7 +12438,7 @@
    "programme": "PremDotCom",
    "titleEn": "Bhocatta",
    "writerIds": [
-    "mohor"
+    "disha-chakraborty"
    ],
    "genres": [
     "romance"
@@ -11632,7 +12491,7 @@
    "programme": "PremDotCom",
    "titleEn": "Cheers to Life",
    "writerIds": [
-    "mohor"
+    "debasmita"
    ],
    "genres": [
     "romance"
@@ -11649,7 +12508,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -11658,7 +12517,7 @@
    "programme": "PremDotCom",
    "titleEn": "Hero Banerjee",
    "writerIds": [
-    "godhuli"
+    "shamik-kumar-rakshit"
    ],
    "genres": [
     "romance"
@@ -11669,6 +12528,14 @@
      "part": 1,
      "durationSec": 1826,
      "publishedAt": "2022-12-09"
+    }
+   ],
+   "alternates": [
+    {
+     "videoId": "9V-fPJ0TM8U",
+     "part": 1,
+     "durationSec": 2865,
+     "publishedAt": "2023-08-04"
     }
    ],
    "totalDurationSec": 1826,
@@ -11712,7 +12579,7 @@
    "programme": "PremDotCom",
    "titleEn": "Resolution",
    "writerIds": [
-    "pushpal"
+    "lajvanti"
    ],
    "genres": [
     "romance"
@@ -11845,6 +12712,9 @@
    "writerIds": [
     "arup-kumar-dutta"
    ],
+   "adapterIds": [
+    "rajarshee-gupta"
+   ],
    "genres": [
     "horror",
     "thriller"
@@ -11968,7 +12838,7 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Niramishashi Bagh",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
    ],
    "genres": [
     "comedy"
@@ -11995,6 +12865,9 @@
    "titleEn": "Taranath Tantrik O Bramhapishach",
    "writerIds": [
     "taradas"
+   ],
+   "characters": [
+    "taranath"
    ],
    "genres": [
     "horror"
@@ -12050,7 +12923,7 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Kashinath-er Janmantor",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
    ],
    "genres": [
     "comedy"
@@ -12130,6 +13003,9 @@
    "writerIds": [
     "ishwar-chandra-vidyasagar"
    ],
+   "adapterIds": [
+    "priyanka-chakraborty"
+   ],
    "genres": [
     "horror"
    ],
@@ -12182,6 +13058,9 @@
    "writerIds": [
     "rabindranath"
    ],
+   "adapterIds": [
+    "priyanka-chakraborty"
+   ],
    "genres": [
     "drama"
    ],
@@ -12214,6 +13093,12 @@
    "titleBn": "ড্রাকুলা সম্পূর্ণ গল্প",
    "writerIds": [
     "bram-stoker"
+   ],
+   "adapterIds": [
+    "rajarshee-gupta"
+   ],
+   "characters": [
+    "dracula"
    ],
    "genres": [
     "horror"
@@ -12294,6 +13179,9 @@
    "writerIds": [
     "ishwar-chandra-vidyasagar"
    ],
+   "adapterIds": [
+    "priyanka-chakraborty"
+   ],
    "genres": [
     "horror"
    ],
@@ -12344,7 +13232,10 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "The Problem of Thor Bridge",
    "writerIds": [
-    "arthur-ignatius-conan-doyle"
+    "arthur-conan-doyle"
+   ],
+   "characters": [
+    "sherlock"
    ],
    "genres": [
     "detective"
@@ -12371,6 +13262,9 @@
    "titleEn": "Tinti Kaaker Golpo",
    "writerIds": [
     "taradas"
+   ],
+   "characters": [
+    "taranath"
    ],
    "genres": [
     "horror"
@@ -12480,6 +13374,36 @@
    "curation": {
     "status": "auto",
     "confidence": "high"
+   }
+  },
+  {
+   "id": "gmt-moron-er-donka-baaje",
+   "channelId": "goppo-mirer-thek",
+   "programme": "Goppo Mir-er Thek",
+   "titleEn": "Moron-er Donka Baaje",
+   "writerIds": [
+    "debasmita"
+   ],
+   "genres": [],
+   "parts": [
+    {
+     "videoId": "RJGhr3oPPfk",
+     "part": 26,
+     "durationSec": 5185,
+     "publishedAt": "2023-07-08"
+    },
+    {
+     "videoId": "enlgBpXx184",
+     "part": 27,
+     "durationSec": 4932,
+     "publishedAt": "2023-07-15"
+    }
+   ],
+   "totalDurationSec": 10117,
+   "durationBucket": "long",
+   "curation": {
+    "status": "auto",
+    "confidence": "medium"
    }
   },
   {
@@ -12603,6 +13527,9 @@
    "writerIds": [
     "alexandre-dumas"
    ],
+   "adapterIds": [
+    "rajarshee-gupta"
+   ],
    "genres": [
     "historical"
    ],
@@ -12622,39 +13549,13 @@
    }
   },
   {
-   "id": "mb-hero-banerjee-somak",
-   "channelId": "sunday-suspense",
-   "programme": "PremDotCom",
-   "titleEn": "Hero Banerjee",
-   "writerIds": [
-    "somak"
-   ],
-   "genres": [
-    "romance"
-   ],
-   "parts": [
-    {
-     "videoId": "9V-fPJ0TM8U",
-     "part": 1,
-     "durationSec": 2865,
-     "publishedAt": "2023-08-04"
-    }
-   ],
-   "totalDurationSec": 2865,
-   "durationBucket": "sitting",
-   "curation": {
-    "status": "auto",
-    "confidence": "high"
-   }
-  },
-  {
    "id": "mb-weu4kyxzkwe",
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "ঝড়ফড়িং",
    "titleBn": "ঝড়ফড়িং",
    "writerIds": [
-    "somak"
+    "utsa-dey"
    ],
    "genres": [
     "romance"
@@ -12681,6 +13582,9 @@
    "titleEn": "Anandamath",
    "writerIds": [
     "bankim"
+   ],
+   "adapterIds": [
+    "priyanka-chakraborty"
    ],
    "genres": [
     "historical"
@@ -12741,7 +13645,7 @@
    "programme": "PremDotCom",
    "titleEn": "Ziziphus Ziziphus",
    "writerIds": [
-    "mohor"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -12794,7 +13698,7 @@
    "titleEn": "আমি আছি তো",
    "titleBn": "আমি আছি তো",
    "writerIds": [
-    "mohor"
+    "arijit"
    ],
    "genres": [
     "romance"
@@ -12822,6 +13726,9 @@
    "writerIds": [
     "taradas"
    ],
+   "characters": [
+    "taranath"
+   ],
    "genres": [
     "horror"
    ],
@@ -12847,7 +13754,7 @@
    "titleEn": "খিচুড়ি",
    "titleBn": "খিচুড়ি",
    "writerIds": [
-    "godhuli"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -12979,6 +13886,9 @@
    "writerIds": [
     "arijit"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "romance"
    ],
@@ -13031,6 +13941,9 @@
    "writerIds": [
     "arijit"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "romance"
    ],
@@ -13081,7 +13994,10 @@
    "programme": "PremDotCom",
    "titleEn": "Dugga Dugga",
    "writerIds": [
-    "utsa"
+    "utsa-dey"
+   ],
+   "adapterIds": [
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -13107,7 +14023,13 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "The Sign of the Four",
    "writerIds": [
-    "arthur-ignatius-conan-doyle"
+    "arthur-conan-doyle"
+   ],
+   "adapterIds": [
+    "hindol-nandy"
+   ],
+   "characters": [
+    "sherlock"
    ],
    "genres": [
     "detective"
@@ -13138,7 +14060,8 @@
    "channelId": "sunday-suspense",
    "programme": "PremDotCom",
    "titleEn": "NAMAK ISHQ KA",
-   "writerIds": [
+   "writerIds": [],
+   "adapterIds": [
     "mohor"
    ],
    "genres": [
@@ -13156,7 +14079,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -13192,6 +14115,9 @@
    "programme": "PremDotCom",
    "titleEn": "Nagordola",
    "writerIds": [
+    "sayan-maiti"
+   ],
+   "adapterIds": [
     "mohor"
    ],
    "genres": [
@@ -13245,7 +14171,7 @@
    "titleEn": "Bonedi Barir Pujo",
    "titleBn": "বনেদি বাড়ির পুজো-কথা",
    "writerIds": [
-    "pushpal"
+    "lajvanti"
    ],
    "genres": [
     "historical"
@@ -13271,7 +14197,7 @@
    "programme": "PremDotCom",
    "titleEn": "Pushpanjali",
    "writerIds": [
-    "mohor"
+    "sayan"
    ],
    "genres": [
     "romance"
@@ -13323,6 +14249,9 @@
    "programme": "PremDotCom",
    "titleEn": "Mutual Friend",
    "writerIds": [
+    "utsa-dey"
+   ],
+   "adapterIds": [
     "mohor"
    ],
    "genres": [
@@ -13403,7 +14332,7 @@
    "programme": "PremDotCom",
    "titleEn": "Switch Hit",
    "writerIds": [
-    "mohor"
+    "arijit"
    ],
    "genres": [
     "romance"
@@ -13460,6 +14389,9 @@
    "titleBn": "শীতকাঁদুনে",
    "writerIds": [
     "sayan"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "romance"
@@ -13589,7 +14521,7 @@
    "programme": "PremDotCom",
    "titleEn": "Bhalobashar JawlChaad",
    "writerIds": [
-    "mohor"
+    "godhuli-sharma"
    ],
    "genres": [
     "romance"
@@ -13880,6 +14812,12 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "hindol-nandy"
+   ],
+   "characters": [
+    "byomkesh"
+   ],
    "genres": [
     "detective"
    ],
@@ -13930,7 +14868,7 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Fear Factory",
    "writerIds": [
-    "pushpal"
+    "pushpal-ganguly"
    ],
    "genres": [
     "horror"
@@ -14017,6 +14955,9 @@
    "titleEn": "Taranath Tantrik-er Aschorjyo Duniya",
    "writerIds": [
     "taradas"
+   ],
+   "characters": [
+    "taranath"
    ],
    "genres": [
     "horror"
@@ -14420,6 +15361,9 @@
    "writerIds": [
     "hemendra-kumar-roy"
    ],
+   "characters": [
+    "jayanta-manik"
+   ],
    "genres": [
     "detective",
     "horror"
@@ -14819,6 +15763,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "godhuli-sharma"
+   ],
    "genres": [
     "historical"
    ],
@@ -15198,6 +16145,9 @@
    "writerIds": [
     "shakespeare"
    ],
+   "adapterIds": [
+    "shrayon-chanda"
+   ],
    "genres": [
     "romance"
    ],
@@ -15224,6 +16174,9 @@
    "titleBn": "মায়াকানন",
    "writerIds": [
     "manoj-sen"
+   ],
+   "adapterIds": [
+    "arpan-chatterjee"
    ],
    "genres": [
     "horror"
@@ -15302,6 +16255,12 @@
    "titleEn": "Chhatrapati-r Chhora",
    "writerIds": [
     "hemendra-kumar-roy"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
+   "characters": [
+    "jayanta-manik"
    ],
    "genres": [
     "detective"
@@ -15731,7 +16690,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -15768,6 +16727,9 @@
    "titleEn": "Phalghudhara",
    "writerIds": [
     "anubha-nath"
+   ],
+   "adapterIds": [
+    "urvashi-mukherjee"
    ],
    "genres": [
     "horror"
@@ -15827,6 +16789,9 @@
    "titleBn": "গৌড়মল্লার",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "prabuddha-ghosh"
    ],
    "genres": [
     "detective",
@@ -16101,6 +17066,9 @@
    "writerIds": [
     "shirshendu"
    ],
+   "adapterIds": [
+    "sarbari-ghoshal"
+   ],
    "genres": [
     "adventure"
    ],
@@ -16241,6 +17209,12 @@
    "titleEn": "Jutoy Rakter Daag",
    "writerIds": [
     "samaresh-majumdar"
+   ],
+   "adapterIds": [
+    "arpan-chatterjee"
+   ],
+   "characters": [
+    "arjun"
    ],
    "genres": [
     "detective",
@@ -16383,6 +17357,9 @@
    "writerIds": [
     "lew-wallace"
    ],
+   "adapterIds": [
+    "rajarshee-gupta"
+   ],
    "genres": [
     "historical"
    ],
@@ -16408,6 +17385,9 @@
    "titleEn": "Lullu",
    "writerIds": [
     "troilokyanath-mukhopadhyay"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "fantasy",
@@ -16463,6 +17443,9 @@
    "titleEn": "Banhi Patanga",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "sayak-chakrabarti"
    ],
    "characters": [
     "byomkesh"
@@ -16573,6 +17556,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "characters": [
+    "baroda"
+   ],
    "genres": [
     "detective",
     "horror",
@@ -16669,7 +17655,7 @@
    "durationBucket": "quick",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -16905,6 +17891,9 @@
    "titleEn": "Kaler Mandira",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "historical"
@@ -17181,6 +18170,13 @@
    "writerIds": [
     "hemendra-kumar-roy"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
+   "characters": [
+    "jayanta-manik",
+    "bimal-kumar"
+   ],
    "genres": [
     "detective",
     "adventure"
@@ -17312,7 +18308,7 @@
    "titleEn": "Satyajit Ray Stories",
    "titleBn": "সত্যজিৎ রায়ের গল্প",
    "writerIds": [
-    "satyajit"
+    "arthur-conan-doyle"
    ],
    "genres": [
     "horror",
@@ -17506,6 +18502,9 @@
    "titleBn": "নিশীথে",
    "writerIds": [
     "rabindranath"
+   ],
+   "adapterIds": [
+    "shibashis-bandyopadhyay"
    ],
    "genres": [
     "horror"
@@ -17793,32 +18792,6 @@
    }
   },
   {
-   "id": "mb-remembering-satyajit-ray-rare-stories-by-paran-bandopadhyay-and-tota-roy-chowdhury",
-   "channelId": "sunday-suspense",
-   "programme": "Mirchi Bangla Originals",
-   "titleEn": "Remembering Satyajit Ray: Rare Stories by Paran Bandopadhyay & Tota Roy Chowdhury",
-   "writerIds": [
-    "satyajit"
-   ],
-   "genres": [
-    "horror"
-   ],
-   "parts": [
-    {
-     "videoId": "Z67fSbHgBrA",
-     "part": 1,
-     "durationSec": 537,
-     "publishedAt": "2024-05-17"
-    }
-   ],
-   "totalDurationSec": 537,
-   "durationBucket": "quick",
-   "curation": {
-    "status": "auto",
-    "confidence": "medium"
-   }
-  },
-  {
    "id": "mb-rajhaans",
    "channelId": "sunday-suspense",
    "programme": "Haar Heem Horror",
@@ -17850,7 +18823,7 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Akrur Sangbad",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
    ],
    "genres": [
     "comedy"
@@ -17906,6 +18879,9 @@
    "titleBn": "তারিণীখুড়োর দুটি গল্প",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "tarini-khuro"
    ],
    "genres": [
     "fantasy",
@@ -17967,8 +18943,8 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Truth Or Scare",
    "writerIds": [
-    "pushpal",
-    "ayantika"
+    "pushpal-ganguly",
+    "shaon-mitra"
    ],
    "genres": [
     "horror"
@@ -18269,6 +19245,9 @@
    "writerIds": [
     "samaresh-majumdar"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "adventure"
    ],
@@ -18294,6 +19273,9 @@
    "titleEn": "Tarini Khuror Golpo",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "tarini-khuro"
    ],
    "genres": [
     "horror",
@@ -18377,6 +19359,9 @@
    "titleBn": "শরদিন্দু বন্দ্যোপাধ্যায় ঐতিহাসিক",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "prabuddha-ghosh"
    ],
    "genres": [
     "historical"
@@ -18591,6 +19576,9 @@
    "titleEn": "The Rats in the Walls",
    "writerIds": [
     "h-p-lovecraft"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "horror"
@@ -18929,7 +19917,13 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "The Adventure of The Gloria Scott",
    "writerIds": [
-    "arthur-ignatius-conan-doyle"
+    "arthur-conan-doyle"
+   ],
+   "adapterIds": [
+    "arpan-chatterjee"
+   ],
+   "characters": [
+    "sherlock"
    ],
    "genres": [
     "detective",
@@ -19041,6 +20035,9 @@
    "titleEn": "Kapalkundala",
    "writerIds": [
     "bankim"
+   ],
+   "adapterIds": [
+    "shrayon-chanda"
    ],
    "genres": [
     "historical",
@@ -19216,6 +20213,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "godhuli-sharma"
+   ],
    "genres": [
     "detective",
     "historical"
@@ -19322,6 +20322,9 @@
    "titleEn": "Rakter Daag",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "deep-ghosh"
    ],
    "characters": [
     "byomkesh"
@@ -19431,6 +20434,13 @@
    "writerIds": [
     "hemendra-kumar-roy"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
+   "characters": [
+    "jayanta-manik",
+    "bimal-kumar"
+   ],
    "genres": [
     "detective",
     "adventure"
@@ -19483,6 +20493,9 @@
    "titleEn": "Bijoynagarer Hirey",
    "writerIds": [
     "sunil"
+   ],
+   "adapterIds": [
+    "arpan-chatterjee"
    ],
    "characters": [
     "kakababu"
@@ -19566,6 +20579,9 @@
    "writerIds": [
     "shakespeare"
    ],
+   "adapterIds": [
+    "srimoyi-chatterjee"
+   ],
    "genres": [
     "drama"
    ],
@@ -19591,6 +20607,9 @@
    "titleEn": "Sundarbone Sat Bochor",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "adventure"
@@ -19700,6 +20719,9 @@
    "titleEn": "Dr. Jekyll and Mr. Hyde",
    "writerIds": [
     "robert-louis-stevenson"
+   ],
+   "adapterIds": [
+    "shrayon-chanda"
    ],
    "genres": [
     "adventure"
@@ -19825,7 +20847,10 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Neelbasana Sundori",
    "writerIds": [
-    "panchkari-dey"
+    "panchkori-dey"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "detective"
@@ -19879,7 +20904,7 @@
    "programme": "Sunday Suspense",
    "titleEn": "Neelbasana Sundari",
    "writerIds": [
-    "panchkari-dey"
+    "panchkori-dey"
    ],
    "genres": [
     "thriller"
@@ -20214,6 +21239,9 @@
    "writerIds": [
     "lewis-carroll"
    ],
+   "adapterIds": [
+    "abhilash-banerjee"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -20332,6 +21360,9 @@
    "writerIds": [
     "premendra"
    ],
+   "characters": [
+    "ghanada"
+   ],
    "genres": [
     "adventure"
    ],
@@ -20410,6 +21441,9 @@
    "titleBn": "দাদার কীর্তি",
    "writerIds": [
     "saradindu"
+   ],
+   "characters": [
+    "byomkesh"
    ],
    "genres": [
     "detective",
@@ -20490,6 +21524,9 @@
    "writerIds": [
     "sarat-chandra"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "romance"
    ],
@@ -20568,6 +21605,9 @@
    "writerIds": [
     "rabindranath"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "drama"
    ],
@@ -20598,7 +21638,12 @@
    "programme": "Friday Classics",
    "titleEn": "Jane Eyre",
    "titleBn": "জেন এয়ার",
-   "writerIds": [],
+   "writerIds": [
+    "charlotte-bronte"
+   ],
+   "adapterIds": [
+    "shambhobi-ghosh"
+   ],
    "genres": [
     "romance"
    ],
@@ -20614,7 +21659,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -20650,6 +21695,9 @@
    "titleEn": "Meghduter Mortye Agaman",
    "writerIds": [
     "hemendra-kumar-roy"
+   ],
+   "characters": [
+    "bimal-kumar"
    ],
    "genres": [
     "adventure"
@@ -20715,6 +21763,9 @@
    "titleBn": "রাজদ্রোহী",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "prabuddha-ghosh"
    ],
    "genres": [
     "historical"
@@ -20868,6 +21919,9 @@
    "writerIds": [
     "hemendra-kumar-roy"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "adventure",
     "historical"
@@ -20953,6 +22007,9 @@
    "titleEn": "Panchanader Teere – Tritiyo O Antim Porbo",
    "writerIds": [
     "hemendra-kumar-roy"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "adventure",
@@ -21318,6 +22375,9 @@
    "writerIds": [
     "anish-deb"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "horror"
    ],
@@ -21428,6 +22488,9 @@
    "writerIds": [
     "o-henry"
    ],
+   "adapterIds": [
+    "moupia-mukherjee"
+   ],
    "genres": [
     "romance"
    ],
@@ -21532,6 +22595,9 @@
    "writerIds": [
     "samaresh-majumdar"
    ],
+   "characters": [
+    "arjun"
+   ],
    "genres": [
     "horror"
    ],
@@ -21612,6 +22678,9 @@
    "titleEn": "Mahabharat",
    "titleBn": "মহাভারত",
    "writerIds": [],
+   "adapterIds": [
+    "mahua-banerjee"
+   ],
    "genres": [
     "mythology"
    ],
@@ -22230,7 +23299,7 @@
    }
   },
   {
-   "id": "gmt-moron-er-donka-baaje",
+   "id": "gmt-moron-er-donka-baaje-bibhutibhushan",
    "channelId": "goppo-mirer-thek",
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Moron-er Donka Baaje",
@@ -22247,22 +23316,10 @@
      "part": 1,
      "durationSec": 9941,
      "publishedAt": "2024-09-11"
-    },
-    {
-     "videoId": "RJGhr3oPPfk",
-     "part": 26,
-     "durationSec": 5185,
-     "publishedAt": "2023-07-08"
-    },
-    {
-     "videoId": "enlgBpXx184",
-     "part": 27,
-     "durationSec": 4932,
-     "publishedAt": "2023-07-15"
     }
    ],
-   "totalDurationSec": 20058,
-   "durationBucket": "serial",
+   "totalDurationSec": 9941,
+   "durationBucket": "long",
    "curation": {
     "status": "reviewed",
     "confidence": "high"
@@ -22354,6 +23411,9 @@
    "titleBn": "দ্য নেকলেস",
    "writerIds": [
     "guy-de-maupassant"
+   ],
+   "adapterIds": [
+    "rudrarup-mukherjee"
    ],
    "genres": [
     "drama"
@@ -22577,6 +23637,9 @@
    "titleEn": "Tumi Pishach",
    "writerIds": [
     "anish-deb"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "horror"
@@ -23017,6 +24080,9 @@
    "titleEn": "The Devil’s Foot & The Engineer’s Thumb",
    "writerIds": [
     "arthur-conan-doyle"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
    ],
    "characters": [
     "sherlock"
@@ -23693,6 +24759,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "characters": [
+    "baroda"
+   ],
    "genres": [
     "detective",
     "horror",
@@ -24309,7 +25378,7 @@
    "programme": "PremDotCom",
    "titleEn": "Tomar Chokher Kaalo Chai",
    "writerIds": [
-    "mohor"
+    "arijit"
    ],
    "genres": [
     "romance"
@@ -24388,6 +25457,10 @@
    "titleEn": "Sundarbon'er Raktopagol",
    "writerIds": [
     "hemendra-kumar-roy"
+   ],
+   "characters": [
+    "jayanta-manik",
+    "bimal-kumar"
    ],
    "genres": [
     "adventure"
@@ -24724,7 +25797,7 @@
    "programme": "PremDotCom",
    "titleEn": "Prem By Chance",
    "writerIds": [
-    "mohor"
+    "manish-mukhopadhyay"
    ],
    "genres": [
     "romance"
@@ -24777,6 +25850,9 @@
    "titleEn": "Mangalgrahe Ghanada",
    "writerIds": [
     "premendra"
+   ],
+   "characters": [
+    "ghanada"
    ],
    "genres": [
     "adventure"
@@ -24908,7 +25984,7 @@
    "programme": "PremDotCom",
    "titleEn": "Ebhabeo Phire Asha Jaye",
    "writerIds": [
-    "mohor"
+    "sayan"
    ],
    "genres": [
     "romance"
@@ -25118,7 +26194,7 @@
    "programme": "PremDotCom",
    "titleEn": "Safarnama",
    "writerIds": [
-    "pushpal"
+    "moutrisha"
    ],
    "genres": [
     "romance"
@@ -25512,7 +26588,7 @@
    "programme": "PremDotCom",
    "titleEn": "Sohoj Premer Golpo",
    "writerIds": [
-    "sayan"
+    "manish-mukhopadhyay"
    ],
    "genres": [
     "romance"
@@ -25650,6 +26726,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "characters": [
     "byomkesh"
    ],
@@ -25678,7 +26757,7 @@
    "programme": "Haar Heem Horror",
    "titleEn": "Naskar Barir Siri",
    "writerIds": [
-    "hindol-nandi"
+    "hindol-nandy"
    ],
    "genres": [
     "horror"
@@ -25757,7 +26836,7 @@
    "programme": "PremDotCom",
    "titleEn": "Bhalobashar Sohor",
    "writerIds": [
-    "arijit"
+    "moutrisha"
    ],
    "genres": [
     "romance"
@@ -25783,7 +26862,10 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Mrityumukhi Kalo Nekre",
    "writerIds": [
-    "shri-swapan-kumar"
+    "swapan-kumar"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "detective"
@@ -25811,6 +26893,9 @@
    "writerIds": [
     "dipanwita"
    ],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "detective"
    ],
@@ -25835,7 +26920,7 @@
    "programme": "Haar Heem Horror",
    "titleEn": "Renuka",
    "writerIds": [
-    "hindol-nandi"
+    "hindol-nandy"
    ],
    "genres": [
     "horror"
@@ -25913,7 +26998,7 @@
    "programme": "PremDotCom",
    "titleEn": "Projapoti Muluk",
    "writerIds": [
-    "mohor"
+    "manish-mukhopadhyay"
    ],
    "genres": [
     "romance"
@@ -25941,6 +27026,9 @@
    "titleBn": "পাতাঝরার মরশুমে",
    "writerIds": [
     "smaranjit"
+   ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
    ],
    "genres": [
     "romance"
@@ -26016,6 +27104,9 @@
    "writerIds": [
     "jules-verne"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "adventure"
    ],
@@ -26068,6 +27159,9 @@
    "titleEn": "Shankha Kankan",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "prabuddha-ghosh"
    ],
    "genres": [
     "historical"
@@ -26171,7 +27265,7 @@
    "programme": "PremDotCom",
    "titleEn": "C/O Bangali",
    "writerIds": [
-    "arijit"
+    "ridhhi-chatterjee"
    ],
    "genres": [
     "romance"
@@ -26200,9 +27294,7 @@
    "writerIds": [
     "h-g-wells"
    ],
-   "genres": [
-    "science-fiction"
-   ],
+   "genres": [],
    "parts": [
     {
      "videoId": "AepZzxWVoVs",
@@ -26223,8 +27315,9 @@
    "channelId": "sunday-suspense",
    "programme": "Sunday Suspense",
    "titleEn": "Pachkari Dey",
-   "writerIds": [
-    "ayantika"
+   "writerIds": [],
+   "adapterIds": [
+    "barnali-ray"
    ],
    "genres": [
     "horror",
@@ -26251,6 +27344,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "Pakur Hatya Rahasya",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "detective",
     "thriller"
@@ -26362,7 +27458,7 @@
    "programme": "PremDotCom",
    "titleEn": "Ishaan Koner Bhalobasha",
    "writerIds": [
-    "pushpal"
+    "arijit"
    ],
    "genres": [
     "romance"
@@ -26534,7 +27630,7 @@
    "programme": "PremDotCom",
    "titleEn": "Bhalobashar Ghorbari",
    "writerIds": [
-    "mohor"
+    "ridhhi-chatterjee"
    ],
    "genres": [
     "romance"
@@ -26560,7 +27656,7 @@
    "programme": "Haar Heem Horror",
    "titleEn": "Dibanishi",
    "writerIds": [
-    "arko-roy"
+    "arka-ray"
    ],
    "genres": [
     "horror"
@@ -26669,7 +27765,7 @@
    "programme": "Haar Heem Horror",
    "titleEn": "Chhobi",
    "writerIds": [
-    "swarnavo"
+    "swarnavo-banerjee"
    ],
    "genres": [
     "horror"
@@ -26842,7 +27938,7 @@
    "programme": "PremDotCom",
    "titleEn": "Pyaar Dosti Hai",
    "writerIds": [
-    "mohor"
+    "moutrisha"
    ],
    "genres": [
     "romance"
@@ -26869,6 +27965,9 @@
    "titleEn": "Bhondo Taranath",
    "writerIds": [
     "tathagata-banerjee"
+   ],
+   "characters": [
+    "taranath"
    ],
    "genres": [
     "horror"
@@ -27071,7 +28170,7 @@
    "programme": "PremDotCom",
    "titleEn": "Ami Achhi Toh 2",
    "writerIds": [
-    "ayantika"
+    "arijit"
    ],
    "genres": [
     "romance"
@@ -27127,6 +28226,12 @@
    "writerIds": [
     "samaresh-majumdar"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
+   "characters": [
+    "arjun"
+   ],
    "genres": [
     "detective",
     "adventure"
@@ -27152,6 +28257,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "Invisible Man",
    "writerIds": [
+    "g-k-chesterton"
+   ],
+   "characters": [
     "father-brown"
    ],
    "genres": [
@@ -27182,6 +28290,9 @@
    "writerIds": [
     "taradas"
    ],
+   "characters": [
+    "taranath"
+   ],
    "genres": [
     "horror"
    ],
@@ -27208,6 +28319,9 @@
    "titleBn": "কাচের দেওয়াল",
    "writerIds": [
     "suchitra"
+   ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
    ],
    "genres": [
     "drama"
@@ -27388,7 +28502,7 @@
    "programme": "PremDotCom",
    "titleEn": "O Captain My Captain",
    "writerIds": [
-    "ayantika"
+    "ridhhi-chatterjee"
    ],
    "genres": [
     "romance"
@@ -27449,6 +28563,9 @@
    "titleEn": "Bindur Chhele",
    "writerIds": [
     "sarat-chandra"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "drama"
@@ -27557,6 +28674,9 @@
    "writerIds": [
     "samaresh-majumdar"
    ],
+   "characters": [
+    "arjun"
+   ],
    "genres": [
     "detective"
    ],
@@ -27609,7 +28729,10 @@
    "programme": "Friday Classics",
    "titleEn": "Maradonar Didi",
    "writerIds": [
-    "ullas-mallick"
+    "ullash-mallick"
+   ],
+   "adapterIds": [
+    "hindol-sarkar"
    ],
    "genres": [
     "comedy"
@@ -27661,7 +28784,7 @@
    "programme": "PremDotCom",
    "titleEn": "Nayak Nayika Sangbaad",
    "writerIds": [
-    "ayantika"
+    "manish-mukhopadhyay"
    ],
    "genres": [
     "romance"
@@ -27727,6 +28850,9 @@
    "writerIds": [
     "agatha-christie"
    ],
+   "characters": [
+    "poirot"
+   ],
    "genres": [
     "detective",
     "thriller"
@@ -27752,8 +28878,7 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Shurur Shesh",
    "writerIds": [
-    "rudranil-chattopadhayay",
-    "mohor"
+    "rudranil-chattopadhayay"
    ],
    "genres": [
     "historical",
@@ -28117,7 +29242,7 @@
    "programme": "PremDotCom",
    "titleEn": "Ghumparani Gaan",
    "writerIds": [
-    "ayantika"
+    "mohor"
    ],
    "genres": [
     "romance"
@@ -28143,7 +29268,7 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Tukro Tukro",
    "writerIds": [
-    "hindol-nandi"
+    "hindol-nandy"
    ],
    "genres": [
     "thriller"
@@ -28252,6 +29377,9 @@
    "writerIds": [
     "hemendra-kumar-roy"
    ],
+   "characters": [
+    "jayanta-manik"
+   ],
    "genres": [
     "adventure"
    ],
@@ -28278,6 +29406,9 @@
    "titleBn": "তুমি সন্ধ্যার মেঘ",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "godhuli-sharma"
    ],
    "genres": [
     "detective",
@@ -28331,6 +29462,9 @@
    "titleBn": "ভারত প্রেমকথা",
    "writerIds": [
     "subodh"
+   ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
    ],
    "genres": [
     "mythology",
@@ -28386,6 +29520,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -28440,9 +29577,7 @@
    "channelId": "sunday-suspense",
    "programme": "Friday Classics",
    "titleEn": "Valentine's Week Special",
-   "writerIds": [
-    "sayan"
-   ],
+   "writerIds": [],
    "genres": [
     "romance"
    ],
@@ -28474,6 +29609,9 @@
    "titleEn": "Katha",
    "writerIds": [
     "pracheta"
+   ],
+   "adapterIds": [
+    "hindol-sarkar"
    ],
    "genres": [
     "drama"
@@ -28525,7 +29663,10 @@
    "programme": "PremDotCom",
    "titleEn": "In Love",
    "writerIds": [
-    "ayantika"
+    "soumyadeep-bhattacharya"
+   ],
+   "adapterIds": [
+    "deep-ghosh"
    ],
    "genres": [
     "romance"
@@ -28634,6 +29775,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -28687,6 +29831,9 @@
    "titleBn": "ভারত প্রেমকথা",
    "writerIds": [
     "subodh"
+   ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
    ],
    "genres": [
     "mythology",
@@ -28782,14 +29929,6 @@
      "part": 1,
      "durationSec": 3499,
      "publishedAt": "2025-02-14"
-    }
-   ],
-   "alternates": [
-    {
-     "videoId": "XQV4SE-30vE",
-     "part": 1,
-     "durationSec": 7132,
-     "publishedAt": "2026-03-24"
     }
    ],
    "totalDurationSec": 3499,
@@ -28891,6 +30030,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -28945,6 +30087,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -28971,6 +30116,9 @@
    "titleEn": "The Adventure of Silver Blaze",
    "writerIds": [
     "arthur-conan-doyle"
+   ],
+   "adapterIds": [
+    "priya-ghosh"
    ],
    "characters": [
     "sherlock"
@@ -29163,6 +30311,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -29217,6 +30368,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -29243,6 +30397,9 @@
    "titleEn": "RAPUNZEL Story in Bangla",
    "titleBn": "র্যাপুঞ্জেল",
    "writerIds": [],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -29296,6 +30453,9 @@
    "titleEn": "Dena Paona",
    "writerIds": [
     "rabindranath"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "drama"
@@ -29425,6 +30585,9 @@
    "writerIds": [
     "fyodor-dostoevsky"
    ],
+   "adapterIds": [
+    "shambhobi-ghosh"
+   ],
    "genres": [
     "drama",
     "romance"
@@ -29450,7 +30613,10 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "A Study in Scarlet",
    "writerIds": [
-    "arthur-ignatius-conan-doyle"
+    "arthur-conan-doyle"
+   ],
+   "characters": [
+    "sherlock"
    ],
    "genres": [
     "detective"
@@ -29478,9 +30644,6 @@
    "writerIds": [
     "nihar-ranjan"
    ],
-   "characters": [
-    "kiriti"
-   ],
    "genres": [
     "detective",
     "horror"
@@ -29506,6 +30669,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "Beadon Street Hatya Rahasya",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "detective",
     "thriller"
@@ -29534,6 +30700,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -29561,6 +30730,9 @@
    "titleBn": "কম্পাস",
    "writerIds": [
     "smaranjit"
+   ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
    ],
    "genres": [
     "drama"
@@ -29617,6 +30789,9 @@
    "titleEn": "Basuraj o Girika",
    "writerIds": [
     "subodh"
+   ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
    ],
    "genres": [
     "mythology",
@@ -29726,6 +30901,9 @@
    "titleEn": "CINDERELLA Story in Bangla",
    "titleBn": "সিন্ডারেলা",
    "writerIds": [],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -29806,6 +30984,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "characters": [
     "byomkesh"
    ],
@@ -29835,6 +31016,9 @@
    "titleEn": "Galob o Madhabi",
    "writerIds": [
     "subodh"
+   ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
    ],
    "genres": [
     "mythology",
@@ -30088,7 +31272,10 @@
    "programme": "Friday Classics",
    "titleEn": "Abak Cha Paan",
    "writerIds": [
-    "ullas-mallick"
+    "ullash-mallick"
+   ],
+   "adapterIds": [
+    "hindol-sarkar"
    ],
    "genres": [
     "comedy"
@@ -30169,6 +31356,9 @@
    "writerIds": [
     "samaresh-majumdar"
    ],
+   "characters": [
+    "arjun"
+   ],
    "genres": [
     "detective"
    ],
@@ -30248,6 +31438,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -30275,6 +31468,9 @@
    "titleBn": "প্রথম আলো",
    "writerIds": [
     "sunil"
+   ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
    ],
    "genres": [
     "historical",
@@ -30871,6 +32067,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "piyali-das-chowdhury"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -30924,6 +32123,9 @@
    "writerIds": [
     "pracheta"
    ],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "romance"
    ],
@@ -30949,6 +32151,9 @@
    "titleEn": "GOLDILOCKS and THE THREE BEARS Story in Bangla",
    "titleBn": "গোল্ডিলক্স",
    "writerIds": [],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -30973,7 +32178,7 @@
    "programme": "Haar Heem Horror",
    "titleEn": "Protichhobi",
    "writerIds": [
-    "arko-roy"
+    "arka-ray"
    ],
    "genres": [
     "horror"
@@ -31026,6 +32231,9 @@
    "titleEn": "Shunyo Shudhu Shunyo Noy",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "godhuli-sharma"
    ],
    "genres": [
     "detective",
@@ -31080,6 +32288,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -31132,6 +32343,9 @@
    "titleEn": "Jaratkaru o Astika",
    "writerIds": [
     "subodh"
+   ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
    ],
    "genres": [
     "mythology",
@@ -31213,6 +32427,9 @@
    "titleEn": "Snow White Story in Bangla",
    "titleBn": "স্নো হোয়াইট অ্যান্ড সেভেন ডোয়ারফস",
    "writerIds": [],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -31237,7 +32454,7 @@
    "programme": "Haar Heem Horror",
    "titleEn": "Rakto Rong",
    "writerIds": [
-    "arko-roy"
+    "arka-ray"
    ],
    "genres": [
     "horror"
@@ -31264,6 +32481,9 @@
    "titleEn": "Ghosts",
    "writerIds": [
     "henrik-ibsen"
+   ],
+   "adapterIds": [
+    "soumitra-chattopadhyay"
    ],
    "genres": [
     "drama"
@@ -31410,6 +32630,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "prabuddha-ghosh"
+   ],
    "genres": [
     "detective",
     "historical"
@@ -31437,6 +32660,9 @@
    "writerIds": [
     "oscar-wilde"
    ],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -31462,6 +32688,9 @@
    "titleEn": "Janak o Sulabha",
    "writerIds": [
     "subodh"
+   ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
    ],
    "genres": [
     "mythology",
@@ -31516,6 +32745,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -31542,6 +32774,9 @@
    "titleEn": "Kumbheer Bibhrat",
    "writerIds": [
     "troilokyanath-mukhopadhyay"
+   ],
+   "adapterIds": [
+    "hindol-sarkar"
    ],
    "genres": [
     "comedy",
@@ -31649,6 +32884,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -31702,6 +32940,9 @@
    "writerIds": [
     "subodh"
    ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
+   ],
    "genres": [
     "mythology",
     "romance"
@@ -31727,7 +32968,7 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Tukro Tukro Full Story",
    "writerIds": [
-    "hindol-nandi"
+    "hindol-nandy"
    ],
    "genres": [
     "thriller"
@@ -31787,6 +33028,9 @@
    "writerIds": [
     "charlotte-perkins-gilman"
    ],
+   "adapterIds": [
+    "shambhobi-ghosh"
+   ],
    "genres": [
     "historical"
    ],
@@ -31812,6 +33056,9 @@
    "titleEn": "Aranyak",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [],
    "parts": [
@@ -31843,6 +33090,9 @@
    "writerIds": [
     "syed-mustafa-siraj"
    ],
+   "characters": [
+    "colonel"
+   ],
    "genres": [
     "horror",
     "thriller"
@@ -31870,6 +33120,9 @@
    "writerIds": [
     "saikat"
    ],
+   "adapterIds": [
+    "arpan-chatterjee"
+   ],
    "genres": [
     "adventure"
    ],
@@ -31894,8 +33147,9 @@
    "programme": "Times of Puraan",
    "titleEn": "Krishna Katha",
    "titleBn": "কৃষ্ণ কথা",
-   "writerIds": [
-    "shri-bipin-behary-chattopadhyay"
+   "writerIds": [],
+   "adapterIds": [
+    "mahua-banerjee"
    ],
    "genres": [
     "mythology"
@@ -32236,6 +33490,9 @@
    "writerIds": [
     "narendranath-mitra"
    ],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "drama"
    ],
@@ -32474,6 +33731,9 @@
    "writerIds": [
     "e-f-benson"
    ],
+   "adapterIds": [
+    "rajarshee-gupta"
+   ],
    "genres": [
     "horror"
    ],
@@ -32498,6 +33758,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "Billion Dollar Rahasya",
    "writerIds": [],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "detective",
     "thriller"
@@ -32758,6 +34021,9 @@
    "titleEn": "Pather Panchali",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "horror"
@@ -33148,6 +34414,9 @@
    "writerIds": [
     "narayan"
    ],
+   "adapterIds": [
+    "shambhobi-ghosh"
+   ],
    "genres": [
     "horror"
    ],
@@ -33277,6 +34546,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Rapunzel",
    "writerIds": [],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -33384,12 +34656,16 @@
    "writerIds": [
     "arthur-conan-doyle"
    ],
+   "adapterIds": [
+    "jinia-roy"
+   ],
    "characters": [
     "sherlock"
    ],
    "genres": [
     "detective",
-    "thriller"
+    "thriller",
+    "horror"
    ],
    "parts": [
     {
@@ -33397,9 +34673,15 @@
      "part": 1,
      "durationSec": 5590,
      "publishedAt": "2025-05-18"
+    },
+    {
+     "videoId": "eBI-tw6XQMQ",
+     "part": 128,
+     "durationSec": 5076,
+     "publishedAt": "2025-06-07"
     }
    ],
-   "totalDurationSec": 5590,
+   "totalDurationSec": 10666,
    "durationBucket": "long",
    "curation": {
     "status": "auto",
@@ -34152,34 +35434,6 @@
    }
   },
   {
-   "id": "gmt-the-boscombe-valley-mystery",
-   "channelId": "goppo-mirer-thek",
-   "programme": "Goppo Mir-er Thek",
-   "titleEn": "The Boscombe Valley Mystery",
-   "writerIds": [
-    "arthur-ignatius-conan-doyle"
-   ],
-   "genres": [
-    "detective",
-    "horror",
-    "thriller"
-   ],
-   "parts": [
-    {
-     "videoId": "eBI-tw6XQMQ",
-     "part": 1,
-     "durationSec": 5076,
-     "publishedAt": "2025-06-07"
-    }
-   ],
-   "totalDurationSec": 5076,
-   "durationBucket": "long",
-   "curation": {
-    "status": "auto",
-    "confidence": "high"
-   }
-  },
-  {
    "id": "mb-joler-moto-kothin",
    "channelId": "sunday-suspense",
    "programme": "Sunday Suspense",
@@ -34241,6 +35495,9 @@
    "titleBn": "চিড়িয়াখানা",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "deep-ghosh"
    ],
    "characters": [
     "byomkesh"
@@ -34405,9 +35662,6 @@
    "titleBn": "আকস্মিক",
    "writerIds": [
     "nihar-ranjan"
-   ],
-   "characters": [
-    "kiriti"
    ],
    "genres": [
     "detective",
@@ -34814,6 +36068,12 @@
    "writerIds": [
     "samaresh-majumdar"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
+   "characters": [
+    "arjun"
+   ],
    "genres": [
     "detective"
    ],
@@ -35079,7 +36339,7 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Chikitsa Sankat",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
    ],
    "genres": [
     "comedy"
@@ -35160,6 +36420,9 @@
    "titleBn": "পথ বেঁধে দিল",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "pratik-mandal"
    ],
    "genres": [
     "romance"
@@ -35341,6 +36604,9 @@
    "writerIds": [
     "suchitra"
    ],
+   "adapterIds": [
+    "pratik-mandal"
+   ],
    "genres": [
     "drama"
    ],
@@ -35517,6 +36783,9 @@
    "writerIds": [
     "abhik-arjun-dutta"
    ],
+   "adapterIds": [
+    "sunanda-bishnu"
+   ],
    "genres": [
     "thriller"
    ],
@@ -35573,7 +36842,7 @@
    "programme": "Sunday Suspense",
    "titleEn": "Mrityur Thaba",
    "writerIds": [
-    "abhik-dutta"
+    "abhik-arjun-dutta"
    ],
    "genres": [
     "thriller"
@@ -35653,6 +36922,9 @@
    "writerIds": [
     "premendra"
    ],
+   "characters": [
+    "ghanada"
+   ],
    "genres": [
     "comedy",
     "drama"
@@ -35678,7 +36950,10 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "The Adventure of the Solitary Cyclist",
    "writerIds": [
-    "arthur-ignatius-conan-doyle"
+    "arthur-conan-doyle"
+   ],
+   "characters": [
+    "sherlock"
    ],
    "genres": [
     "detective",
@@ -35944,7 +37219,7 @@
    "titleEn": "Dastar Angti",
    "titleBn": "দস্তার আংটি",
    "writerIds": [
-    "alok-ghosh"
+    "alekhya-ghosh"
    ],
    "genres": [
     "horror",
@@ -35972,6 +37247,9 @@
    "titleEn": "Miss Marple",
    "writerIds": [
     "agatha-christie"
+   ],
+   "characters": [
+    "marple"
    ],
    "genres": [
     "thriller"
@@ -36251,7 +37529,7 @@
    "programme": "Friday Classics",
    "titleEn": "Panthar Mangsho",
    "writerIds": [
-    "ullas-mallick"
+    "ullash-mallick"
    ],
    "genres": [
     "comedy"
@@ -36278,6 +37556,9 @@
    "titleEn": "Kabir Road Hatya Rahasya",
    "titleBn": "কবীর রোড হত্যা রহস্য",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -36303,6 +37584,9 @@
    "titleEn": "Taranather Bramhastra",
    "writerIds": [
     "tathagata-banerjee"
+   ],
+   "characters": [
+    "taranath"
    ],
    "genres": [
     "horror"
@@ -36456,6 +37740,9 @@
    "titleBn": "রিমঝিম",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
    ],
    "genres": [
     "romance"
@@ -36660,6 +37947,9 @@
    "titleEn": "Adim Ripu",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "deep-ghosh"
    ],
    "characters": [
     "byomkesh"
@@ -36904,6 +38194,9 @@
    "writerIds": [
     "franz-kafka"
    ],
+   "adapterIds": [
+    "shatabdi-bhattacharyya"
+   ],
    "genres": [
     "horror"
    ],
@@ -37085,6 +38378,9 @@
    "titleEn": "Jora Khoon-er Araale",
    "titleBn": "জোড়া খুনের আড়ালে",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -37165,6 +38461,9 @@
    "writerIds": [
     "narayan"
    ],
+   "characters": [
+    "tenida"
+   ],
    "genres": [
     "horror"
    ],
@@ -37190,6 +38489,9 @@
    "titleEn": "Haradhaner Doshti Chhele",
    "writerIds": [
     "suparna-chatterjee"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "thriller"
@@ -37244,7 +38546,7 @@
    "titleEn": "Khelar Chhaley Khoon",
    "titleBn": "খেলার ছলে খুন",
    "writerIds": [
-    "shamik-rakshit"
+    "shamik-kumar-rakshit"
    ],
    "genres": [
     "thriller"
@@ -37271,6 +38573,9 @@
    "titleEn": "Mahamayar Golpo",
    "titleBn": "মহামায়ার গল্প",
    "writerIds": [],
+   "adapterIds": [
+    "mahua-banerjee"
+   ],
    "genres": [
     "mythology"
    ],
@@ -37389,6 +38694,9 @@
    "titleBn": "শ্রীকান্ত",
    "writerIds": [
     "sarat-chandra"
+   ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
    ],
    "genres": [
     "drama"
@@ -37670,6 +38978,9 @@
    "writerIds": [
     "bibhutibhushan"
    ],
+   "adapterIds": [
+    "shambhobi-ghosh"
+   ],
    "genres": [
     "horror",
     "comedy"
@@ -37696,6 +39007,9 @@
    "titleEn": "Azizun",
    "writerIds": [
     "amrita-koner"
+   ],
+   "adapterIds": [
+    "sunanda-bishnu"
    ],
    "genres": [
     "horror"
@@ -37949,8 +39263,7 @@
     "robert-louis-stevenson"
    ],
    "genres": [
-    "adventure",
-    "thriller"
+    "adventure"
    ],
    "parts": [
     {
@@ -37958,16 +39271,10 @@
      "part": 1,
      "durationSec": 6151,
      "publishedAt": "2025-09-12"
-    },
-    {
-     "videoId": "xr5zaZTqpj4",
-     "part": 20,
-     "durationSec": 5629,
-     "publishedAt": "2026-10-15"
     }
    ],
-   "totalDurationSec": 11780,
-   "durationBucket": "serial",
+   "totalDurationSec": 6151,
+   "durationBucket": "long",
    "curation": {
     "status": "auto",
     "confidence": "medium"
@@ -38006,6 +39313,9 @@
    "titleEn": "The Thirty-Nine Steps",
    "writerIds": [
     "john-buchan"
+   ],
+   "adapterIds": [
+    "monosree-banerjee"
    ],
    "genres": [
     "thriller"
@@ -38061,6 +39371,9 @@
    "titleBn": "মিসমিদের কবচ",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "jinia-roy"
    ],
    "genres": [
     "horror"
@@ -38139,6 +39452,9 @@
    "titleEn": "Sangsar Simante",
    "writerIds": [
     "premendra"
+   ],
+   "adapterIds": [
+    "pratik-mandal"
    ],
    "genres": [
     "detective",
@@ -38283,6 +39599,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Krishna Murti Churi",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -38335,6 +39654,9 @@
    "writerIds": [
     "o-henry"
    ],
+   "adapterIds": [
+    "shatabdi-bhattacharyya"
+   ],
    "genres": [
     "comedy"
    ],
@@ -38360,6 +39682,9 @@
    "titleEn": "Godhuli Sandhi",
    "writerIds": [
     "kaushik-majumdar"
+   ],
+   "adapterIds": [
+    "sunanda-bishnu"
    ],
    "genres": [
     "detective"
@@ -38392,6 +39717,9 @@
    "titleEn": "The Hound of the Baskervilles",
    "writerIds": [
     "arthur-conan-doyle"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
    ],
    "characters": [
     "sherlock"
@@ -38501,6 +39829,9 @@
    "writerIds": [
     "tarapada"
    ],
+   "adapterIds": [
+    "abhijit-bhunia"
+   ],
    "genres": [
     "comedy"
    ],
@@ -38525,7 +39856,7 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Birinchibaba",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
    ],
    "genres": [
     "comedy"
@@ -38580,6 +39911,9 @@
    "titleBn": "জয়ন্ত-মানিক",
    "writerIds": [
     "hemendra-kumar-roy"
+   ],
+   "characters": [
+    "jayanta-manik"
    ],
    "genres": [
     "detective",
@@ -38660,7 +39994,7 @@
    "titleEn": "The Last of The Mohicans",
    "titleBn": "দ্য লাস্ট অফ দ্য মহিকান্স",
    "writerIds": [
-    "bankim"
+    "james-fenimore-cooper"
    ],
    "genres": [
     "adventure"
@@ -38769,6 +40103,9 @@
    "titleEn": "মহাকালীর আবির্ভাব",
    "titleBn": "মহাকালীর আবির্ভাব",
    "writerIds": [],
+   "adapterIds": [
+    "mahua-banerjee"
+   ],
    "genres": [
     "mythology"
    ],
@@ -38967,9 +40304,12 @@
    "writerIds": [
     "parashuram"
    ],
+   "adapterIds": [
+    "pratik-mandal"
+   ],
    "genres": [
-    "horror",
-    "comedy"
+    "comedy",
+    "horror"
    ],
    "parts": [
     {
@@ -38977,10 +40317,16 @@
      "part": 1,
      "durationSec": 3410,
      "publishedAt": "2025-10-17"
+    },
+    {
+     "videoId": "p5gQJwSq-yM",
+     "part": 6,
+     "durationSec": 1626,
+     "publishedAt": "2026-03-22"
     }
    ],
-   "totalDurationSec": 3410,
-   "durationBucket": "sitting",
+   "totalDurationSec": 5036,
+   "durationBucket": "long",
    "curation": {
     "status": "auto",
     "confidence": "high"
@@ -39018,6 +40364,9 @@
    "titleEn": "Mahasindhur Opar Theke (Adi Parba)",
    "writerIds": [
     "souvik-chakraborty"
+   ],
+   "adapterIds": [
+    "sunanda-bishnu"
    ],
    "genres": [
     "horror"
@@ -39072,6 +40421,9 @@
    "titleBn": "দিগন্ত দেব",
    "writerIds": [
     "dipanwita"
+   ],
+   "adapterIds": [
+    "deep-ghosh"
    ],
    "genres": [
     "detective"
@@ -39137,32 +40489,6 @@
    ],
    "totalDurationSec": 917,
    "durationBucket": "quick",
-   "curation": {
-    "status": "auto",
-    "confidence": "high"
-   }
-  },
-  {
-   "id": "mb-order-order-atanu-tanuj-ghosh",
-   "channelId": "sunday-suspense",
-   "programme": "Mirchi Bangla Originals",
-   "titleEn": "Order Order",
-   "writerIds": [
-    "atanu-tanuj-ghosh"
-   ],
-   "genres": [
-    "drama"
-   ],
-   "parts": [
-    {
-     "videoId": "qO1lSIG2Rcc",
-     "part": 1,
-     "durationSec": 10553,
-     "publishedAt": "2025-10-24"
-    }
-   ],
-   "totalDurationSec": 10553,
-   "durationBucket": "long",
    "curation": {
     "status": "auto",
     "confidence": "high"
@@ -39334,6 +40660,9 @@
    "titleEn": "Duranta Eagle",
    "titleBn": "দুরন্ত ঈগল",
    "writerIds": [],
+   "adapterIds": [
+    "kunal-basu"
+   ],
    "genres": [
     "adventure"
    ],
@@ -39409,6 +40738,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Rahul Gupta Apaharan Kanda",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -39501,6 +40833,9 @@
    "writerIds": [
     "sukumar-ray"
    ],
+   "characters": [
+    "pagla-dashu"
+   ],
    "genres": [
     "comedy"
    ],
@@ -39526,6 +40861,9 @@
    "titleEn": "Hantarak Naradanab",
    "writerIds": [
     "hemendra-kumar-roy"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "adventure"
@@ -39660,6 +40998,9 @@
    "writerIds": [
     "narendranath-mitra"
    ],
+   "adapterIds": [
+    "abhijit-bhunia"
+   ],
    "genres": [
     "adventure"
    ],
@@ -39768,6 +41109,9 @@
    "titleBn": "পরাশর এবার জহুরী",
    "writerIds": [
     "premendra"
+   ],
+   "characters": [
+    "parashar-barma"
    ],
    "genres": [
     "detective"
@@ -40000,6 +41344,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Last Dose",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -40077,6 +41424,9 @@
    "titleEn": "Hirer Angti",
    "writerIds": [
     "shirshendu"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "comedy",
@@ -40183,7 +41533,13 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "The Valley of Fear",
    "writerIds": [
-    "arthur-ignatius-conan-doyle"
+    "arthur-conan-doyle"
+   ],
+   "adapterIds": [
+    "arpan-chatterjee"
+   ],
+   "characters": [
+    "sherlock"
    ],
    "genres": [
     "detective"
@@ -40277,6 +41633,9 @@
    "writerIds": [
     "tarapada"
    ],
+   "adapterIds": [
+    "abhijit-bhunia"
+   ],
    "genres": [
     "comedy"
    ],
@@ -40302,6 +41661,9 @@
    "titleEn": "The Call of Cthulhu",
    "writerIds": [
     "h-p-lovecraft"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "horror"
@@ -40380,7 +41742,7 @@
    "titleEn": "City of Bhoy",
    "titleBn": "City of ভয়",
    "writerIds": [
-    "shamik-rakshit"
+    "shamik-kumar-rakshit"
    ],
    "genres": [
     "detective",
@@ -40700,6 +42062,9 @@
    "writerIds": [
     "bibhutibhushan"
    ],
+   "adapterIds": [
+    "pratik-mandal"
+   ],
    "genres": [
     "horror"
    ],
@@ -40725,6 +42090,9 @@
    "titleEn": "Beej",
    "writerIds": [
     "rohan-roy"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "science-fiction",
@@ -40778,7 +42146,10 @@
    "titleEn": "Mon Tor Tan Tor",
    "titleBn": "মন তোর তন্ তোর",
    "writerIds": [
-    "joydeep-chakraborty"
+    "jaydip-chakraborty"
+   ],
+   "adapterIds": [
+    "jinia-roy"
    ],
    "genres": [
     "horror"
@@ -40858,6 +42229,9 @@
    "writerIds": [
     "abhik-arjun-dutta"
    ],
+   "adapterIds": [
+    "sunanda-bishnu"
+   ],
    "genres": [
     "thriller"
    ],
@@ -40883,6 +42257,9 @@
    "titleEn": "The Adventure of the Greek Interpreter",
    "writerIds": [
     "arthur-conan-doyle"
+   ],
+   "adapterIds": [
+    "pushpal-ganguly"
    ],
    "characters": [
     "sherlock"
@@ -41078,6 +42455,9 @@
    "writerIds": [
     "sarat-chandra"
    ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
+   ],
    "genres": [
     "drama"
    ],
@@ -41120,6 +42500,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Plainfield-er Kashaikhana",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -41171,6 +42554,9 @@
    "titleEn": "Bhoot Shikari Mejokarta",
    "writerIds": [
     "premendra"
+   ],
+   "adapterIds": [
+    "pratik-mandal"
    ],
    "genres": [
     "horror",
@@ -41225,6 +42611,9 @@
    "writerIds": [
     "amrita-koner"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "thriller"
    ],
@@ -41277,6 +42666,9 @@
    "titleBn": "হলুদ শয়তান",
    "writerIds": [
     "nihar-ranjan"
+   ],
+   "adapterIds": [
+    "ranadeep-naskar"
    ],
    "characters": [
     "kiriti"
@@ -41332,6 +42724,9 @@
    "titleEn": "Adarsha Hindu Hotel",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "drama"
@@ -41420,9 +42815,7 @@
    "channelId": "sunday-suspense",
    "programme": "Friday Classics",
    "titleEn": "Best of Friday Classics 2025",
-   "writerIds": [
-    "arijit"
-   ],
+   "writerIds": [],
    "genres": [
     "detective"
    ],
@@ -41502,6 +42895,9 @@
    "writerIds": [
     "tathagata-banerjee"
    ],
+   "characters": [
+    "taranath"
+   ],
    "genres": [
     "horror"
    ],
@@ -41554,6 +42950,9 @@
    "titleEn": "Murder On The Orient Express",
    "writerIds": [
     "agatha-christie"
+   ],
+   "characters": [
+    "poirot"
    ],
    "genres": [
     "detective",
@@ -41662,6 +43061,9 @@
    "writerIds": [
     "sunil"
    ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
+   ],
    "genres": [
     "adventure",
     "detective"
@@ -41758,6 +43160,9 @@
    "writerIds": [
     "parashuram"
    ],
+   "adapterIds": [
+    "mahua-banerjee"
+   ],
    "genres": [
     "comedy"
    ],
@@ -41783,6 +43188,9 @@
    "titleEn": "Mona",
    "writerIds": [
     "kaushik-majumdar"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "horror"
@@ -41891,6 +43299,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Lobh-e Paap Paap-e Mrityu",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -42411,6 +43822,9 @@
    "writerIds": [
     "debarati"
    ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
+   ],
    "genres": [
     "historical"
    ],
@@ -42561,6 +43975,9 @@
    "writerIds": [
     "washington-irving"
    ],
+   "adapterIds": [
+    "gopa-chakraborty"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -42584,9 +44001,7 @@
    "channelId": "sunday-suspense",
    "programme": "Sunday Suspense",
    "titleEn": "Sunday Suspense Horror Special",
-   "writerIds": [
-    "robert-louis-stevenson"
-   ],
+   "writerIds": [],
    "genres": [
     "horror"
    ],
@@ -42602,7 +44017,7 @@
    "durationBucket": "serial",
    "curation": {
     "status": "auto",
-    "confidence": "high"
+    "confidence": "medium"
    }
   },
   {
@@ -42638,6 +44053,9 @@
    "titleEn": "Roon-er Montro",
    "writerIds": [
     "m-r-james"
+   ],
+   "adapterIds": [
+    "rajarshee-gupta"
    ],
    "genres": [
     "horror",
@@ -42694,6 +44112,9 @@
    "titleEn": "Best of Professor Shonku",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "shonku"
    ],
    "genres": [
     "science-fiction"
@@ -43037,6 +44458,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Khun-er Naksha",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -43201,6 +44625,9 @@
    "writerIds": [
     "sunil"
    ],
+   "adapterIds": [
+    "suddhasatwa-dasgupta"
+   ],
    "genres": [
     "adventure",
     "historical",
@@ -43308,6 +44735,9 @@
    "titleEn": "Mahasindhur Opar Theke (Madhya Parba)",
    "writerIds": [
     "souvik-chakraborty"
+   ],
+   "adapterIds": [
+    "sunanda-bishnu"
    ],
    "genres": [
     "horror"
@@ -43432,6 +44862,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "arunava-gangopadhyay"
+   ],
    "genres": [
     "detective",
     "historical"
@@ -43541,6 +44974,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "adapterIds": [
+    "sujata-bhattacharya"
+   ],
    "genres": [
     "historical"
    ],
@@ -43635,6 +45071,9 @@
    "writerIds": [
     "bibhutibhushan"
    ],
+   "adapterIds": [
+    "pratik-mandal"
+   ],
    "genres": [
     "horror",
     "comedy",
@@ -43713,6 +45152,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "Brindabon-ey Bibhishon",
    "writerIds": [
+    "kaushik-ray"
+   ],
+   "characters": [
     "prokhor-rudra"
    ],
    "genres": [
@@ -43768,6 +45210,9 @@
    "titleEn": "Ke Bnachaye Ke Bnache",
    "writerIds": [
     "manik-bandopadhyay"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "drama"
@@ -43992,6 +45437,9 @@
    "writerIds": [
     "agatha-christie"
    ],
+   "characters": [
+    "poirot"
+   ],
    "genres": [
     "detective",
     "thriller"
@@ -44121,7 +45569,7 @@
    "programme": "Sunday Suspense",
    "titleEn": "Paagli",
    "writerIds": [
-    "bibhutibhusan"
+    "bibhutibhushan"
    ],
    "characters": [
     "taranath"
@@ -44151,6 +45599,9 @@
    "titleEn": "The Murder of Roger Ackroyd",
    "writerIds": [
     "agatha-christie"
+   ],
+   "characters": [
+    "poirot"
    ],
    "genres": [
     "detective",
@@ -44336,6 +45787,9 @@
    "writerIds": [
     "saradindu"
    ],
+   "characters": [
+    "baroda"
+   ],
    "genres": [
     "detective",
     "horror",
@@ -44363,6 +45817,9 @@
    "titleEn": "Haricharan",
    "writerIds": [
     "sarat-chandra"
+   ],
+   "adapterIds": [
+    "rounak-chakraborty"
    ],
    "genres": [
     "drama"
@@ -44422,6 +45879,9 @@
    "titleEn": "Yazdargider Hirey",
    "writerIds": [
     "syed-mustafa-siraj"
+   ],
+   "characters": [
+    "colonel"
    ],
    "genres": [
     "thriller"
@@ -44590,7 +46050,7 @@
    "programme": "PremDotCom",
    "titleEn": "Sakkhi Priyotoma",
    "writerIds": [
-    "dr-anindita-de"
+    "anindita-de"
    ],
    "genres": [
     "romance"
@@ -44643,6 +46103,9 @@
    "titleEn": "Apadebata",
    "writerIds": [
     "kaushik-majumdar"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "horror"
@@ -44802,7 +46265,7 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Bibhutibhusan Exhibition",
    "writerIds": [
-    "bibhutibhusan"
+    "bibhutibhushan"
    ],
    "genres": [
     "horror"
@@ -44856,6 +46319,9 @@
    "titleBn": "বিষবৃক্ষ",
    "writerIds": [
     "bankim"
+   ],
+   "adapterIds": [
+    "parama-dasgupta"
    ],
    "genres": [
     "drama"
@@ -44970,7 +46436,7 @@
    "programme": "PremDotCom",
    "titleEn": "Shesh Theke Shuru",
    "writerIds": [
-    "sayan"
+    "ridhhi-chatterjee"
    ],
    "genres": [
     "romance"
@@ -45056,6 +46522,9 @@
    "writerIds": [
     "ranadip-nandy"
    ],
+   "adapterIds": [
+    "sunanda-bishnu"
+   ],
    "genres": [
     "horror"
    ],
@@ -45104,32 +46573,6 @@
    }
   },
   {
-   "id": "gmt-parash-pathar",
-   "channelId": "goppo-mirer-thek",
-   "programme": "GMT Shorts",
-   "titleEn": "Parash Pathar",
-   "writerIds": [
-    "rajshekhar-basu"
-   ],
-   "genres": [
-    "comedy"
-   ],
-   "parts": [
-    {
-     "videoId": "p5gQJwSq-yM",
-     "part": 1,
-     "durationSec": 1626,
-     "publishedAt": "2026-03-22"
-    }
-   ],
-   "totalDurationSec": 1626,
-   "durationBucket": "quick",
-   "curation": {
-    "status": "auto",
-    "confidence": "medium"
-   }
-  },
-  {
    "id": "mb-sabuj-manush",
    "channelId": "sunday-suspense",
    "programme": "Sunday Suspense",
@@ -45163,6 +46606,9 @@
    "writerIds": [
     "syed-mustafa-siraj"
    ],
+   "characters": [
+    "colonel"
+   ],
    "genres": [
     "horror",
     "thriller"
@@ -45180,6 +46626,32 @@
    "curation": {
     "status": "auto",
     "confidence": "high"
+   }
+  },
+  {
+   "id": "mb-bhollu-sardar-souvik-guha-sarkar",
+   "channelId": "sunday-suspense",
+   "programme": "Friday Classics",
+   "titleEn": "Bhollu Sardar",
+   "writerIds": [
+    "souvik-guha-sarkar"
+   ],
+   "genres": [
+    "detective"
+   ],
+   "parts": [
+    {
+     "videoId": "XQV4SE-30vE",
+     "part": 1,
+     "durationSec": 7132,
+     "publishedAt": "2026-03-24"
+    }
+   ],
+   "totalDurationSec": 7132,
+   "durationBucket": "long",
+   "curation": {
+    "status": "auto",
+    "confidence": "medium"
    }
   },
   {
@@ -45214,6 +46686,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Stockholm Syndrome",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -45265,7 +46740,7 @@
    "programme": "PremDotCom",
    "titleEn": "Theke Jaye",
    "writerIds": [
-    "sayan"
+    "arijit"
    ],
    "genres": [
     "romance"
@@ -45283,30 +46758,6 @@
    "curation": {
     "status": "auto",
     "confidence": "high"
-   }
-  },
-  {
-   "id": "mb-mirchi-agni-gaurav-ridhima",
-   "channelId": "sunday-suspense",
-   "programme": "Mirchi Bangla Originals",
-   "titleEn": "Mirchi Agni-Gaurav-Ridhima",
-   "writerIds": [],
-   "genres": [
-    "detective"
-   ],
-   "parts": [
-    {
-     "videoId": "dwBvYUQqsCk",
-     "part": 1,
-     "durationSec": 917,
-     "publishedAt": "2026-03-27"
-    }
-   ],
-   "totalDurationSec": 917,
-   "durationBucket": "quick",
-   "curation": {
-    "status": "auto",
-    "confidence": "medium"
    }
   },
   {
@@ -45340,6 +46791,9 @@
    "titleEn": "Khancha",
    "writerIds": [
     "piya-sarkar"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "thriller"
@@ -45420,6 +46874,9 @@
    "titleEn": "Sajarur Knaata",
    "writerIds": [
     "saradindu"
+   ],
+   "adapterIds": [
+    "deep-ghosh"
    ],
    "characters": [
     "byomkesh"
@@ -45704,7 +47161,7 @@
    "programme": "PremDotCom",
    "titleEn": "QUE SERA SERA",
    "writerIds": [
-    "ayantika"
+    "mohor"
    ],
    "genres": [
     "romance"
@@ -45731,6 +47188,9 @@
    "titleEn": "Ahowan",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "anandarup-chakraborty"
    ],
    "genres": [
     "horror"
@@ -45891,7 +47351,7 @@
    "programme": "PremDotCom",
    "titleEn": "LOVE THERAPY",
    "writerIds": [
-    "ayantika"
+    "sayan"
    ],
    "genres": [
     "romance"
@@ -45945,6 +47405,9 @@
    "titleEn": "Kashinath",
    "writerIds": [
     "sarat-chandra"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "romance"
@@ -46032,6 +47495,9 @@
    "titleBn": "কঙ্গোর জঙ্গলে অনিলিখা",
    "writerIds": [
     "abhijnan-roychowdhury"
+   ],
+   "adapterIds": [
+    "deep-ghosh"
    ],
    "genres": [
     "horror",
@@ -46137,6 +47603,9 @@
    "writerIds": [
     "abanindranath"
    ],
+   "adapterIds": [
+    "sujata-bhattacharya"
+   ],
    "genres": [
     "historical"
    ],
@@ -46187,7 +47656,7 @@
    "programme": "PremDotCom",
    "titleEn": "PAHARER KACHKACHI",
    "writerIds": [
-    "ayantika"
+    "anindita-de"
    ],
    "genres": [
     "romance"
@@ -46242,6 +47711,9 @@
    "titleBn": "গোহ",
    "writerIds": [
     "abanindranath"
+   ],
+   "adapterIds": [
+    "sujata-bhattacharya"
    ],
    "genres": [
     "historical"
@@ -46331,6 +47803,9 @@
    "writerIds": [
     "prabhat-kumar-mukhopadhyay"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "drama",
     "comedy"
@@ -46412,6 +47887,9 @@
    "writerIds": [
     "abanindranath"
    ],
+   "adapterIds": [
+    "sujata-bhattacharya"
+   ],
    "genres": [
     "historical"
    ],
@@ -46464,6 +47942,9 @@
    "writerIds": [
     "abanindranath"
    ],
+   "adapterIds": [
+    "sujata-bhattacharya"
+   ],
    "genres": [
     "historical"
    ],
@@ -46488,7 +47969,7 @@
    "programme": "PremDotCom",
    "titleEn": "ROKTER TAN",
    "writerIds": [
-    "ayantika"
+    "anindita-de"
    ],
    "genres": [
     "romance"
@@ -46543,6 +48024,9 @@
    "titleEn": "Hambir",
    "writerIds": [
     "abanindranath"
+   ],
+   "adapterIds": [
+    "sujata-bhattacharya"
    ],
    "genres": [
     "historical"
@@ -46626,6 +48110,9 @@
    "writerIds": [
     "bibhutibhushan"
    ],
+   "adapterIds": [
+    "sunanda-bishnu"
+   ],
    "genres": [
     "drama"
    ],
@@ -46708,6 +48195,9 @@
    "writerIds": [
     "abanindranath"
    ],
+   "adapterIds": [
+    "sujata-bhattacharya"
+   ],
    "genres": [
     "historical"
    ],
@@ -46732,6 +48222,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Black Widow",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -46784,6 +48277,9 @@
    "writerIds": [
     "abanindranath"
    ],
+   "adapterIds": [
+    "sujata-bhattacharya"
+   ],
    "genres": [
     "historical"
    ],
@@ -46834,7 +48330,7 @@
    "programme": "PremDotCom",
    "titleEn": "TILL DEATH DO US PART",
    "writerIds": [
-    "sayan"
+    "rudrakshee-banerjee"
    ],
    "genres": [
     "romance"
@@ -46888,6 +48384,9 @@
    "titleEn": "Rana Kumbho",
    "writerIds": [
     "abanindranath"
+   ],
+   "adapterIds": [
+    "sujata-bhattacharya"
    ],
    "genres": [
     "historical"
@@ -46943,6 +48442,9 @@
    "writerIds": [
     "shirshendu"
    ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
+   ],
    "genres": [
     "horror",
     "thriller",
@@ -46971,6 +48473,9 @@
    "writerIds": [
     "manik-bandopadhyay"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "drama"
    ],
@@ -46997,6 +48502,9 @@
    "titleBn": "The Adventure of Tarini Khuro (তারিণীখুড়ো )",
    "writerIds": [
     "satyajit"
+   ],
+   "characters": [
+    "tarini-khuro"
    ],
    "genres": [
     "adventure"
@@ -47049,6 +48557,9 @@
    "titleEn": "Sangram Singho",
    "writerIds": [
     "abanindranath"
+   ],
+   "adapterIds": [
+    "sujata-bhattacharya"
    ],
    "genres": [
     "historical"
@@ -47277,7 +48788,7 @@
    "programme": "PremDotCom",
    "titleEn": "BHALOBASHAR MAYAJAL",
    "writerIds": [
-    "ayantika"
+    "mohor"
    ],
    "genres": [
     "romance"
@@ -47305,6 +48816,9 @@
    "writerIds": [
     "ernest-hemingway"
    ],
+   "adapterIds": [
+    "tania-bose"
+   ],
    "genres": [
     "adventure",
     "drama"
@@ -47331,6 +48845,9 @@
    "titleEn": "Aparajito",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [
     "drama"
@@ -47419,6 +48936,9 @@
    "writerIds": [
     "nihar-ranjan"
    ],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "characters": [
     "kiriti"
    ],
@@ -47447,6 +48967,9 @@
    "titleEn": "Streer Patra",
    "writerIds": [
     "rabindranath"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "drama"
@@ -47574,7 +49097,7 @@
    "programme": "PremDotCom",
    "titleEn": "PHIRE PHIRE ASHA",
    "writerIds": [
-    "mohor"
+    "arijit"
    ],
    "genres": [
     "romance"
@@ -47602,6 +49125,9 @@
    "writerIds": [
     "manik-bandopadhyay"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "drama"
    ],
@@ -47628,6 +49154,9 @@
    "titleBn": "ভয়ের গল্প",
    "writerIds": [
     "ruskin-bond"
+   ],
+   "adapterIds": [
+    "godhuli-sharma"
    ],
    "genres": [
     "horror"
@@ -47707,6 +49236,9 @@
    "titleEn": "Puimacha",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "drama"
@@ -47816,6 +49348,9 @@
    "writerIds": [
     "o-henry"
    ],
+   "adapterIds": [
+    "shambhobi-ghosh"
+   ],
    "genres": [
     "romance"
    ],
@@ -47891,6 +49426,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Story of a Spy",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -47916,6 +49454,9 @@
    "titleEn": "Bishwasghataker Sandhane 2nd & Final Part",
    "writerIds": [
     "abhik-arjun-dutta"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "thriller"
@@ -47972,6 +49513,9 @@
    "writerIds": [
     "saikat"
    ],
+   "adapterIds": [
+    "shatabdi-bhattacharyya"
+   ],
    "genres": [
     "horror",
     "thriller",
@@ -47999,6 +49543,9 @@
    "titleEn": "Ukiler Buddhi",
    "writerIds": [
     "prabhat-kumar-mukhopadhyay"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "drama",
@@ -48144,6 +49691,9 @@
    "writerIds": [
     "ranadip-nandy"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "horror"
    ],
@@ -48224,6 +49774,9 @@
    "writerIds": [
     "mark-twain"
    ],
+   "adapterIds": [
+    "pratik-mandal"
+   ],
    "genres": [
     "adventure"
    ],
@@ -48250,6 +49803,9 @@
    "titleBn": "গোঁসাইবাগানের ভূত",
    "writerIds": [
     "shirshendu"
+   ],
+   "adapterIds": [
+    "sarbari-ghoshal"
    ],
    "genres": [
     "horror"
@@ -48383,6 +49939,9 @@
    "writerIds": [
     "avik-sarkar"
    ],
+   "adapterIds": [
+    "sunanda-bishnu"
+   ],
    "genres": [
     "horror"
    ],
@@ -48436,6 +49995,9 @@
    "writerIds": [
     "manik-bandopadhyay"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "romance"
    ],
@@ -48461,6 +50023,9 @@
    "titleEn": "Bishwasghataker Sandhane",
    "writerIds": [
     "abhik-arjun-dutta"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "thriller"
@@ -48524,6 +50089,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Gorosthan-e Khun",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -48688,6 +50256,9 @@
    "writerIds": [
     "shirley-jackson"
    ],
+   "adapterIds": [
+    "sounak-dutta"
+   ],
    "genres": [
     "thriller",
     "drama"
@@ -48772,6 +50343,9 @@
    "writerIds": [
     "sarat-chandra"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "drama"
    ],
@@ -48849,6 +50423,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Lady Killer",
    "writerIds": [],
+   "adapterIds": [
+    "arka-ray"
+   ],
    "genres": [
     "thriller"
    ],
@@ -48928,6 +50505,9 @@
    "writerIds": [
     "sayak-aman"
    ],
+   "adapterIds": [
+    "sunanda-bishnu"
+   ],
    "genres": [
     "horror"
    ],
@@ -48958,6 +50538,9 @@
    "programme": "Sunday Suspense",
    "titleEn": "Dishergarh-e Dishehara",
    "writerIds": [
+    "kaushik-ray"
+   ],
+   "characters": [
     "prokhor-rudra"
    ],
    "genres": [
@@ -49009,6 +50592,9 @@
    "titleBn": "সামান্য ঝুঁকি",
    "writerIds": [
     "anish-deb"
+   ],
+   "adapterIds": [
+    "shatabdi-bhattacharyya"
    ],
    "genres": [
     "thriller"
@@ -49169,6 +50755,9 @@
    "writerIds": [
     "kaushik-majumdar"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "thriller"
    ],
@@ -49220,6 +50809,9 @@
    "titleEn": "Asadharan",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "horror"
@@ -49380,6 +50972,9 @@
    "writerIds": [
     "saikat"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "horror",
     "thriller"
@@ -49460,6 +51055,9 @@
    "titleEn": "Bibaher Biggapon",
    "writerIds": [
     "prabhat-kumar-mukhopadhyay"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "drama",
@@ -49560,6 +51158,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Dilip Mondal Hatyakanda",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -49610,7 +51211,9 @@
    "programme": "Friday Classics",
    "titleEn": "The Wonderful Wizard of Oz",
    "titleBn": "দ্য ওয়ান্ডারফুল উইজার্ড অফ অজ",
-   "writerIds": [],
+   "writerIds": [
+    "l-frank-baum"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -49626,7 +51229,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -49701,6 +51304,9 @@
    "writerIds": [
     "rabindranath"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "drama"
    ],
@@ -49726,6 +51332,9 @@
    "titleEn": "Best of Romantic Stories",
    "writerIds": [
     "arijit"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "romance"
@@ -49802,6 +51411,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Lindberg Incident",
    "writerIds": [],
+   "adapterIds": [
+    "granthan-sengupta"
+   ],
    "genres": [
     "thriller"
    ],
@@ -49881,6 +51493,9 @@
    "writerIds": [
     "sarat-chandra"
    ],
+   "adapterIds": [
+    "poushali-samanta"
+   ],
    "genres": [
     "drama"
    ],
@@ -49913,6 +51528,9 @@
    "writerIds": [
     "anirban-bhattacharya"
    ],
+   "adapterIds": [
+    "shambhobi-ghosh"
+   ],
    "genres": [
     "horror"
    ],
@@ -49938,6 +51556,9 @@
    "titleEn": "Choto Bokulpurer Jatri",
    "writerIds": [
     "manik-bandopadhyay"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "thriller"
@@ -50016,6 +51637,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Radheshyam Dixit Hatyarahashya",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -50068,6 +51692,9 @@
    "writerIds": [
     "victor-hugo"
    ],
+   "adapterIds": [
+    "jinia-roy"
+   ],
    "genres": [
     "adventure",
     "historical"
@@ -50094,6 +51721,12 @@
    "titleEn": "Dashachakre Taranath",
    "writerIds": [
     "tathagata-banerjee"
+   ],
+   "adapterIds": [
+    "enamul-khan"
+   ],
+   "characters": [
+    "taranath"
    ],
    "genres": [
     "horror"
@@ -50148,6 +51781,9 @@
    "writerIds": [
     "hemendra-kumar-roy"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "horror"
    ],
@@ -50196,12 +51832,12 @@
    }
   },
   {
-   "id": "mb-best-of-romantic-stories-dr-anindita-de",
+   "id": "mb-best-of-romantic-stories-anindita-de",
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Best of Romantic Stories",
    "writerIds": [
-    "dr-anindita-de"
+    "anindita-de"
    ],
    "genres": [
     "romance"
@@ -50228,6 +51864,9 @@
    "titleEn": "Arabian Nights",
    "titleBn": "আরব্য রজনী",
    "writerIds": [],
+   "adapterIds": [
+    "shibashis-bandyopadhyay"
+   ],
    "genres": [
     "fantasy"
    ],
@@ -50886,6 +52525,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Sarin Gas Attack",
    "writerIds": [],
+   "adapterIds": [
+    "asita-sen"
+   ],
    "genres": [
     "thriller"
    ],
@@ -50913,6 +52555,9 @@
    "writerIds": [
     "tarapada"
    ],
+   "adapterIds": [
+    "jinia-roy"
+   ],
    "genres": [
     "comedy"
    ],
@@ -50936,7 +52581,8 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Crime Katha Cop Universe",
-   "writerIds": [
+   "writerIds": [],
+   "adapterIds": [
     "hindol-sarkar"
    ],
    "genres": [
@@ -50964,6 +52610,9 @@
    "titleEn": "Raktofalak",
    "writerIds": [
     "avik-sarkar"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "thriller",
@@ -51048,6 +52697,9 @@
    "writerIds": [
     "bibhutibhushan"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "horror"
    ],
@@ -51124,7 +52776,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The BTK Killer",
-   "writerIds": [],
+   "writerIds": [
+    "anway-bhattacharya"
+   ],
    "genres": [
     "thriller"
    ],
@@ -51140,7 +52794,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -51203,6 +52857,9 @@
    "titleEn": "Hujuri Kanda",
    "writerIds": [
     "tamoghna-naskar"
+   ],
+   "adapterIds": [
+    "enamul-khan"
    ],
    "genres": [
     "horror"
@@ -51283,6 +52940,9 @@
    "titleEn": "Abhayer Anidra",
    "writerIds": [
     "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "horror"
@@ -51412,6 +53072,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Aggyato Lash",
    "writerIds": [],
+   "adapterIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -51436,7 +53099,10 @@
    "programme": "Goppo Mir-er Thek",
    "titleEn": "Award Winning Stories",
    "writerIds": [
-    "bibhutibhusan"
+    "bibhutibhushan"
+   ],
+   "adapterIds": [
+    "poushali-samanta"
    ],
    "genres": [],
    "parts": [
@@ -51462,7 +53128,10 @@
    "titleBn": "নষ্ট মেয়ের উপাখ্যান",
    "writerIds": [
     "ayantika",
-    "arunima-dey"
+    "arijit"
+   ],
+   "adapterIds": [
+    "arpita-chattopadhyay"
    ],
    "genres": [
     "drama"
@@ -51773,7 +53442,7 @@
    "durationBucket": "serial",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -51865,6 +53534,9 @@
    "writerIds": [
     "taradas"
    ],
+   "adapterIds": [
+    "sarbari-ghoshal"
+   ],
    "characters": [
     "taranath"
    ],
@@ -51895,6 +53567,9 @@
    "writerIds": [
     "indranil-sanyal"
    ],
+   "adapterIds": [
+    "shamik-kumar-rakshit"
+   ],
    "genres": [
     "detective",
     "horror",
@@ -51921,7 +53596,10 @@
    "programme": "GMT Shorts",
    "titleEn": "Lambokarno",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "romance"
@@ -51947,8 +53625,7 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Bollei Hoy Nahole Noy",
    "writerIds": [
-    "deep-ghosh",
-    "arunima-dey"
+    "deep-ghosh"
    ],
    "genres": [
     "fantasy",
@@ -52050,7 +53727,7 @@
    "durationBucket": "serial",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -52135,7 +53812,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Chess Board Killer",
-   "writerIds": [],
+   "writerIds": [
+    "bihongi-biswas"
+   ],
    "genres": [
     "thriller"
    ],
@@ -52151,7 +53830,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -52231,7 +53910,7 @@
    "durationBucket": "serial",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -52294,6 +53973,9 @@
    "titleEn": "Operation Blue Wings",
    "writerIds": [
     "abhik-arjun-dutta"
+   ],
+   "adapterIds": [
+    "enamul-khan"
    ],
    "genres": [
     "thriller"
@@ -52383,6 +54065,9 @@
    "titleEn": "Jake Ghush Dite Hoy",
    "writerIds": [
     "manik-bandopadhyay"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "drama"
@@ -52513,7 +54198,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "NH34",
-   "writerIds": [],
+   "writerIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -52529,7 +54216,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -52592,6 +54279,9 @@
    "titleEn": "Dui Bon",
    "writerIds": [
     "rabindranath"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "drama"
@@ -52674,6 +54364,9 @@
    "writerIds": [
     "prabhat-kumar-mukhopadhyay"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "horror"
    ],
@@ -52724,7 +54417,9 @@
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Ekbar Balo Uttam Kumar",
    "titleBn": "একবার বলো উত্তমকুমার",
-   "writerIds": [],
+   "writerIds": [
+    "arpita-chattopadhyay"
+   ],
    "genres": [
     "romance",
     "drama"
@@ -52741,7 +54436,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -52775,7 +54470,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Affair of Poisons",
-   "writerIds": [],
+   "writerIds": [
+    "anway-bhattacharya"
+   ],
    "genres": [
     "thriller"
    ],
@@ -52791,7 +54488,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -52855,6 +54552,9 @@
    "writerIds": [
     "souvik-chakraborty"
    ],
+   "adapterIds": [
+    "enamul-khan"
+   ],
    "genres": [
     "horror"
    ],
@@ -52911,6 +54611,9 @@
    "writerIds": [
     "madhabi-bhattacharya"
    ],
+   "adapterIds": [
+    "dipanwita-kargupta"
+   ],
    "genres": [
     "horror"
    ],
@@ -52936,6 +54639,9 @@
    "titleEn": "Trishito Atma",
    "writerIds": [
     "jagadish-gupta"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "horror"
@@ -52963,6 +54669,9 @@
    "titleBn": "স্বয়ংবরা ও পরশ পাথর",
    "writerIds": [
     "parashuram"
+   ],
+   "adapterIds": [
+    "mahua-banerjee"
    ],
    "genres": [
     "comedy"
@@ -53040,7 +54749,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "BK Paul Avenue Murder Case",
-   "writerIds": [],
+   "writerIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -53056,7 +54767,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -53121,6 +54832,9 @@
    "writerIds": [
     "sarat-chandra"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "drama"
    ],
@@ -53174,6 +54888,9 @@
    "writerIds": [
     "agatha-christie"
    ],
+   "characters": [
+    "poirot"
+   ],
    "genres": [
     "detective"
    ],
@@ -53198,7 +54915,7 @@
    "programme": "GMT Shorts",
    "titleEn": "Dakshinray",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
    ],
    "genres": [
     "comedy"
@@ -53359,7 +55076,7 @@
    "durationBucket": "serial",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -53391,7 +55108,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Murder Castle",
-   "writerIds": [],
+   "writerIds": [
+    "asita-sen"
+   ],
    "genres": [
     "thriller"
    ],
@@ -53407,7 +55126,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -53527,6 +55246,9 @@
    "writerIds": [
     "somaja-das"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "detective"
    ],
@@ -53554,6 +55276,9 @@
    "writerIds": [
     "amrita-koner"
    ],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "horror"
    ],
@@ -53578,7 +55303,7 @@
    "programme": "GMT Shorts",
    "titleEn": "Ananda Mistri",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
    ],
    "genres": [
     "comedy"
@@ -53653,7 +55378,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Raat 10-tar Por",
-   "writerIds": [],
+   "writerIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -53669,7 +55396,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -53733,6 +55460,9 @@
    "writerIds": [
     "ranadip-nandy"
    ],
+   "adapterIds": [
+    "deep-kaizar-basu"
+   ],
    "genres": [
     "horror"
    ],
@@ -53788,6 +55518,9 @@
    "titleBn": "ম্যামথের খোঁজে",
    "writerIds": [
     "himadri-kishore"
+   ],
+   "adapterIds": [
+    "shatabdi-bhattacharyya"
    ],
    "genres": [
     "horror",
@@ -53945,6 +55678,9 @@
    "writerIds": [
     "prabhat-kumar-mukhopadhyay"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "drama",
     "comedy"
@@ -54027,6 +55763,9 @@
    "titleEn": "Utpiriter Protihingsha",
    "writerIds": [
     "dinendra-kumar-roy"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "drama"
@@ -54129,6 +55868,9 @@
    "titleEn": "The Origin of Adishakti",
    "titleBn": "শক্তির উৎপত্তি ও দেবীর আবির্ভাব",
    "writerIds": [],
+   "adapterIds": [
+    "mahua-banerjee"
+   ],
    "genres": [
     "horror",
     "mythology"
@@ -54153,7 +55895,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Bloody Benders",
-   "writerIds": [],
+   "writerIds": [
+    "granthan-sengupta"
+   ],
    "genres": [
     "thriller"
    ],
@@ -54169,7 +55913,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -54217,6 +55961,9 @@
    "titleEn": "The Legend of Durga & Mahishasura",
    "titleBn": "দুর্গা রূপ, মহিষাসুর বধ",
    "writerIds": [],
+   "adapterIds": [
+    "mahua-banerjee"
+   ],
    "genres": [
     "horror",
     "mythology"
@@ -54270,6 +56017,9 @@
    "writerIds": [
     "w-somerset-maugham"
    ],
+   "adapterIds": [
+    "sampriti-bhattacharya"
+   ],
    "genres": [
     "drama"
    ],
@@ -54321,6 +56071,9 @@
    "titleEn": "Unopanchas No. Mess",
    "writerIds": [
     "birendra-krishna-bhadra"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "comedy"
@@ -54403,6 +56156,9 @@
    "writerIds": [
     "prabhat-kumar-mukhopadhyay"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "drama",
     "comedy"
@@ -54455,7 +56211,7 @@
    "titleEn": "Prem Shame",
    "titleBn": "প্রেম Shame",
    "writerIds": [
-    "somak"
+    "chandrima-das"
    ],
    "genres": [
     "romance"
@@ -54469,6 +56225,32 @@
     }
    ],
    "totalDurationSec": 5693,
+   "durationBucket": "long",
+   "curation": {
+    "status": "auto",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "mb-kidnapped-hindol-sarkar",
+   "channelId": "sunday-suspense",
+   "programme": "Mirchi Bangla Originals",
+   "titleEn": "Kidnapped",
+   "writerIds": [
+    "hindol-sarkar"
+   ],
+   "genres": [
+    "thriller"
+   ],
+   "parts": [
+    {
+     "videoId": "xr5zaZTqpj4",
+     "part": 1,
+     "durationSec": 5629,
+     "publishedAt": "2026-10-15"
+    }
+   ],
+   "totalDurationSec": 5629,
    "durationBucket": "long",
    "curation": {
     "status": "auto",
@@ -54533,6 +56315,9 @@
    "titleBn": "বলবান জামাতা",
    "writerIds": [
     "prabhat-kumar-mukhopadhyay"
+   ],
+   "adapterIds": [
+    "sramana-bose"
    ],
    "genres": [
     "comedy"
@@ -54615,6 +56400,9 @@
    "writerIds": [
     "rabindranath"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "drama"
    ],
@@ -54688,7 +56476,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Lady Vampire",
-   "writerIds": [],
+   "writerIds": [
+    "tithi-saha"
+   ],
    "genres": [
     "thriller"
    ],
@@ -54704,7 +56494,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -54766,6 +56556,9 @@
    "titleEn": "Inquisition",
    "writerIds": [
     "avik-sarkar"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "horror",
@@ -54856,6 +56649,9 @@
    "titleEn": "Pujar Bhoot",
    "writerIds": [
     "troilokyanath-mukhopadhyay"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "horror"
@@ -54959,7 +56755,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Mega Episode",
-   "writerIds": [],
+   "writerIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -54981,7 +56779,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -55019,6 +56817,9 @@
    "writerIds": [
     "sukumar-ray"
    ],
+   "adapterIds": [
+    "sramana-bose"
+   ],
    "genres": [
     "comedy",
     "fantasy"
@@ -55045,6 +56846,9 @@
    "titleEn": "Prabalpanjar",
    "writerIds": [
     "kaushik-majumdar"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "thriller"
@@ -55100,6 +56904,9 @@
    "writerIds": [
     "manik-bandopadhyay"
    ],
+   "adapterIds": [
+    "mohor"
+   ],
    "genres": [
     "drama"
    ],
@@ -55126,6 +56933,9 @@
    "titleBn": "ঝিলের ধারে বাড়ি",
    "writerIds": [
     "shirshendu"
+   ],
+   "adapterIds": [
+    "deep-ghosh"
    ],
    "genres": [
     "horror",
@@ -55178,7 +56988,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Case of Mercel Petiot",
-   "writerIds": [],
+   "writerIds": [
+    "granthan-sengupta"
+   ],
    "genres": [
     "thriller"
    ],
@@ -55194,7 +57006,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -55258,6 +57070,9 @@
    "titleEn": "Ke Prothom Kache Esechi",
    "writerIds": [
     "souvik-chakraborty"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "horror",
@@ -55343,6 +57158,9 @@
    "titleEn": "Shathe Shathyang",
    "writerIds": [
     "charu-bandopadhyay"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "thriller",
@@ -55472,7 +57290,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Arghya Sen Antardhan",
-   "writerIds": [],
+   "writerIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -55488,7 +57308,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -55576,6 +57396,9 @@
    "writerIds": [
     "hemendra-kumar-roy"
    ],
+   "adapterIds": [
+    "enamul-khan"
+   ],
    "genres": [
     "comedy"
    ],
@@ -55657,7 +57480,10 @@
    "programme": "GMT Shorts",
    "titleEn": "Kochi Sangsad",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "comedy"
@@ -55751,9 +57577,7 @@
    "programme": "Golpo Mancho",
    "titleEn": "Parimal Sir-er Chithi",
    "titleBn": "পরিমল স্যারের চিঠি",
-   "writerIds": [
-    "abir"
-   ],
+   "writerIds": [],
    "genres": [
     "drama"
    ],
@@ -55777,7 +57601,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Celebrity Gangster",
-   "writerIds": [],
+   "writerIds": [
+    "anway-bhattacharya"
+   ],
    "genres": [
     "thriller"
    ],
@@ -55793,7 +57619,7 @@
    "durationBucket": "sitting",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -55856,6 +57682,9 @@
    "titleEn": "Sobai Gache Bone",
    "writerIds": [
     "sayak-aman"
+   ],
+   "adapterIds": [
+    "chinmoy-das"
    ],
    "genres": [
     "horror"
@@ -55937,6 +57766,9 @@
    "titleEn": "Dan Protidan",
    "writerIds": [
     "rabindranath"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "drama"
@@ -56101,6 +57933,9 @@
    "writerIds": [
     "fyodor-dostoevsky"
    ],
+   "adapterIds": [
+    "shambhobi-ghosh"
+   ],
    "genres": [
     "thriller"
    ],
@@ -56126,6 +57961,9 @@
    "titleEn": "Inak",
    "writerIds": [
     "amrita-koner"
+   ],
+   "adapterIds": [
+    "mohona-debroy"
    ],
    "genres": [
     "thriller"
@@ -56206,7 +58044,10 @@
    "programme": "GMT Shorts",
    "titleEn": "Sarolakkho Home",
    "writerIds": [
-    "rajshekhar-basu"
+    "parashuram"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "comedy"
@@ -56331,7 +58172,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "The Vishal Mehra Kidnapping",
-   "writerIds": [],
+   "writerIds": [
+    "arka-ray"
+   ],
    "genres": [
     "thriller"
    ],
@@ -56347,7 +58190,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -56410,6 +58253,9 @@
    "writerIds": [
     "tamoghna-naskar"
    ],
+   "adapterIds": [
+    "chinmoy-das"
+   ],
    "genres": [
     "thriller",
     "horror"
@@ -56465,6 +58311,9 @@
    "writerIds": [
     "anish-deb"
    ],
+   "adapterIds": [
+    "deep-ghosh"
+   ],
    "genres": [
     "horror",
     "science-fiction"
@@ -56491,6 +58340,9 @@
    "titleEn": "Haraner Natjamai",
    "writerIds": [
     "manik-bandopadhyay"
+   ],
+   "adapterIds": [
+    "mohor"
    ],
    "genres": [
     "drama"
@@ -56591,7 +58443,9 @@
    "channelId": "sunday-suspense",
    "programme": "Mirchi Bangla Originals",
    "titleEn": "Garcha First Lane Murder",
-   "writerIds": [],
+   "writerIds": [
+    "hindol-sarkar"
+   ],
    "genres": [
     "thriller"
    ],
@@ -56607,7 +58461,7 @@
    "durationBucket": "long",
    "curation": {
     "status": "auto",
-    "confidence": "medium"
+    "confidence": "high"
    }
   },
   {
@@ -56671,6 +58525,9 @@
    "writerIds": [
     "walter-scott"
    ],
+   "adapterIds": [
+    "rajarshee-gupta"
+   ],
    "genres": [
     "historical"
    ],
@@ -56696,6 +58553,9 @@
    "titleEn": "The Perfect Murder",
    "writerIds": [
     "stacy-aumonier"
+   ],
+   "adapterIds": [
+    "subarna-chakrabarti"
    ],
    "genres": [
     "thriller"
@@ -57356,6 +59216,11 @@
    "videoId": "UvUDcTUyxEw",
    "reason": "talk-show",
    "title": "গপ্পোমীর লাইভ.... সাথে ইন্দির ঠাকরুন..... উর্মিমালা বসু।"
+  },
+  {
+   "videoId": "Z67fSbHgBrA",
+   "reason": "talk-episode",
+   "title": "Remembering Satyajit Ray: Rare Stories by Paran Bandopadhyay & Tota Roy Chowdhury | Mirchi Bangla"
   },
   {
    "videoId": "gs22Rp7YdrA",
@@ -58076,6 +59941,11 @@
    "videoId": "PXqKjVqWmXs",
    "reason": "talk-show",
    "title": "রবিবার সাসপেন্স লাইভ! | ইন্দ্রাণী, রিচার্ড এবং অগ্নির সাথে গৌরব চক্রবর্তী | মির্চি বাংলা"
+  },
+  {
+   "videoId": "dwBvYUQqsCk",
+   "reason": "talk-episode",
+   "title": "Mirchi Agni-Gaurav-Ridhima | Byomkesh-Satyabati | Mirchi Bangla |"
   },
   {
    "videoId": "QmC4OPPk8iY",

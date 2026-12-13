@@ -54,6 +54,7 @@ export function StoryTitleCard({ episode, isPlaying, suppressed }: StoryTitleCar
         {sub && <p className={`title-card-sub ${bengaliLeads ? "en" : "bn"}`}>{sub}</p>}
         <p className="title-card-credits">
           {card.writer && <span>রচনা · {card.writer}</span>}
+          {card.adapter && <span>নাট্যরূপ · {card.adapter}</span>}
           {card.partCount > 1 && <span>Part {card.part} of {card.partCount}</span>}
         </p>
       </div>
