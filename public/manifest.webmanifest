@@ -1,0 +1,19 @@
+{
+  "name": "গল্পের আসর · Bengali Story Radio",
+  "short_name": "গল্পের আসর",
+  "description": "A cinematic Bengali audio-story radio for Sunday Suspense and Goppo Mir-er Thek.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0A10",
+  "theme_color": "#0B0A10",
+  "lang": "bn",
+  "categories": ["entertainment", "music"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

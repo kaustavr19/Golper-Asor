@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CloudRain, Headphones, Info, ListMusic, Moon, Pause, Play, Radio, X } from "lucide-react";
 import "./App.css";
+import "./mobile.css";
 import { savedPosition, useYouTubePlayer } from "./hooks/useYouTubePlayer";
 import { useRoomTone } from "./hooks/useRoomTone";
 import { useQuality } from "./quality";
@@ -22,6 +23,12 @@ import { QueueDrawer } from "./components/QueueDrawer";
 import { Backdrop } from "./components/Backdrop";
 import { StoryTitleCard } from "./components/StoryTitleCard";
 import { useIdle } from "./hooks/useIdle";
+import { useMediaQuery, SHELL_QUERY, SINGLE_PANE_QUERY } from "./hooks/useMediaQuery";
+import { useBackLayer } from "./backStack";
+import { haptic } from "./haptics";
+import { useMediaSession } from "./hooks/useMediaSession";
+import { MiniPlayer, TabBar, type ShellTab } from "./components/AppShell";
+import { MorePage } from "./components/MorePage";
 
 const PLAYER_CONTAINER_ID = "yt-hidden-player";
 const TUNING_DURATION_MS = 1800;
@@ -100,7 +107,31 @@ function App() {
   const [pendingChannelId, setPendingChannelId] = useState<ChannelId | null>(null);
   const stationTimerRef = useRef<number | null>(null);
   const [lightsForced, setLightsForced] = useState(false);
-  const overlayOpen = showDisclaimer || showShortcuts || showGuide || showEpisodes;
+
+  // Phones and tablets get the touch app shell: a tab bar (Radio, Browse,
+  // Queue, More) and a mini player. The Radio tab is the full-screen player.
+  const shell = useMediaQuery(SHELL_QUERY);
+  const splitBrowse = !useMediaQuery(SINGLE_PANE_QUERY);
+  const [tab, setTab] = useState<ShellTab>("radio");
+  const [browseVisited, setBrowseVisited] = useState(false);
+  const shellTab: ShellTab = shell ? tab : "radio";
+  useBackLayer(shell && tab !== "radio", () => setTab("radio"));
+  useEffect(() => {
+    if (shellTab === "browse") setBrowseVisited(true);
+  }, [shellTab]);
+  useEffect(() => {
+    // Moving between layouts (rotating a tablet, resizing a window) closes the other layout's overlays.
+    if (shell) {
+      setShowGuide(false);
+      setShowEpisodes(false);
+    } else {
+      setTab("radio");
+    }
+  }, [shell]);
+  const openGuide = () => (shell ? setTab("browse") : setShowGuide(true));
+  const openQueue = () => (shell ? setTab("queue") : setShowEpisodes(true));
+
+  const overlayOpen = showDisclaimer || showShortcuts || showGuide || showEpisodes || shellTab !== "radio";
   const idle = useIdle(state.isPlaying && !overlayOpen, LIGHTS_DOWN_AFTER_MS);
   const lightsDown = !overlayOpen && (lightsForced || idle);
 
@@ -207,6 +238,7 @@ function App() {
 
   const selectChannel = (channelId: ChannelId) => {
     if (channelId === activeChannelId || stationTuning) return;
+    haptic("medium");
     const channel = getChannel(channelId);
     setPendingChannelId(channelId);
     setStationTuning(true);
@@ -238,13 +270,14 @@ function App() {
   const displayDuration = state.duration || currentEpisode?.durationSec || 0;
   const atStart = useClock((clock) => clock.currentTime < 1);
   const ambientTitle = currentEpisode ? leadTitle(currentEpisode) : null;
+  useMediaSession({ episode: currentEpisode, isPlaying: state.isPlaying, onToggle: toggle, onNext: next, onPrev: prev, onSeekBy: seekRelative });
   const { listenerCount, status: presenceStatus } = useListenerPresence(
     (queuedEpisode?.source.channelId as ChannelId | undefined) ?? activeChannelId,
     currentEpisode?.id,
   );
   return (
     <div
-      className={`app channel-${activeChannel.id}${stationTuning ? " station-tuning" : ""}${state.isPlaying ? " on-air" : ""}${lightsDown ? " lights-down" : ""}`}
+      className={`app channel-${activeChannel.id}${shell ? ` shell tab-${shellTab}` : ""}${stationTuning ? " station-tuning" : ""}${state.isPlaying ? " on-air" : ""}${lightsDown ? " lights-down" : ""}`}
       style={{ "--channel-accent": activeChannel.accent } as CSSProperties}
     >
       <div id={`${PLAYER_CONTAINER_ID}-mount`} className="hidden-player-slot" />
@@ -272,7 +305,7 @@ function App() {
           <span className={`listener-pill presence-${presenceStatus}`} title="People currently visiting this channel">
             <span className="live-dot" /> {presenceStatus === "unavailable" ? "story radio" : `${listenerCount} online now`}
           </span>
-          <button type="button" className="round-action" onClick={() => setShowGuide(true)} aria-label="Open programme guide">
+          <button type="button" className="round-action topbar-guide" onClick={openGuide} aria-label="Open programme guide">
             <ListMusic size={18} />
           </button>
           <button type="button" className="round-action" onClick={() => setShowDisclaimer(true)} aria-label="About this website">
@@ -311,7 +344,7 @@ function App() {
         <h1 className="site-title-bn">{activeChannel.bengaliTitle}</h1>
         <p className="site-title-en">{activeChannel.titleLead} {activeChannel.titleMain} · {activeChannel.frequency}</p>
         <p className="hero-copy">{activeChannel.tagline}</p>
-        <button type="button" className="active-collection" onClick={() => setShowGuide(true)}>
+        <button type="button" className="active-collection" onClick={openGuide}>
           {activeCollection.kind} · {activeCollection.label}
         </button>
       </main>
@@ -362,7 +395,7 @@ function App() {
           <button
             type="button"
             className="mobile-play"
-            onClick={toggle}
+            onClick={() => { haptic("medium"); toggle(); }}
             disabled={!state.ready || showDisclaimer}
             aria-label={state.isPlaying ? "Pause" : "Play"}
           >
@@ -381,16 +414,87 @@ function App() {
           </div>
         </div>
         <div className="archive-actions">
-          <button type="button" className="library-trigger" onClick={() => setShowGuide(true)}>
+          <button type="button" className="library-trigger" onClick={openGuide}>
             <Headphones size={15} /> Explore programme guide <span>{channelStoryCount}</span>
           </button>
-          <button type="button" className="queue-trigger" onClick={() => setShowEpisodes(true)}>
+          <button type="button" className="queue-trigger" onClick={openQueue}>
             <ListMusic size={14} /> Current queue <span>{String(upNextCount).padStart(2, "0")}</span>
           </button>
         </div>
       </section>
 
-      <aside className={`episode-drawer${showEpisodes ? " open" : ""}`} aria-hidden={!showEpisodes}>
+      {shell && (
+        <>
+          {browseVisited && (
+            <div className={`shell-page${splitBrowse ? " split-browse" : ""}`} hidden={shellTab !== "browse"}>
+              <ProgrammeGuide
+                layout="page"
+                channel={activeChannel}
+                collection={activeCollection}
+                catalogue={catalogue}
+                catalogueFailed={catalogueFailed}
+                currentStoryId={queuedEpisode?.storyId}
+                stationCode={stationCode}
+                onClose={() => setTab("radio")}
+                onSelectChannel={selectChannel}
+                onSelectCollection={setActiveCollectionId}
+                onPlayStory={(story, group) => { haptic("medium"); playNow(storyEpisodes(story, sourceFor(group))); }}
+                onAddStory={(story, group) => { haptic(); addEpisodes(storyEpisodes(story, sourceFor(group))); }}
+                onPlayGroup={(group, shuffle) => { haptic("medium"); playEpisodes(storiesToEpisodes(group.stories, sourceFor(group)), shuffle); }}
+                onAddGroup={(group) => { haptic(); addEpisodes(storiesToEpisodes(group.stories, sourceFor(group))); }}
+                isQueued={isQueued}
+              />
+            </div>
+          )}
+          {shellTab === "queue" && (
+            <div className="shell-page queue-page">
+              <header className="page-header"><h1>Queue</h1></header>
+              <QueueDrawer
+                queue={state.queue}
+                currentIndex={state.queueIndex}
+                hasPlaybackStarted={state.hasPlaybackStarted}
+                onPlay={(index) => { haptic("medium"); playQueueIndex(index, true); }}
+                onRemove={(index) => { haptic(); removeQueueItem(index); }}
+                onMove={moveQueueItem}
+                onClear={clearUpNext}
+                onExplore={() => setTab("browse")}
+              />
+            </div>
+          )}
+          {shellTab === "more" && (
+            <div className="shell-page">
+              <MorePage
+                channelId={activeChannelId}
+                onSelectChannel={selectChannel}
+                rainOn={roomTone.on}
+                onToggleRain={roomTone.toggle}
+                sleepMode={sleep.mode}
+                sleepRemaining={sleepLabel(sleep.mode, sleep.remainingMs).replace("Sleep · ", "Stops in ")}
+                onSleep={sleep.set}
+                effectsSetting={effects.setting}
+                effectsQuality={effects.quality}
+                onEffects={effects.choose}
+                onAbout={() => setShowDisclaimer(true)}
+              />
+            </div>
+          )}
+          {shellTab !== "radio" && (
+            <MiniPlayer
+              episode={currentEpisode}
+              isPlaying={state.isPlaying}
+              disabled={!state.ready}
+              fallbackDuration={displayDuration}
+              onOpen={() => setTab("radio")}
+              onToggle={toggle}
+              onNext={next}
+              onPrev={prev}
+            />
+          )}
+          <TabBar tab={shellTab} queueCount={upNextCount} onSelect={setTab} />
+        </>
+      )}
+
+      {!shell && <aside className={`episode-drawer${showEpisodes ? " open" : ""}`} aria-hidden={!showEpisodes}>
         <div className="drawer-head">
           <div><span className="drawer-eyebrow">Personal listening queue</span><h2>Current queue</h2></div>
           <button type="button" className="round-action" onClick={() => setShowEpisodes(false)} aria-label="Close episode library"><X size={20} /></button>
@@ -405,10 +509,10 @@ function App() {
           onClear={clearUpNext}
           onExplore={() => { setShowEpisodes(false); setShowGuide(true); }}
         />
-      </aside>
+      </aside>}
       {showEpisodes && <button className="drawer-scrim" aria-label="Close episode library" onClick={() => setShowEpisodes(false)} />}
 
-      {showGuide && (
+      {showGuide && !shell && (
         <ProgrammeGuide
           channel={activeChannel}
           collection={activeCollection}

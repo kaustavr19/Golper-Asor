@@ -77,20 +77,21 @@ export function useQuality(active: boolean) {
     };
   }, [active, detected, probed, setting]);
 
-  /** auto → full → lite → auto */
-  const cycle = useCallback(() => {
-    setSetting((current) => {
-      const next: QualitySetting = current === "auto" ? "full" : current === "full" ? "lite" : "auto";
-      if (next === "auto") {
-        localStorage.removeItem(SETTING_KEY);
-        localStorage.removeItem(DETECTED_KEY);
-        setDetected(deviceHintsLite() ? "lite" : "full");
-      } else {
-        localStorage.setItem(SETTING_KEY, next);
-      }
-      return next;
-    });
+  const choose = useCallback((next: QualitySetting) => {
+    if (next === "auto") {
+      localStorage.removeItem(SETTING_KEY);
+      localStorage.removeItem(DETECTED_KEY);
+      setDetected(deviceHintsLite() ? "lite" : "full");
+    } else {
+      localStorage.setItem(SETTING_KEY, next);
+    }
+    setSetting(next);
   }, []);
 
-  return { quality, setting, cycle };
+  /** auto → full → lite → auto */
+  const cycle = useCallback(() => {
+    choose(setting === "auto" ? "full" : setting === "full" ? "lite" : "auto");
+  }, [choose, setting]);
+
+  return { quality, setting, cycle, choose };
 }

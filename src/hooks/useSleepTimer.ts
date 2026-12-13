@@ -43,5 +43,5 @@ export function useSleepTimer({ fadeOutAndPause, setStopAfterStory, onSleep }: S
 
   const cycle = useCallback(() => setMode((current) => ORDER[(ORDER.indexOf(current) + 1) % ORDER.length]), []);
 
-  return { mode, remainingMs, cycle };
+  return { mode, remainingMs, cycle, set: setMode };
 }

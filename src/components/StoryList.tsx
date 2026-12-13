@@ -1,5 +1,6 @@
 import { Check, ListPlus } from "lucide-react";
-import { useEffect, useState, memo } from "react";
+import { useEffect, useRef, useState, memo, type ReactNode, type TouchEvent } from "react";
+import { haptic } from "../haptics";
 import { GENRE_LABELS, formatRuntime, storyDisplayTitle, type CatalogueStory } from "../storyCatalogue";
 import { ytThumb, handleThumbError } from "../utils/thumbnail";
 
@@ -20,6 +21,17 @@ export const StoryList = memo(function StoryList({ stationCode, stories, current
   const [limit, setLimit] = useState(PAGE_SIZE);
   useEffect(() => setLimit(PAGE_SIZE), [stories]);
   const visible = stories.slice(0, limit);
+  // Scrolling near the end loads the next page, like a native list.
+  const moreRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const button = moreRef.current;
+    if (!button || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setLimit((value) => value + PAGE_SIZE);
+    }, { root: scrollParent(button), rootMargin: "600px 0px" });
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, [limit, stories]);
 
   return (
     <section className="episode-section">
@@ -37,7 +49,7 @@ export const StoryList = memo(function StoryList({ stationCode, stories, current
           ].filter(Boolean).join("  ·  ");
           return (
             <li key={story.id}>
-              <div className={`episode-row-wrap${active ? " active" : ""}`}>
+              <SwipeToQueue enabled={Boolean(onAdd) && !queued} onQueue={() => onAdd?.(story)} className={`episode-row-wrap${active ? " active" : ""}`}>
                 <button
                   type="button"
                   className={`episode-row${active ? " active" : ""}`}
@@ -67,13 +79,13 @@ export const StoryList = memo(function StoryList({ stationCode, stories, current
                     {queued ? <Check size={14} /> : <ListPlus size={14} />}
                   </button>
                 )}
-              </div>
+              </SwipeToQueue>
             </li>
           );
         })}
       </ul>
       {stories.length > limit && (
-        <button type="button" className="story-list-more" onClick={() => setLimit((value) => value + PAGE_SIZE)}>
+        <button ref={moreRef} type="button" className="story-list-more" onClick={() => setLimit((value) => value + PAGE_SIZE)}>
           Show more · {stories.length - limit} left
         </button>
       )}
@@ -81,3 +93,56 @@ export const StoryList = memo(function StoryList({ stationCode, stories, current
     </section>
   );
 });
+
+const SWIPE_QUEUE_PX = 76;
+
+// The nearest scrolling ancestor, so "load more" triggers inside scrolling pages and panels.
+function scrollParent(node: HTMLElement): HTMLElement | null {
+  for (let el = node.parentElement; el; el = el.parentElement) {
+    if (/(auto|scroll)/.test(getComputedStyle(el).overflowY)) return el;
+  }
+  return null;
+}
+
+// Swipe a story row left to add it to the queue (touch screens).
+function SwipeToQueue({ enabled, onQueue, className, children }: { enabled: boolean; onQueue: () => void; className: string; children: ReactNode }) {
+  const [offset, setOffset] = useState(0);
+  const start = useRef<{ x: number; y: number; horizontal: boolean | null } | null>(null);
+
+  const onTouchStart = (event: TouchEvent) => {
+    if (!enabled) return;
+    const touch = event.touches[0];
+    start.current = { x: touch.clientX, y: touch.clientY, horizontal: null };
+  };
+  const onTouchMove = (event: TouchEvent) => {
+    const origin = start.current;
+    if (!origin) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - origin.x;
+    const dy = touch.clientY - origin.y;
+    if (origin.horizontal === null && Math.abs(dx) + Math.abs(dy) > 10) origin.horizontal = Math.abs(dx) > Math.abs(dy) * 1.3;
+    if (origin.horizontal) setOffset(Math.max(-110, Math.min(0, dx)));
+  };
+  const onTouchEnd = () => {
+    if (start.current?.horizontal && offset <= -SWIPE_QUEUE_PX) {
+      haptic("medium");
+      onQueue();
+    }
+    start.current = null;
+    setOffset(0);
+  };
+
+  return (
+    <div
+      className={`${className}${offset ? " swiping" : ""}${offset <= -SWIPE_QUEUE_PX ? " swipe-armed" : ""}`}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={onTouchEnd}
+      style={offset ? { transform: `translateX(${offset}px)` } : undefined}
+    >
+      {children}
+      {offset < 0 && <span className="swipe-queue-hint" aria-hidden="true"><ListPlus size={16} /> Queue</span>}
+    </div>
+  );
+}
