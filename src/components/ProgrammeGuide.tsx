@@ -1,5 +1,6 @@
+import { sizedArtwork } from "../artwork";
 import { Check, ChevronLeft, ChevronRight, Headphones, ListPlus, Play, Radio, Search, Shuffle, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   CHANNELS,
   type ChannelId,
@@ -64,13 +65,18 @@ const collectionSearchText = (entry: StoryCollection) => [
   entry.kind,
 ].filter(Boolean).join(" ").toLocaleLowerCase();
 
-const storyMatches = (story: CatalogueStory, needle: string) => !needle || [
-  story.titleEn,
-  story.titleBn,
-  story.programme,
-  ...story.writerNames,
-  ...story.characters,
-].filter(Boolean).join(" ").toLocaleLowerCase().includes(needle);
+// Built once per story, not on every keystroke.
+const searchTextCache = new WeakMap<CatalogueStory, string>();
+const storySearchText = (story: CatalogueStory) => {
+  let text = searchTextCache.get(story);
+  if (text === undefined) {
+    text = [story.titleEn, story.titleBn, story.programme, ...story.writerNames, ...story.characters].filter(Boolean).join(" ").toLocaleLowerCase();
+    searchTextCache.set(story, text);
+  }
+  return text;
+};
+
+const storyMatches = (story: CatalogueStory, needle: string) => !needle || storySearchText(story).includes(needle);
 
 const totalHours = (stories: CatalogueStory[]) => Math.round(stories.reduce((sum, story) => sum + story.totalDurationSec, 0) / 3600);
 
@@ -100,7 +106,8 @@ export function ProgrammeGuide({
   const [seriesScroll, setSeriesScroll] = useState({ left: false, right: false });
   const selectionRef = useRef<HTMLElement>(null);
   const seriesTabsRef = useRef<HTMLDivElement>(null);
-  const needle = query.trim().toLocaleLowerCase();
+  const deferredQuery = useDeferredValue(query);
+  const needle = deferredQuery.trim().toLocaleLowerCase();
 
   useEffect(() => {
     setKind("stories");
@@ -390,7 +397,7 @@ export function ProgrammeGuide({
           </section>
 
           <section ref={selectionRef} className={`guide-selection${writerMode ? " writer-selection" : ""}`} aria-label={`${heroName ?? ""} stories`}>
-            <div className="guide-selection-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,8,13,.98), rgba(5,8,13,.4)), url(${heroArtwork})` }}>
+            <div className="guide-selection-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,8,13,.98), rgba(5,8,13,.4)), url(${sizedArtwork(heroArtwork)})` }}>
               <span className="guide-selection-kind">Now tuned · {heroKind}</span>
               {heroBengali && <h3>{heroBengali}</h3>}
               <p className="guide-selection-name">{heroName}</p>

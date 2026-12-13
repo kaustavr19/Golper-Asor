@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import type { ChannelId } from "../catalogue";
-import { supabase } from "../lib/supabase";
+import { getSupabase, supabaseConfigured } from "../lib/supabase";
 
 type PresenceStatus = "connecting" | "connected" | "unavailable";
 
@@ -27,7 +27,7 @@ function getListenerId() {
 
 export function useListenerPresence(channelId: ChannelId, episodeId?: string) {
   const [listenerCount, setListenerCount] = useState(0);
-  const [status, setStatus] = useState<PresenceStatus>(supabase ? "connecting" : "unavailable");
+  const [status, setStatus] = useState<PresenceStatus>(supabaseConfigured ? "connecting" : "unavailable");
   const realtimeChannelRef = useRef<RealtimeChannel | null>(null);
   const subscribedRef = useRef(false);
   const listenerIdRef = useRef<string | null>(null);
@@ -35,8 +35,8 @@ export function useListenerPresence(channelId: ChannelId, episodeId?: string) {
   episodeIdRef.current = episodeId;
 
   useEffect(() => {
-    const client = supabase;
-    if (!client) {
+    const pending = getSupabase();
+    if (!pending) {
       setStatus("unavailable");
       return;
     }
@@ -46,38 +46,51 @@ export function useListenerPresence(channelId: ChannelId, episodeId?: string) {
     setStatus("connecting");
     setListenerCount(0);
 
-    const realtimeChannel = client.channel(`listeners:${channelId}`, {
-      config: { presence: { key: listenerIdRef.current } },
-    });
-    realtimeChannelRef.current = realtimeChannel;
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
 
-    realtimeChannel
-      .on("presence", { event: "sync" }, () => {
-        setListenerCount(countUniqueVisitors(realtimeChannel));
-      })
-      .subscribe(async (subscriptionStatus) => {
-        if (subscriptionStatus === "SUBSCRIBED") {
-          subscribedRef.current = true;
-          setStatus("connected");
-          await realtimeChannel.track({
-            visitorId: listenerIdRef.current,
-            channel: channelId,
-            episodeId: episodeIdRef.current ?? null,
-            visitingSince: new Date().toISOString(),
-          });
-          return;
-        }
-
-        if (subscriptionStatus === "CHANNEL_ERROR" || subscriptionStatus === "TIMED_OUT") {
-          subscribedRef.current = false;
-          setStatus("unavailable");
-        }
+    pending.then((client) => {
+      if (cancelled) return;
+      const realtimeChannel = client.channel(`listeners:${channelId}`, {
+        config: { presence: { key: listenerIdRef.current! } },
       });
+      realtimeChannelRef.current = realtimeChannel;
+
+      realtimeChannel
+        .on("presence", { event: "sync" }, () => {
+          setListenerCount(countUniqueVisitors(realtimeChannel));
+        })
+        .subscribe(async (subscriptionStatus) => {
+          if (subscriptionStatus === "SUBSCRIBED") {
+            subscribedRef.current = true;
+            setStatus("connected");
+            await realtimeChannel.track({
+              visitorId: listenerIdRef.current,
+              channel: channelId,
+              episodeId: episodeIdRef.current ?? null,
+              visitingSince: new Date().toISOString(),
+            });
+            return;
+          }
+
+          if (subscriptionStatus === "CHANNEL_ERROR" || subscriptionStatus === "TIMED_OUT") {
+            subscribedRef.current = false;
+            setStatus("unavailable");
+          }
+        });
+
+      cleanup = () => {
+        subscribedRef.current = false;
+        realtimeChannelRef.current = null;
+        void client.removeChannel(realtimeChannel);
+      };
+    }, () => {
+      if (!cancelled) setStatus("unavailable");
+    });
 
     return () => {
-      subscribedRef.current = false;
-      realtimeChannelRef.current = null;
-      void client.removeChannel(realtimeChannel);
+      cancelled = true;
+      cleanup?.();
     };
   }, [channelId]);
 

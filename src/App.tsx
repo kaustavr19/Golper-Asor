@@ -3,8 +3,10 @@ import { CloudRain, Headphones, Info, ListMusic, Moon, Pause, Play, Radio, X } f
 import "./App.css";
 import { savedPosition, useYouTubePlayer } from "./hooks/useYouTubePlayer";
 import { useRoomTone } from "./hooks/useRoomTone";
+import { useQuality } from "./quality";
+import { formatTime, useClock } from "./playbackClock";
+import { AmbientProgress, PlayerProgress } from "./components/PlaybackReadouts";
 import { useSleepTimer, type SleepMode } from "./hooks/useSleepTimer";
-import { SignalWaveform } from "./components/SignalWaveform";
 import { TransportControls } from "./components/TransportControls";
 import { NowPlayingCard } from "./components/NowPlayingCard";
 import { DisclaimerModal } from "./components/DisclaimerModal";
@@ -65,6 +67,8 @@ function App() {
     clearUpNext,
   } = useYouTubePlayer(PLAYER_CONTAINER_ID);
   const roomTone = useRoomTone();
+  const effects = useQuality(state.isPlaying);
+  const { cycle: cycleEffects } = effects;
   const sleep = useSleepTimer({
     fadeOutAndPause,
     setStopAfterStory,
@@ -161,6 +165,10 @@ function App() {
         case "?":
           setShowShortcuts(true);
           break;
+        case "q":
+        case "Q":
+          cycleEffects();
+          break;
         case "r":
         case "R":
           toggleRain();
@@ -180,7 +188,7 @@ function App() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [showDisclaimer, showShortcuts, showGuide, showEpisodes, toggle, prev, next, seekRelative, setVolume, toggleMute, toggleShuffle, state.volume, toggleRain, cycleSleep]);
+  }, [showDisclaimer, showShortcuts, showGuide, showEpisodes, toggle, prev, next, seekRelative, setVolume, toggleMute, toggleShuffle, state.volume, toggleRain, cycleSleep, cycleEffects]);
 
   useEffect(() => {
     if (!showGuide && !showEpisodes) return;
@@ -228,25 +236,12 @@ function App() {
     ? `https://www.youtube.com/watch?v=${currentEpisode.id}`
     : `https://www.youtube.com/playlist?list=${activeCollection.playlistId}`;
   const displayDuration = state.duration || currentEpisode?.durationSec || 0;
+  const atStart = useClock((clock) => clock.currentTime < 1);
   const ambientTitle = currentEpisode ? leadTitle(currentEpisode) : null;
   const { listenerCount, status: presenceStatus } = useListenerPresence(
     (queuedEpisode?.source.channelId as ChannelId | undefined) ?? activeChannelId,
     currentEpisode?.id,
   );
-  const progress = tuningAnim
-    ? 0.5
-    : state.duration > 0
-    ? state.currentTime / state.duration
-    : 0;
-
-  const formatTime = (seconds: number) => {
-    if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
-    const hours = Math.floor(seconds / 3600);
-    const mins = Math.floor((seconds % 3600) / 60);
-    const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
-    return hours ? `${hours}:${String(mins).padStart(2, "0")}:${secs}` : `${mins}:${secs}`;
-  };
-
   return (
     <div
       className={`app channel-${activeChannel.id}${stationTuning ? " station-tuning" : ""}${state.isPlaying ? " on-air" : ""}${lightsDown ? " lights-down" : ""}`}
@@ -263,8 +258,7 @@ function App() {
           <span className="ambient-meta">
             {[ambientTitle?.sub, currentEpisode.writer, currentEpisode.partCount > 1 ? `Part ${currentEpisode.part} of ${currentEpisode.partCount}` : null].filter(Boolean).join("  ·  ")}
           </span>
-          <span className="ambient-progress"><i style={{ transform: `scaleX(${displayDuration ? state.currentTime / displayDuration : 0})` }} /></span>
-          <span className="ambient-time">{formatTime(state.currentTime)} / {formatTime(displayDuration)}</span>
+          <AmbientProgress fallbackDuration={displayDuration} />
         </div>
       )}
 
@@ -342,22 +336,14 @@ function App() {
             </div>
           </div>
           <div className="player-content">
-          <NowPlayingCard episode={currentEpisode} isPlaying={state.isPlaying} contextLabel={queuedEpisode?.source.label ?? activeCollection.label} frequency={activeChannel.frequency} resumeAt={!state.isPlaying && state.currentTime < 1 && currentEpisode ? savedPosition(currentEpisode.id) : 0} formatTime={formatTime} />
-          <div className="player-progress">
-            <SignalWaveform
-              progress={progress}
-              isPlaying={state.isPlaying}
-              isSearching={tuningAnim || state.isBuffering || stationTuning}
-              disabled={tuningAnim || state.duration <= 0}
-              onSeek={(fraction) => {
-                if (state.duration > 0) seekTo(fraction * state.duration);
-              }}
-            />
-            <div className="time-row">
-              <span>{formatTime(state.currentTime)}</span>
-              <span>{formatTime(displayDuration)}</span>
-            </div>
-          </div>
+          <NowPlayingCard episode={currentEpisode} isPlaying={state.isPlaying} contextLabel={queuedEpisode?.source.label ?? activeCollection.label} frequency={activeChannel.frequency} resumeAt={!state.isPlaying && atStart && currentEpisode ? savedPosition(currentEpisode.id) : 0} formatTime={formatTime} />
+          <PlayerProgress
+            fallbackDuration={displayDuration}
+            isPlaying={state.isPlaying}
+            isSearching={tuningAnim || state.isBuffering || stationTuning}
+            tuning={tuningAnim}
+            onSeek={seekTo}
+          />
 
           <TransportControls
             isPlaying={state.isPlaying}
@@ -443,6 +429,9 @@ function App() {
 
       <footer className="footer">
         <span>Unofficial fan tribute · Audio streams from YouTube</span>
+        <button type="button" className="footer-quality" onClick={effects.cycle} title="Visual effects: auto, full or lite (q)">
+          Effects · {effects.setting === "auto" ? `Auto (${effects.quality})` : effects.setting === "full" ? "Full" : "Lite"}
+        </button>
         <button type="button" className="shortcut-hint" onClick={() => setShowShortcuts(true)}>
           Keyboard controls&nbsp; ?
         </button>

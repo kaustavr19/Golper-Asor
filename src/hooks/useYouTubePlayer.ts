@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playbackClock } from "../playbackClock";
 import type { QueueEpisode } from "../episodes";
 
 // v2: queue items are catalogue story parts. Older saved queues are ignored.
@@ -88,7 +89,7 @@ export interface PlayerState {
   queueIndex: number;
   isPlaying: boolean;
   isBuffering: boolean;
-  currentTime: number;
+  /** Length of the current video once known (the position lives in playbackClock). */
   duration: number;
   volume: number;
   muted: boolean;
@@ -100,6 +101,7 @@ export function useYouTubePlayer(containerId: string) {
   const savedQueueRef = useRef(readSavedQueue());
   const playbackPlayerRef = useRef<any>(null);
   const rafRef = useRef<number | null>(null);
+  const durationRef = useRef(0);
   const lastSavedAtRef = useRef(0);
   const volumeRef = useRef(80);
   const fadeTimerRef = useRef<number | null>(null);
@@ -114,7 +116,6 @@ export function useYouTubePlayer(containerId: string) {
     queueIndex: savedQueueRef.current.queueIndex,
     isPlaying: false,
     isBuffering: false,
-    currentTime: 0,
     duration: 0,
     volume: 80,
     muted: false,
@@ -133,7 +134,7 @@ export function useYouTubePlayer(containerId: string) {
   }, [patch]);
 
   const stopTicking = useCallback(() => {
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    if (rafRef.current !== null) window.clearInterval(rafRef.current);
     rafRef.current = null;
   }, []);
 
@@ -142,7 +143,11 @@ export function useYouTubePlayer(containerId: string) {
     if (player?.getCurrentTime) {
       const currentTime = player.getCurrentTime() || 0;
       const duration = player.getDuration() || 0;
-      patch({ currentTime, duration });
+      playbackClock.set({ currentTime, duration });
+      if (duration && Math.abs(duration - durationRef.current) >= 1) {
+        durationRef.current = duration;
+        patch({ duration });
+      }
       const now = Date.now();
       const videoId = queueRef.current[queueIndexRef.current]?.id;
       if (videoId && duration && now - lastSavedAtRef.current > 5000) {
@@ -151,11 +156,13 @@ export function useYouTubePlayer(containerId: string) {
         writePosition(videoId, currentTime >= MIN_RESUME_SECONDS && duration - currentTime > 45 ? currentTime : null);
       }
     }
-    rafRef.current = requestAnimationFrame(tick);
   }, [patch]);
 
   const startTicking = useCallback(() => {
-    if (rafRef.current === null) rafRef.current = requestAnimationFrame(tick);
+    if (rafRef.current === null) {
+      tick();
+      rafRef.current = window.setInterval(tick, 250);
+    }
   }, [tick]);
 
   const playQueueIndex = useCallback((index: number, autoStart = true) => {
@@ -163,7 +170,9 @@ export function useYouTubePlayer(containerId: string) {
     if (!queue.length) return;
     const nextIndex = Math.max(0, Math.min(index, queue.length - 1));
     queueIndexRef.current = nextIndex;
-    patch({ queueIndex: nextIndex, currentTime: 0, duration: 0, isBuffering: autoStart, hasPlaybackStarted: true });
+    durationRef.current = 0;
+    playbackClock.set({ currentTime: 0, duration: 0 });
+    patch({ queueIndex: nextIndex, duration: 0, isBuffering: autoStart, hasPlaybackStarted: true });
     const player = playbackPlayerRef.current;
     const request = { videoId: queue[nextIndex].id, startSeconds: savedPosition(queue[nextIndex].id) };
     if (autoStart) player?.loadVideoById?.(request);
@@ -306,8 +315,8 @@ export function useYouTubePlayer(containerId: string) {
 
   const seekTo = useCallback((seconds: number) => {
     playbackPlayerRef.current?.seekTo?.(seconds, true);
-    patch({ currentTime: seconds });
-  }, [patch]);
+    playbackClock.set({ currentTime: seconds });
+  }, []);
 
   const seekRelative = useCallback((delta: number) => {
     const player = playbackPlayerRef.current;

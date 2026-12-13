@@ -1,5 +1,5 @@
 import { Check, ListPlus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo } from "react";
 import { GENRE_LABELS, formatRuntime, storyDisplayTitle, type CatalogueStory } from "../storyCatalogue";
 import { ytThumb, handleThumbError } from "../utils/thumbnail";
 
@@ -16,7 +16,7 @@ interface StoryListProps {
 // Long lists render in pages so a 600-story programme opens instantly.
 const PAGE_SIZE = 80;
 
-export function StoryList({ stationCode, stories, currentStoryId, emptyMessage, onSelect, onAdd, isQueued }: StoryListProps) {
+export const StoryList = memo(function StoryList({ stationCode, stories, currentStoryId, emptyMessage, onSelect, onAdd, isQueued }: StoryListProps) {
   const [limit, setLimit] = useState(PAGE_SIZE);
   useEffect(() => setLimit(PAGE_SIZE), [stories]);
   const visible = stories.slice(0, limit);
@@ -79,4 +79,4 @@ export function StoryList({ stationCode, stories, currentStoryId, emptyMessage, 
       {!stories.length && <div className="episode-search-empty">{emptyMessage}</div>}
     </section>
   );
-}
+});

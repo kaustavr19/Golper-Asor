@@ -1,3 +1,4 @@
+import { sizedArtwork } from "../artwork";
 import { useEffect, useState } from "react";
 import { ytThumb } from "../utils/thumbnail";
 
@@ -24,7 +25,7 @@ export function Backdrop({ artwork, videoId, onAir }: BackdropProps) {
 
   return (
     <div className={`backdrop${onAir ? " on-air" : ""}`} aria-hidden>
-      <div key={artwork} className="scene" style={{ backgroundImage: `url(${artwork})` }} />
+      <div key={artwork} className="scene" style={{ backgroundImage: `url(${sizedArtwork(artwork)})` }} />
       {washes.map((id) => (
         <div key={id} className="scene-wash" style={{ backgroundImage: `url(${ytThumb(id)})` }} />
       ))}
