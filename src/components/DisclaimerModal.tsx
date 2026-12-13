@@ -8,6 +8,7 @@ export function DisclaimerModal({ onConfirm }: DisclaimerModalProps) {
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title">
       <div className="modal">
+        <img className="modal-logo" src="/brand/wordmark.png" width={539} height={168} alt="গল্পের আসর" />
         <div className="modal-eyebrow">Before you tune in</div>
         <h2 className="modal-title" id="disclaimer-title">
           Unofficial fan tribute

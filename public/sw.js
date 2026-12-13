@@ -1,8 +1,8 @@
 // গল্পের আসর service worker: makes the app installable and quick to reopen.
 // Only this site's own files are cached. Stories still stream from YouTube,
 // so listening needs a connection; the shell and catalogue open offline.
-const VERSION = "golper-asor-v1";
-const SHELL = ["/", "/catalogue.json", "/manifest.webmanifest", "/icons/icon-192.png", "/favicon.svg"];
+const VERSION = "golper-asor-v2";
+const SHELL = ["/", "/catalogue.json", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/favicon-32.png", "/brand/wordmark.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
